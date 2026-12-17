@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="ja" data-root="../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>計算方法と出典｜めおと商会</title>
+<meta name="description" content="めおと商会の計算式と、使っているデータの出典です。スマホ代、電気の単価、家電の消費電力量の数字を載せています。">
+<link rel="canonical" href="https://meoto-shokai.com/data/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="めおと商会">
+<meta property="og:title" content="計算方法と出典｜めおと商会">
+<meta property="og:description" content="めおと商会の計算式と、使っているデータの出典です。スマホ代、電気の単価、家電の消費電力量の数字を載せています。">
+<meta property="og:url" content="https://meoto-shokai.com/data/">
+<meta property="og:image" content="https://meoto-shokai.com/og.png">
+<meta property="og:locale" content="ja_JP">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&amp;family=Shippori+Mincho+B1:wght@600;800&amp;family=Zen+Kaku+Gothic+New:wght@400;500;700;900&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../site.css">
+</head>
+<body>
+<header><div class="in">
+  <a class="brand" href="../"><svg viewBox="0 0 34 34" aria-hidden="true"><circle cx="13" cy="17" r="11" fill="none" stroke="#0b5d63" stroke-width="4"/><circle cx="21" cy="17" r="11" fill="none" stroke="#14161a" stroke-width="4"/></svg>めおと商会</a>
+  <nav aria-label="メニュー"><a href="../">トップ</a><a href="../kotei/">固定費</a><a href="../denki/">電力</a><a href="../kaden/">家電</a><a href="../data/" aria-current=page>計算方法</a></nav>
+</div></header>
+<main>
+<section id="v-data"><div class="band"><div class="in doc">
+  <h1>計算方法と出典</h1>
+  <p class="lead">どの結果も平均や代表値から出した目安です。実際の金額は、契約や使い方で変わります。</p>
+
+  <h2>スマホ代</h2>
+  <p>1年の差 ＝（今の契約の平均 − 乗り換え先の平均）× 12か月。通信と通話だけの平均で、端末代は含みません。割引の扱いは、調査の発表に書かれていません。</p>
+  <table class="src"><thead><tr><th>契約の種類</th><th>平均（月額）</th></tr></thead><tbody id="tP"></tbody></table>
+  <p class="fine">出典：<a href="https://mmdlabo.jp/investigation/detail_2568.html" target="_blank" rel="noopener">MMD研究所「2026年8月通信サービスの料金と容量に関する実態調査」</a>（18〜79歳、スマートフォン利用者36,830人）</p>
+
+  <h2>電気の単価</h2>
+  <p>1年の差 ＝ 世帯人数別の平均電気代 ÷ 31円 × 下げる単価 × 12か月。基本料金などを分けずに計算した、おおまかな目安です。電力事業部の結果を使うと、家電ごとの計算に切り替わります。</p>
+  <table class="src"><thead><tr><th>世帯人数</th><th>平均の電気代（月額）</th></tr></thead><tbody id="tE"></tbody></table>
+  <p class="fine">出典：総務省統計局「家計調査 家計収支編」2025年・総世帯（<a href="https://selectra.jp/energy/guides/consumption/heikin-denkidai" target="_blank" rel="noopener">セレクトラの集計</a>より）。31円/kWhは、全国家庭電気製品公正取引協議会の目安単価です。</p>
+
+  <h2>電球とサブスク</h2>
+  <p>電球は、54Wの白熱電球を7.5WのLEDに替え、1日5時間使う場合の計算です（31円/kWhで1個あたり年<span class="num" id="bOne"></span>）。電球の代金は引いていません。サブスクは1つ月1,000円と仮定しています。どちらも、このサイトで決めた仮の条件です。</p>
+
+  <h2>家電の買い替え</h2>
+  <p>元が取れる年数 ＝ 買い替え費用 ÷ 年間電気代の差。国のサイトに登録された機種を掲載時期で分け、同じサイズどうしの年間消費電力量の中央値を比べています。</p>
+  <div style="overflow-x:auto"><table class="src"><thead><tr><th>家電とサイズ</th><th>以前の機種</th><th>最近の機種</th><th>差（年）</th></tr></thead><tbody id="tK"></tbody></table></div>
+  <p class="fine">出典：<a href="https://seihinjyoho.go.jp/" target="_blank" rel="noopener">省エネ型製品情報サイト（資源エネルギー庁）</a>の登録データを、当サイトで集計（2026年12月14日取得）。最近の機種は2025〜2026年の掲載分です。時期は発売日ではなく掲載日で分けています。</p>
+  <p class="fine">これより古い家電は測り方が違うため、正しく比べられません。古い家電では、差がこの表より大きいことがあります。エアコンは、以前の掲載分が一部の機種に限られるため、最近の機種の性能が落ちたという意味ではありません。</p>
+</div></div></section>
+</main>
+<footer class="band"><div class="in">
+  <p class="brand">めおと商会</p>
+  <p>個人が運営する家計の計算サイトです。会社ではありません。計算結果は目安です。</p>
+  <p id="ad" hidden>「PR」と表示したリンクは広告です。リンク先で申し込みや購入があると、運営者が報酬を受け取ることがあります。</p>
+  <p><a href="../about/">運営者とプライバシー</a></p>
+</div></footer>
+<script src="../app.js"></script>
+</body>
+</html>

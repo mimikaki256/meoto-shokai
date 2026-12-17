@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://meoto-shokai.com/sitemap.xml

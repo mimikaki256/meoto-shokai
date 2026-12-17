@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="ja" data-root="../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>電気代シミュレーター｜家電ごとの電気代を計算｜めおと商会</title>
+<meta name="description" content="使っている家電にチェックを入れるだけで、ひと月と1年の電気代がわかります。電気代の高い家電の順に並び、単価を変えたときの差額も出ます。">
+<link rel="canonical" href="https://meoto-shokai.com/denki/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="めおと商会">
+<meta property="og:title" content="電気代シミュレーター｜家電ごとの電気代を計算｜めおと商会">
+<meta property="og:description" content="使っている家電にチェックを入れるだけで、ひと月と1年の電気代がわかります。電気代の高い家電の順に並び、単価を変えたときの差額も出ます。">
+<meta property="og:url" content="https://meoto-shokai.com/denki/">
+<meta property="og:image" content="https://meoto-shokai.com/og.png">
+<meta property="og:locale" content="ja_JP">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&amp;family=Shippori+Mincho+B1:wght@600;800&amp;family=Zen+Kaku+Gothic+New:wght@400;500;700;900&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../site.css">
+</head>
+<body>
+<header><div class="in">
+  <a class="brand" href="../"><svg viewBox="0 0 34 34" aria-hidden="true"><circle cx="13" cy="17" r="11" fill="none" stroke="#0b5d63" stroke-width="4"/><circle cx="21" cy="17" r="11" fill="none" stroke="#14161a" stroke-width="4"/></svg>めおと商会</a>
+  <nav aria-label="メニュー"><a href="../">トップ</a><a href="../kotei/">固定費</a><a href="../denki/" aria-current=page>電力</a><a href="../kaden/">家電</a><a href="../data/">計算方法</a></nav>
+</div></header>
+<main>
+<section id="v-denki"><div class="band"><div class="in">
+  <p class="dept">電力事業部</p>
+  <h1>家電ごとの電気代を計算する</h1>
+  <p class="lead">使っている家電にチェックを入れて、使い方を選ぶだけ。電気代の高い順に並びます。</p>
+  <!-- 電気代シミュレーター（ブログ埋め込み用）ここから -->
+<style>
+#dsim{--ink:#14161a;--mute:#566064;--rule:#dce3e4;--teal:#0b5d63;--tint:#eef6f6;--bar:#8fd8d1;--hi:#ffd23f;container-type:inline-size;color:var(--ink);background:#fff;font-size:16px;line-height:1.6;margin:1.5em 0;text-align:left}
+#dsim *{box-sizing:border-box;min-width:0}
+#dsim p{margin:0}
+#dsim .num{font-family:Inter,"Helvetica Neue",Arial,sans-serif;font-variant-numeric:tabular-nums;white-space:nowrap}
+#dsim .grid{display:grid;grid-template-columns:minmax(0,1fr);gap:24px}
+@container (min-width:860px){#dsim .grid{grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);grid-template-areas:"list bill";align-items:start;gap:32px}#dsim .bill{grid-area:bill;position:sticky;top:16px}#dsim .list{grid-area:list}}
+#dsim .bill{background:var(--teal);color:#fff;border-radius:14px;padding:clamp(18px,4cqi,28px)}
+#dsim .bh{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-weight:700;opacity:.9}
+#dsim .big{font-size:clamp(44px,10cqi,72px);font-weight:800;line-height:1.05;letter-spacing:-.02em;margin:6px 0 4px;color:#fff}
+#dsim .big small{font-size:.4em;font-weight:600;margin-left:4px}
+#dsim .sub{display:flex;gap:6px 22px;flex-wrap:wrap;font-size:17px}
+#dsim .find{margin:16px 0 14px;padding-top:14px;border-top:1px solid rgba(255,255,255,.25)}
+#dsim .bars{display:grid;gap:10px}
+#dsim .br .top{display:flex;justify-content:space-between;gap:10px;font-size:15px}
+#dsim .br .nm{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#dsim .br .v span{opacity:.75;margin-left:6px}
+#dsim .trk{height:10px;border-radius:5px;background:rgba(255,255,255,.14);margin-top:3px;overflow:hidden}
+#dsim .trk i{display:block;height:100%;border-radius:5px;background:var(--bar);transition:width .35s ease}
+#dsim .br.first .trk i{background:var(--hi)}
+#dsim .cmp{margin-top:20px;padding-top:16px;border-top:1px solid rgba(255,255,255,.25)}
+#dsim .cmp label{display:block;font-weight:700;margin-bottom:6px;color:#fff}
+#dsim .cmp .unit input{background:rgba(255,255,255,.12);color:#fff;border-color:rgba(255,255,255,.4)}
+#dsim .cmp p{margin-top:8px;font-size:15px}
+#dsim .rec{margin-top:20px;padding-top:16px;border-top:1px solid rgba(255,255,255,.25)}
+#dsim .rec:empty{display:none}
+#dsim .rech{font-weight:700;margin:0 0 2px}
+#dsim a.rc{display:block;position:relative;background:#fff;color:var(--ink);border-radius:10px;padding:12px 14px;margin-top:8px;text-decoration:none;border:0;box-shadow:none}
+#dsim a.rc:hover{background:#f2fbfa}
+#dsim a.rc:focus-visible{outline:3px solid var(--hi);outline-offset:2px}
+#dsim .rt{display:block;font-weight:700;color:var(--teal);padding-right:40px;line-height:1.45}
+#dsim .rx{display:block;font-size:14px;color:var(--mute);margin-top:3px;line-height:1.5}
+#dsim .pr{position:absolute;top:11px;right:12px;font-size:11px;font-weight:700;line-height:1.5;border:1px solid var(--mute);border-radius:4px;padding:0 5px;color:var(--mute)}
+#dsim .demo{font-size:13px;opacity:.85;margin-top:8px}
+#dsim .copyrow{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:18px}
+#dsim .bill button{background:#fff;color:#0b3f43;border-color:#fff}
+#dsim .how{font-weight:700;font-size:18px;margin-bottom:4px}
+#dsim .howsub{color:var(--mute);font-size:15px}
+#dsim .grp{margin-top:18px}
+#dsim .grp h4{font-size:14px;color:var(--mute);font-weight:700;margin:0 0 4px;padding-bottom:4px;border-bottom:2px solid var(--ink)}
+#dsim .r{display:grid;grid-template-columns:minmax(0,1fr) 5.2em;gap:4px 12px;align-items:center;padding:8px 0;border-bottom:1px solid var(--rule)}
+#dsim .r.off .nmw b{color:var(--mute);font-weight:500}
+#dsim .r.off .cost{color:var(--mute);font-weight:400}
+#dsim .chk{display:flex;align-items:center;gap:10px;cursor:pointer;min-height:44px;margin:0;font-size:16px}
+#dsim .chk input{appearance:none;-webkit-appearance:none;width:24px;height:24px;min-height:0;padding:0;margin:0;flex:none;border:2px solid var(--mute);border-radius:6px;background:#fff;display:grid;place-content:center;cursor:pointer}
+#dsim .chk input:checked{background:var(--teal);border-color:var(--teal)}
+#dsim .chk input:checked::after{content:"";width:6px;height:11px;border:solid #fff;border-width:0 3px 3px 0;transform:translateY(-1px) rotate(45deg)}
+#dsim .nmw{display:flex;flex-direction:column;line-height:1.35}
+#dsim .nmw b{font-weight:700}
+#dsim .nmw small{font-size:13px;color:var(--mute)}
+#dsim .ctl{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:8px;padding-left:34px}
+#dsim .r.off .ctl{display:none}
+#dsim .more{grid-column:1/-1;justify-self:start;margin:4px 0 2px 34px;background:transparent;color:var(--teal);border:1px dashed var(--teal);min-height:40px;font-size:14px;padding:6px 14px}
+#dsim .ctl .del{min-height:40px}
+#dsim .cnt{display:flex;align-items:center;border:1px solid var(--rule);border-radius:9px;overflow:hidden;flex:none}
+#dsim .cnt button{background:#fff;color:var(--ink);border:0;border-radius:0;min-height:40px;width:40px;padding:0;font-size:18px}
+#dsim .cnt span{min-width:3.2em;text-align:center;font-size:14px;font-weight:700;border-inline:1px solid var(--rule);line-height:40px}
+#dsim .lv{display:flex;border:1px solid var(--rule);border-radius:9px;overflow:hidden;flex:none}
+#dsim .lv button{background:#fff;color:var(--ink);border:0;border-radius:0;min-height:40px;padding:6px 12px;font-size:14px;font-weight:500}
+#dsim .lv button+button{border-left:1px solid var(--rule)}
+#dsim .lv button[aria-pressed=true]{background:var(--teal);color:#fff;font-weight:700}
+#dsim .lv button:disabled{color:#b5bdbf;cursor:default}
+#dsim .always{font-size:13px;color:var(--mute);white-space:nowrap}
+#dsim .cost{text-align:right;font-weight:700}
+#dsim .det{grid-column:1/-1;display:none;grid-template-columns:repeat(4,minmax(0,1fr)) 40px;gap:8px;align-items:end;padding:2px 0 4px 34px}
+#dsim.detail .det{display:grid}
+#dsim .det label{display:block;font-size:12px;color:var(--mute);margin:0}
+#dsim .unit{display:flex;align-items:center;gap:8px}
+#dsim .unit input[type=number]{width:7em;flex:none}
+#dsim input:not([type=checkbox]),#dsim select{font:inherit;font-size:16px;color:var(--ink);background:#fff;border:1px solid var(--rule);border-radius:8px;min-height:44px;height:auto;padding:8px 10px;width:100%;margin:0;box-shadow:none;max-width:none}
+#dsim input[type=number]{text-align:right;font-family:Inter,"Helvetica Neue",Arial,sans-serif}
+#dsim input:focus-visible,#dsim select:focus-visible,#dsim button:focus-visible{outline:3px solid #2bb3a8;outline-offset:2px}
+#dsim button{font:inherit;font-size:15px;font-weight:700;min-height:44px;padding:8px 16px;border-radius:8px;border:1px solid var(--teal);background:var(--teal);color:#fff;cursor:pointer;margin:0;line-height:1.4;width:auto;text-transform:none;box-shadow:none}
+#dsim button.ghost{background:transparent;color:var(--ink);border-color:var(--rule)}
+#dsim .del{background:transparent;border:0;color:var(--mute);padding:0;width:40px;font-size:22px;line-height:1}
+#dsim .opts{margin-top:22px;background:var(--tint);border-radius:12px;padding:14px 16px;display:grid;gap:12px}
+#dsim .opts .row{display:flex;align-items:center;gap:8px 12px;flex-wrap:wrap}
+#dsim .opts .lbl{font-weight:700}
+#dsim .hint{font-size:14px;color:var(--mute)}
+#dsim .addrow{display:none;gap:8px;flex-wrap:wrap}
+#dsim.detail .addrow{display:flex}
+#dsim .addrow select{flex:1 1 220px;width:auto}
+#dsim .tools{display:flex;justify-content:flex-end;margin-top:14px}
+#dsim .note{font-size:14px;color:var(--mute);margin-top:12px}
+@container (max-width:560px){#dsim .det{grid-template-columns:repeat(2,minmax(0,1fr)) 40px;padding-left:0}#dsim .ctl{padding-left:0}#dsim .more{margin-left:0}#dsim .lv button{padding:6px 9px}}
+@media(prefers-reduced-motion:reduce){#dsim .trk i{transition:none}}
+</style>
+<div id="dsim">
+<div class="grid">
+<div class="bill" id="ds-bill" aria-live="polite">
+<div class="bh"><span>ひと月の電気代（目安）</span><span class="num" id="ds-kwh">0 kWh</span></div>
+<div class="big num" id="ds-month">¥0</div>
+<div class="sub"><span>1年で約 <b class="num" id="ds-year">¥0</b></span><span>1日あたり <b class="num" id="ds-day">¥0</b></span></div>
+<p class="find" id="ds-find"></p>
+<div class="bars" id="ds-bars"></div>
+<div class="cmp">
+<label for="ds-alt">別の単価と比べる（電力会社の乗り換えなど）</label>
+<div class="unit"><input id="ds-alt" type="number" inputmode="decimal" min="0" step="0.1" value="28"><span>円/kWh</span></div>
+<p id="ds-cmpOut"></p>
+</div>
+<div class="rec" id="ds-rec"></div>
+<div class="copyrow"><button id="ds-copy" type="button">結果をコピー</button><span id="ds-copied"></span></div>
+</div>
+<div class="list">
+<p class="how">使っている家電にチェックして、使い方を選ぶだけ</p>
+<p class="howsub">数字の入力はいりません。チェックの入った家電は、よくある使い方で計算しています。</p>
+<div id="ds-rows"></div>
+<div class="opts">
+<div class="row"><label class="lbl" for="ds-price">電気料金の単価</label><span class="unit"><input id="ds-price" type="number" inputmode="decimal" min="0" step="0.1" value="31"><span>円/kWh</span></span></div>
+<p class="hint">31円は全国家庭電気製品公正取引協議会の目安単価です。わからなければこのままで大丈夫です。</p>
+<label class="chk"><input type="checkbox" id="ds-detail"><span>数値を細かく入力する（消費電力・時間・日数・台数）</span></label>
+<div class="addrow"><select id="ds-preset" aria-label="追加する家電"></select><button id="ds-addBtn" type="button">家電を追加</button></div>
+</div>
+<div class="tools"><button id="ds-reset" type="button" class="ghost">最初の状態に戻す</button></div>
+<p class="note">消費電力と使用時間は一般的な目安です（少なめ・ふつう・多めの時間は各家電の横に表示）。エアコンはパナソニックが公表している畳数別の期間消費電力量（スタンダードなJシリーズ、東京・木造南向きの条件）、冷蔵庫は同社の容量帯別の年間消費電力量をもとにした目安です。真夏・真冬の厳しい日は、これより多くかかります。大きい冷蔵庫ほど電気代が高いとは限らず、古い機種は今の機種より多く電気を使うことがあります。年額は、チェックした家電だけの合計です。冷房は4.5か月、暖房は5.3か月、こたつと電気ストーブは4か月だけ使う計算です。基本料金・再エネ賦課金・燃料費調整額は含みません。</p>
+</div>
+</div>
+</div>
+<script>
+(function(){
+/* ▼ リンク先の設定：url を自分のブログ記事のURLに書き換えてください。url を "" にするとその枠は出ません。広告リンクの記事は pr:true にすると「PR」と表示されます。 */
+var LINKS={
+aircon:{url:"../kaden/",title:"省エネエアコンは元が取れる？",text:"家電事業部で、最近の機種との差を確かめられます。",pr:false},
+fridge:{url:"../kaden/",title:"冷蔵庫の買い替えは元が取れる？",text:"家電事業部で、何年で元が取れるか判定できます。",pr:false},
+switch:{url:"../data/",title:"電気の単価の計算方法",text:"平均の電気代と計算式を見られます。",pr:false},
+invest:{url:"../kotei/",title:"スマホ代も見直すと？",text:"契約の種類を選ぶだけで、1年に浮く額が出ます。",pr:false}
+};
+/* ▲ 設定ここまで */
+var CAT=["季節の家電","キッチン","リビング・PC","24時間つけっぱなし"];
+function kw(k){return Math.round(k/8.76*10)/10}
+var AB=["6畳","8畳","10畳","14畳","18畳"],AL=["6畳用","8畳用","10畳用","14畳用","18畳用"];
+var ACC={b:AB,lab:AL,w:[70.8,80.2,95.9,139.1,202.9]};
+var ACH={b:AB,lab:AL,w:[159,181.3,197.6,280.6,412.5]};
+var FR={b:["〜340L","400L","500L","600L"],lab:["340L以下（1〜2人）","400L前後（2人）","500L前後（4人）","600L前後（5人）"],k:[322,251,258,259]};FR.w=FR.k.map(kw);
+var P=[
+["エアコン（冷房）",0,30,[3,8,14],1,0,ACC,2],["エアコン（暖房）",0,30,[3,8,14],1,0,ACH,2],["こたつ",200,30,[2,5,8],1,0],["電気ストーブ",800,30,[1,4,8],1,0],["ドラム式洗濯乾燥機（乾燥）",900,15,[1,1.5,2.5],1,0],
+["冷蔵庫",0,30,null,1,1,FR,1],["電子レンジ",1300,30,[0.1,0.2,0.4],1,1],["電気ケトル",1250,30,[0.05,0.1,0.2],1,1],["炊飯器",350,30,[0.3,0.6,1.2],1,1],["食器洗い乾燥機",800,30,[0.5,1,2],1,1],
+["テレビ",120,30,[2,5,8],1,2],["照明（LEDシーリング）",35,30,[3,6,10],3,2],["デスクトップPC",150,30,[2,4,8],1,2],["ゲーミングPC",350,30,[1,3,6],1,2],["ノートPC",30,30,[2,6,10],1,2],["ドライヤー",1200,30,[0.1,0.2,0.4],1,2],
+["Wi-Fiルーター",10,30,null,1,3],["温水洗浄便座",20,30,null,1,3],["待機電力（家全体）",25,30,null,1,3]];
+var LV=["少なめ","ふつう","多め"];
+var KEY="denki-sim-v5";
+function $(id){return document.getElementById("ds-"+id)}
+var root=document.getElementById("dsim");
+function esc(s){return String(s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
+function yen(v){return "¥"+Math.round(v).toLocaleString("ja-JP")}
+function fmt(v,d){return v.toLocaleString("ja-JP",{maximumFractionDigits:d})}
+function hrs(h){return h<1?Math.round(h*60)+"分":fmt(h,1)+"時間"}
+function mk(i,on){var p=P[i],r={pi:i,n:p[0],w:p[1],d:p[2],c:p[4],t:p[3],cat:p[5],lv:p[3]?1:null,h:p[3]?p[3][1]:24,on:on};if(p[6]){r.sz=p[6];r.sv=p[7];r.w=p[6].w[p[7]]}return r}
+function initial(){
+var m=new Date().getMonth()+1,hot=m>=6&&m<=9,cold=m>=11||m<=3;
+var defOn={0:hot,1:cold,5:1,6:1,8:1,10:1,11:1,12:1,15:1,16:1,17:1,18:1};
+return P.map(function(p,i){return mk(i,!!defOn[i])});
+}
+var rows=initial();
+try{var s=JSON.parse(localStorage.getItem(KEY)||"null");if(s&&Array.isArray(s.rows)){rows=s.rows;$("price").value=s.price;$("alt").value=s.alt;$("detail").checked=!!s.detail}}catch(e){}
+function save(){try{localStorage.setItem(KEY,JSON.stringify({rows:rows,price:$("price").value,alt:$("alt").value,detail:$("detail").checked}))}catch(e){}}
+$("preset").innerHTML=P.map(function(p,i){return '<option value="'+i+'">'+esc(p[0])+'（'+fmt(mk(i).w,1)+'W）</option>'}).join("");
+function n(v){var x=parseFloat(v);return isFinite(x)&&x>=0?x:0}
+function kwhOf(r){return r.on?n(r.w)*n(r.h)*n(r.d)*n(r.c)/1000:0}
+function price(){return n($("price").value)}
+/* 1年のうち使う月数：冷房135日、暖房160日（パナソニックの算出条件）、こたつとストーブは4か月、ほかは12か月 */
+var MO={0:4.5,1:5.3,2:4,3:4};
+function mo(r){return MO[r.pi]||12}
+function idx(a,v){var j=a.indexOf(v);return j<0?null:j}
+function sub(r){
+if(!r.on)return "使っていない";
+var a=[];
+if(n(r.d)<30)a.push("月"+fmt(n(r.d),0)+"日");
+if(r.sz)a.push(r.sv!=null?r.sz.lab[r.sv]:"消費電力 "+fmt(n(r.w),1)+"W");
+if(r.sz&&r.sz.k&&r.sv!=null)a.push("年"+r.sz.k[r.sv]+"kWh");
+a.push(r.t?"1日"+hrs(n(r.h)):"24時間つけっぱなし");
+return a.join("・");
+}
+function isAC(r){return r.sz===ACC||r.sz===ACH||r.pi===0||r.pi===1}
+function rowHtml(r,i,last){
+var dis=r.on?'':' disabled';
+var g=function(lab,arr,key,cur,tt){return '<div class="lv" role="group" aria-label="'+esc(r.n+lab)+'">'+arr.map(function(l,j){return '<button type="button" data-'+key+'="'+j+'" aria-pressed="'+(r.on&&cur===j)+'"'+dis+(tt?' title="'+esc(tt[j])+'"':'')+'>'+esc(l)+'</button>'}).join("")+'</div>'};
+var ctl='<div class="ctl">'+(r.sz?g("の大きさ",r.sz.b,"sv",r.sv,r.sz.lab):"")+(r.t?g("の使い方",LV,"lv",r.lv,r.t.map(function(h){return "1日"+hrs(h)})):"")+
+'<div class="cnt" role="group" aria-label="'+esc(r.n)+'の台数"><button type="button" data-cnt="-1" aria-label="1台減らす"'+dis+'>−</button><span class="num">'+fmt(n(r.c),0)+'台</span><button type="button" data-cnt="1" aria-label="1台増やす"'+dis+'>＋</button></div>'+(r.x?'<button class="del" type="button" data-del aria-label="'+esc(r.n)+'を削除">×</button>':'')+'</div>'+(last&&r.on&&isAC(r)?'<button type="button" class="more" data-more="'+r.pi+'">＋ 別の部屋のエアコンを追加</button>':'');
+var f=function(k,l,a){return '<label>'+l+'<input data-k="'+k+'" type="number" '+a+' value="'+esc(r[k])+'"></label>'};
+return '<div class="r'+(r.on?'':' off')+'" data-i="'+i+'"><label class="chk"><input type="checkbox" data-on'+(r.on?' checked':'')+'><span class="nmw"><b>'+esc(r.n)+'</b><small>'+esc(sub(r))+'</small></span></label><div class="cost num">'+(r.on?yen(kwhOf(r)*price()):'—')+'</div>'+ctl+
+'<div class="det">'+f("w","消費電力 W",'inputmode="decimal" min="0" step="0.1"')+f("h","時間/日",'inputmode="decimal" min="0" max="24" step="0.1"')+f("d","日/月",'inputmode="numeric" min="0" max="31" step="1"')+f("c","台数",'inputmode="numeric" min="1" step="1"')+'<button class="del" type="button" data-del aria-label="'+esc(r.n)+'を一覧から削除">×</button></div></div>';
+}
+function render(){
+var seen={};rows.forEach(function(r){if(r.pi==null)return;seen[r.pi]=(seen[r.pi]||0)+1;if(r.x)r.n=P[r.pi][0]+"・部屋"+seen[r.pi]});
+root.classList.toggle("detail",$("detail").checked);
+$("rows").innerHTML=CAT.map(function(c,ci){
+var h=rows.map(function(r,i){if(r.cat!==ci)return "";var last=true;for(var j=i+1;j<rows.length;j++)if(rows[j].pi===r.pi&&rows[j].on)last=false;return rowHtml(r,i,last)}).join("");
+return h?'<div class="grp"><h4>'+c+'</h4>'+h+'</div>':"";
+}).join("");
+calc();
+}
+function calc(){
+var p=price();
+var items=rows.map(function(r){var k=kwhOf(r);return {pi:r.pi,m:mo(r),n:(r.n||"（名前なし）")+(r.on&&n(r.c)>1?" ×"+fmt(n(r.c),0):""),k:k,y:k*p}});
+var tk=items.reduce(function(a,o){return a+o.k},0),ty=tk*p;
+$("kwh").textContent=fmt(tk,1)+" kWh";
+$("month").innerHTML=esc(yen(ty))+"<small>/月</small>";
+var yk=items.reduce(function(a,o){return a+o.k*o.m},0);
+$("year").textContent=yen(yk*p);
+$("day").textContent=yen(ty/30);
+var sorted=items.filter(function(o){return o.y>0}).sort(function(a,b){return b.y-a.y});
+var max=sorted.length?sorted[0].y:1;
+$("bars").innerHTML=sorted.length?sorted.map(function(o,j){return '<div class="br'+(j?'':' first')+'"><div class="top"><span class="nm">'+esc(o.n)+'</span><span class="v num">'+yen(o.y)+'<span>'+Math.round(o.y/ty*100)+'%</span></span></div><div class="trk"><i style="width:'+(o.y/max*100).toFixed(1)+'%"></i></div></div>'}).join(""):'<p>使っている家電にチェックを入れると、ここに内訳が出ます。</p>';
+$("find").textContent=sorted.length?"いちばん電気代がかかっているのは「"+sorted[0].n+"」で、全体の"+Math.round(sorted[0].y/ty*100)+"%（月"+yen(sorted[0].y)+"、年"+yen(sorted[0].y*sorted[0].m)+"）です。":"";
+var a=n($("alt").value),diff=(p-a)*yk;
+$("cmpOut").textContent=!tk?"":Math.abs(diff)<1?"今の単価とほぼ同じです。":diff>0?"単価が"+fmt(a,2)+"円になると、年間 "+yen(diff)+" 安くなります（月平均 "+yen(diff/12)+"）。":"単価が"+fmt(a,2)+"円になると、年間 "+yen(-diff)+" 高くなります。";
+rec(sorted,ty,diff,a);
+window.dsimLast={diff:diff,price:p,alt:a};root.dispatchEvent(new CustomEvent("dsim",{bubbles:true,detail:window.dsimLast}));
+var rs=$("rows").querySelectorAll(".r");
+for(var i=0;i<rs.length;i++){var r=rows[+rs[i].dataset.i];rs[i].querySelector(".cost").textContent=r.on?yen(kwhOf(r)*p):"—";rs[i].querySelector(".nmw small").textContent=sub(r);rs[i].querySelector(".cnt span").textContent=fmt(n(r.c),0)+"台"}
+save();
+}
+function rec(sorted,ty,diff,alt){
+var c=[],top=sorted[0];
+if(top){var pi=top.pi,k=pi===0||pi===1?"aircon":pi===2||pi===3?"heater":pi===5?"fridge":pi>=12&&pi<=14?"pc":null;if(k)c.push({k:k,why:"「"+top.n+"」が電気代の"+Math.round(top.y/ty*100)+"%を占めています。"})}
+if(diff>=1000)c.push({k:"switch",why:"単価"+fmt(alt,2)+"円のプランなら、年間約"+yen(diff)+"安くなる計算です。"});
+if(c.length<2)c.push({k:"invest",why:""});
+c=c.filter(function(o){return LINKS[o.k]&&LINKS[o.k].url}).slice(0,2);
+var demo=c.some(function(o){return LINKS[o.k].url==="#"});
+$("rec").innerHTML=c.length?'<p class="rech">次に見るところ</p>'+c.map(function(o){var L=LINKS[o.k];return '<a class="rc" href="'+esc(L.url)+'"><span class="rt">'+esc(L.title)+'</span><span class="rx">'+esc((o.why?o.why+" ":"")+L.text)+'</span>'+(L.pr?'<span class="pr">PR</span>':"")+'</a>'}).join("")+(demo?'<p class="demo">リンク先はサンプルです。ブログに貼るときに自分の記事のURLに変えます。</p>':""):"";
+}
+function rowOf(el){var e=el.closest(".r");return e?{el:e,i:+e.dataset.i}:null}
+function press(el,key,cur,r){var bs=el.querySelectorAll("[data-"+key+"]");for(var x=0;x<bs.length;x++)bs[x].setAttribute("aria-pressed",String(r.on&&cur===x))}
+$("rows").addEventListener("change",function(e){
+if(!e.target.hasAttribute("data-on"))return;
+var o=rowOf(e.target);rows[o.i].on=e.target.checked;render();
+var cb=$("rows").querySelector('.r[data-i="'+o.i+'"] [data-on]');if(cb)cb.focus();
+});
+$("rows").addEventListener("click",function(e){
+var m=e.target.closest("[data-more]"),o;
+if(m){var pi=+m.dataset.more,at=0,cnt=0;rows.forEach(function(r,j){if(r.pi===pi){at=j;cnt++}});var nr=mk(pi,true);nr.x=true;nr.sv=0;nr.w=nr.sz.w[0];nr.n=P[pi][0]+"・部屋"+(cnt+1);rows.splice(at+1,0,nr);render();var nb=$("rows").querySelector('.r[data-i="'+(at+1)+'"] [data-sv="0"]');if(nb)nb.focus();return}
+var b=e.target.closest("[data-lv],[data-sv],[data-cnt]");
+if(b){o=rowOf(b);var r=rows[o.i],sel;
+if(b.hasAttribute("data-lv")){r.lv=+b.dataset.lv;r.h=r.t[r.lv];sel='[data-lv="'+r.lv+'"]'}
+else if(b.hasAttribute("data-sv")){r.sv=+b.dataset.sv;r.w=r.sz.w[r.sv];sel='[data-sv="'+r.sv+'"]'}
+else{r.c=Math.max(1,Math.min(20,Math.round(n(r.c))+(+b.dataset.cnt)));sel='[data-cnt="'+b.dataset.cnt+'"]'}
+render();var nb=$("rows").querySelector('.r[data-i="'+o.i+'"] '+sel);if(nb)nb.focus();return}
+if(e.target.closest("[data-del]")){o=rowOf(e.target);rows.splice(o.i,1);render()}
+});
+$("rows").addEventListener("input",function(e){
+var k=e.target.dataset.k;if(!k)return;
+var o=rowOf(e.target),r=rows[o.i];r[k]=e.target.value;
+if(k==="h"&&r.t){r.lv=idx(r.t,n(r.h));press(o.el,"lv",r.lv,r)}
+if(k==="w"&&r.sz){r.sv=idx(r.sz.w,n(r.w));press(o.el,"sv",r.sv,r)}
+calc();
+});
+$("rec").addEventListener("click",function(e){if(e.target.closest('a[href="#"]'))e.preventDefault()});
+$("detail").addEventListener("change",render);
+$("addBtn").onclick=function(){var r=mk(+$("preset").value,true);rows.push(r);render()};
+$("reset").onclick=function(){rows=initial();$("price").value=31;$("alt").value=28;$("detail").checked=false;render()};
+$("price").addEventListener("input",calc);
+$("alt").addEventListener("input",calc);
+$("copy").addEventListener("click",function(){
+var p=price(),tk=rows.reduce(function(a,r){return a+kwhOf(r)},0);
+var list=rows.map(function(r){return {n:r.n,y:kwhOf(r)*p}}).filter(function(o){return o.y>0}).sort(function(a,b){return b.y-a.y});
+var txt=["電気代の目安（単価 "+fmt(p,2)+"円/kWh）","ひと月 "+yen(tk*p)+"（"+fmt(tk,1)+" kWh）／1年 "+yen(rows.reduce(function(a,r){return a+kwhOf(r)*mo(r)},0)*p),""].concat(list.map(function(o){return "・"+o.n+"：月 "+yen(o.y)})).join("\n");
+var done=function(m){$("copied").textContent=m;setTimeout(function(){$("copied").textContent=""},2500)};
+if(navigator.clipboard)navigator.clipboard.writeText(txt).then(function(){done("コピーしました")},function(){done("コピーできませんでした")});else done("コピーできませんでした");
+});
+render();
+})();
+</script>
+<!-- 電気代シミュレーター（ブログ埋め込み用）ここまで -->
+
+  <div class="use"><p id="uMsg"></p><button class="go" id="uBtn" type="button"></button></div>
+  <div class="pt" data-pt="denki"></div>
+  <a class="next" href="../">連結決算に戻る</a>
+</div></div></section>
+</main>
+<footer class="band"><div class="in">
+  <p class="brand">めおと商会</p>
+  <p>個人が運営する家計の計算サイトです。会社ではありません。計算結果は目安です。</p>
+  <p id="ad" hidden>「PR」と表示したリンクは広告です。リンク先で申し込みや購入があると、運営者が報酬を受け取ることがあります。</p>
+  <p><a href="../about/">運営者とプライバシー</a></p>
+</div></footer>
+<script src="../app.js"></script>
+</body>
+</html>
