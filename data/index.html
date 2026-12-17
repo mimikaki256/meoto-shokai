@@ -4,13 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>計算方法と出典｜めおと商会</title>
-<meta name="description" content="めおと商会の計算式と、使っているデータの出典です。スマホ代、電気の単価、家電の消費電力量の数字を載せています。">
+<meta name="description" content="めおと商会の計算式と、使っているデータの出典です。スマホ代、保険料、車の維持費、住宅ローン、電気、ガス・水道、食費、ふるさと納税の数字を載せています。">
 <meta name="google-site-verification" content="_ecx49AfI6ieKOJVRYZg3TZn-49O6QrYLqDFr0S_-wI">
 <link rel="canonical" href="https://meoto-shokai.com/data/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="めおと商会">
 <meta property="og:title" content="計算方法と出典｜めおと商会">
-<meta property="og:description" content="めおと商会の計算式と、使っているデータの出典です。スマホ代、電気の単価、家電の消費電力量の数字を載せています。">
+<meta property="og:description" content="めおと商会の計算式と、使っているデータの出典です。スマホ代、保険料、車の維持費、住宅ローン、電気、ガス・水道、食費、ふるさと納税の数字を載せています。">
 <meta property="og:url" content="https://meoto-shokai.com/data/">
 <meta property="og:image" content="https://meoto-shokai.com/og.png">
 <meta property="og:locale" content="ja_JP">
@@ -25,7 +25,7 @@
 <body>
 <header><div class="in">
   <a class="brand" href="../"><svg viewBox="0 0 34 34" aria-hidden="true"><circle cx="13" cy="17" r="11" fill="none" stroke="#0b5d63" stroke-width="4"/><circle cx="21" cy="17" r="11" fill="none" stroke="#14161a" stroke-width="4"/></svg>めおと商会</a>
-  <nav aria-label="メニュー"><a href="../">トップ</a><a href="../kotei/">固定費</a><a href="../denki/">電力</a><a href="../kaden/">家電</a><a href="../data/" aria-current=page>計算方法</a></nav>
+  <nav aria-label="メニュー"><a href="../">トップ</a><a href="../kotei/">通信</a><a href="../hoken/">保険</a><a href="../kuruma/">車</a><a href="../jutaku/">住宅ローン</a><a href="../denki/">電気</a><a href="../gas/">ガス・水道</a><a href="../shokuhi/">食費</a><a href="../subsc/">サブスク</a><a href="../kaden/">家電</a><a href="../zei/">ふるさと納税</a><a href="../data/" aria-current=page>計算方法</a></nav>
 </div></header>
 <main>
 <section id="v-data"><div class="band"><div class="in doc">
@@ -42,8 +42,28 @@
   <table class="src"><thead><tr><th>世帯人数</th><th>平均の電気代（月額）</th></tr></thead><tbody id="tE"></tbody></table>
   <p class="fine">出典：総務省統計局「家計調査 家計収支編」2025年・総世帯（<a href="https://selectra.jp/energy/guides/consumption/heikin-denkidai" target="_blank" rel="noopener">セレクトラの集計</a>より）。31円/kWhは、全国家庭電気製品公正取引協議会の目安単価です。</p>
 
-  <h2>電球とサブスク</h2>
-  <p>電球は、54Wの白熱電球を7.5WのLEDに替え、1日5時間使う場合の計算です（31円/kWhで1個あたり年<span class="num" id="bOne"></span>）。電球の代金は引いていません。サブスクは1つ月1,000円と仮定しています。どちらも、このサイトで決めた仮の条件です。</p>
+
+  <h2>生命保険</h2>
+  <p>1年の差 ＝（今の保険料 − 見直し後の保険料）× 12か月。平均は<a href="https://www.jili.or.jp/lifeplan/houseeconomy/847.html" target="_blank" rel="noopener">生命保険文化センター</a>の調査です。</p>
+
+  <h2>車</h2>
+  <p>ガソリン代 ＝ 走る距離 ÷ 燃費 × 173.5円（2026年12月14日の全国平均）。燃費は軽18km/L、普通車13km/L、ミニバン・SUV11km/Lと、このサイトで仮に決めています。エコドライブの効果は、<a href="https://www.enecho.meti.go.jp/category/saving_and_new/saving/general/howto/car/index.html" target="_blank" rel="noopener">資源エネルギー庁</a>の値（2,000ccの普通車）を割合に直して使っています。</p>
+  <p>2台目を手放す額は、<a href="https://prtimes.jp/main/html/rd/p/000000470.000001545.html" target="_blank" rel="noopener">ソニー損保「2026年 全国カーライフ実態調査」</a>の維持費と自動車税の合計です。普通車は全体の平均と、1.0L超〜1.5Lの税額を使っています。自動車保険の「約2万円（平均）」は、<a href="https://www.mitsui-direct.co.jp/car/feature/evaluation/" target="_blank" rel="noopener">三井ダイレクト損保のアンケート</a>で、大手4社から切り替えて安くなった人523人の平均22,174円を丸めたものです。高くなった人は入っていません。</p>
+
+  <h2>住宅ローン</h2>
+  <p>元利均等返済で、金利が最後まで変わらないとして計算しています。諸費用は残高の3％と仮定し、1年あたりの額は、完済までの差から諸費用を引いて、残りの年数で割ったものです。</p>
+
+  <h2>ガスと水道</h2>
+  <p><a href="https://www.enecho.meti.go.jp/category/saving_and_new/saving/general/howto/bathtoilet/index.html" target="_blank" rel="noopener">資源エネルギー庁「無理のない省エネ節約」</a>の値です。シャワーの短縮は4人家族で年10,030円なので、1人あたり2,508円として人数をかけています。ほかの項目は1世帯あたりです。いくつも選ぶと効果が重なるので、実際の合計は少し小さくなります。</p>
+
+  <h2>食費</h2>
+  <p>外食は1人1回1,200円、家で食べると400円、買う飲み物は1本160円、持参すると40円と、このサイトで仮に決めています。いつもの品の置き換えは、世帯人数別の平均の食費から外食を引いた額に割合をかけています。</p>
+
+  <h2>サブスクと電球</h2>
+  <p>サブスクの月額は、種類ごとにこのサイトで仮に決めた額です。トップでは1つ月1,000円で計算し、サブスク事業部で選ぶと、その合計に切り替わります。電球は、54Wの白熱電球を7.5WのLEDに替え、1日5時間使う場合の計算です（31円/kWhで1個あたり年<span class="num" id="bOne"></span>）。電球の代金は引いていません。</p>
+
+  <h2>ふるさと納税</h2>
+  <p>浮く額 ＝ 上限の目安 × 30％ − 2,000円。返礼品の調達価格が、ルールの上限いっぱいの3割だった場合の最大の額です。現金が戻るのではなく、品物で受け取ります。上限は総務省の目安を、<a href="https://furunavi.jp/deduction.aspx" target="_blank" rel="noopener">ふるなびの早見表</a>（2025年11月時点）から引いています。</p>
 
   <h2>家電の買い替え</h2>
   <p>元が取れる年数 ＝ 買い替え費用 ÷ 年間電気代の差。国のサイトに登録された機種を掲載時期で分け、同じサイズどうしの年間消費電力量の中央値を比べています。</p>
@@ -54,6 +74,7 @@
 </main>
 <footer class="band"><div class="in">
   <p class="brand">めおと商会</p>
+  <p class="flinks"><a href="../kotei/">通信事業部</a><a href="../hoken/">保険事業部</a><a href="../kuruma/">自動車事業部</a><a href="../jutaku/">住宅事業部</a><a href="../denki/">電力事業部</a><a href="../gas/">ガス・水道事業部</a><a href="../shokuhi/">食料事業部</a><a href="../subsc/">サブスク事業部</a><a href="../kaden/">家電事業部</a><a href="../zei/">税務部</a><a href="../data/">計算方法と出典</a></p>
   <p>個人が運営する家計の計算サイトです。会社ではありません。計算結果は目安です。</p>
   <p id="ad" hidden>「PR」と表示したリンクは広告です。リンク先で申し込みや購入があると、運営者が報酬を受け取ることがあります。</p>
   <p><a href="../about/">運営者とプライバシー</a></p>
