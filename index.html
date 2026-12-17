@@ -3,14 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>1年でいくら浮く？ 家計の見直しシミュレーター｜めおと商会</title>
-<meta name="description" content="スマホ、保険、車、住宅ローン、電気、ガス・水道、食費、サブスク、家電、ふるさと納税。10の分野で1年に浮くお金の目安を、選ぶだけで計算できます。公的データや調査の平均をもとにしています。">
+<title>家計の見直し診断｜何から見直すと得かがわかる｜めおと商会</title>
+<meta name="description" content="選ぶだけで、先に見直す3つと、見直さなくていいものがわかる無料の家計診断です。スマホ、保険、車、住宅ローン、電気、ふるさと納税などを、浮く額とかかる時間から「見直しの時給」の順に並べ、日付入りの計画書にします。登録も金額の入力もいりません。">
 <meta name="google-site-verification" content="_ecx49AfI6ieKOJVRYZg3TZn-49O6QrYLqDFr0S_-wI">
 <link rel="canonical" href="https://meoto-shokai.com/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="めおと商会">
-<meta property="og:title" content="1年でいくら浮く？ 家計の見直しシミュレーター｜めおと商会">
-<meta property="og:description" content="スマホ、保険、車、住宅ローン、電気、ガス・水道、食費、サブスク、家電、ふるさと納税。10の分野で1年に浮くお金の目安を、選ぶだけで計算できます。公的データや調査の平均をもとにしています。">
+<meta property="og:title" content="家計の見直し診断｜何から見直すと得かがわかる｜めおと商会">
+<meta property="og:description" content="選ぶだけで、先に見直す3つと、見直さなくていいものがわかる無料の家計診断です。スマホ、保険、車、住宅ローン、電気、ふるさと納税などを、浮く額とかかる時間から「見直しの時給」の順に並べ、日付入りの計画書にします。登録も金額の入力もいりません。">
 <meta property="og:url" content="https://meoto-shokai.com/">
 <meta property="og:image" content="https://meoto-shokai.com/og.png">
 <meta property="og:locale" content="ja_JP">
@@ -25,44 +25,47 @@
 <body>
 <header><div class="in">
   <a class="brand" href="./"><svg viewBox="0 0 34 34" aria-hidden="true"><circle cx="13" cy="17" r="11" fill="none" stroke="#0b5d63" stroke-width="4"/><circle cx="21" cy="17" r="11" fill="none" stroke="#14161a" stroke-width="4"/></svg>めおと商会</a>
-  <nav aria-label="メニュー"><a href="./" aria-current=page>トップ</a><a href="./kotei/">通信</a><a href="./hoken/">保険</a><a href="./kuruma/">車</a><a href="./jutaku/">住宅ローン</a><a href="./denki/">電気</a><a href="./gas/">ガス・水道</a><a href="./shokuhi/">食費</a><a href="./subsc/">サブスク</a><a href="./kaden/">家電</a><a href="./zei/">ふるさと納税</a><a href="./data/">計算方法</a></nav>
+  <nav aria-label="メニュー"><a href="./" aria-current=page>診断</a><a href="./kotei/">通信</a><a href="./hoken/">保険</a><a href="./kuruma/">車</a><a href="./jutaku/">住宅ローン</a><a href="./denki/">電気</a><a href="./gas/">ガス・水道</a><a href="./shokuhi/">食費</a><a href="./subsc/">サブスク</a><a href="./kaden/">家電</a><a href="./zei/">ふるさと納税</a><a href="./data/">計算方法</a></nav>
 </div></header>
 <main>
 <section id="v-top">
-  <div class="band"><div class="in">
-    <p class="dept">わが家の連結決算</p>
-    <h1>家計の見直しで、1年にいくら浮く？</h1>
-    <p class="lead">選ぶだけで、1年に浮くお金の目安が出ます。金額がわからなくても大丈夫です。</p>
+  <div class="band" id="ask"><div class="in">
+    <p class="dept">家計の見直し診断</p>
+    <h1>何から見直すと、いちばん得か。</h1>
+    <p class="lead">9〜16問を選ぶだけで、先に見直す3つと、見直さなくていいものがわかります。食費のような、がまんが続く節約は入れていません。</p>
     <div class="stage">
-      <div>
-        <div data-ch="p1"></div><div data-ch="p2"></div><div data-ch="to"></div>
-        <div data-ch="pp"></div><div data-ch="cut"></div>
-        <div data-ch="bulb"></div><div data-ch="sb"></div>
-        <p class="fine">最初は例が選ばれています。 <button class="plain" id="reset" type="button">最初に戻す</button></p>
-        <div class="pin"><span>1年で浮く目安</span><b class="num" data-o="sum"></b></div>
-      </div>
+      <div class="wz" id="wz"></div>
       <div class="panel">
-        <p class="cap">1年で浮くお金の目安</p>
+        <p class="cap">いま見つかった、1年に浮く額</p>
         <p class="huge num" data-o="sum" aria-live="polite"></p>
-        <p id="ten"></p>
         <div class="dbars" id="bars"></div>
         <p class="fine" id="cnt"></p>
-        <div class="bridge"><p data-blog></p></div>
       </div>
     </div>
+    <div class="pin"><span>いま見つかった額</span><b class="num" data-o="sum"></b></div>
+  </div></div>
+  <div class="band" id="rep" hidden><div class="in">
+    <p class="dept">家計見直し計画書 <span id="rd"></span></p>
+    <h1 tabindex="-1" id="rh"></h1>
+    <div class="panel sum" id="rs"></div>
+    <div id="r3"></div>
+    <div class="rb" id="rb"></div>
+    <div class="act noprint"><button class="go" type="button" id="ics">カレンダーに入れる</button><button class="plain" type="button" id="prt">印刷・PDFで保存</button><button class="plain" type="button" id="redo">答えを変える</button><button class="plain" type="button" id="reset">最初からやり直す</button></div>
+    <p class="fine">浮く額と時間は、平均や仮の条件から出した目安です。<a href="./data/">計算方法と出典</a>にすべて書いています。答えた内容は、お使いのブラウザの中だけに保存され、運営者には送られません。</p>
+    <p class="fine noprint" data-blog></p>
   </div></div>
 
   <div class="band dv"><div class="in">
     <h2>10の事業部</h2>
-    <p class="lead">気になるところから選んでください。計算した結果は、上の連結決算に足されます。</p>
+    <p class="lead">分野ごとに、条件を変えてくわしく計算できます。</p>
     <div class="dvs"><a href="./kotei/"><svg viewBox="0 0 240 92" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="240" height="92" fill="#dfe7e8"/><g stroke="#14161a" stroke-width="3"><rect x="76" y="14" width="40" height="90" rx="7" fill="#0b5d63"/><rect x="126" y="14" width="40" height="90" rx="7" fill="#fff"/></g><path d="M86 34h20M86 46h20M86 58h12" stroke="#fff" stroke-width="4"/><path d="M136 34h12" stroke="#0b5d63" stroke-width="4"/></svg><h3>通信事業部</h3><p class="q">スマホ代が高い気がする</p><p>今の契約を選ぶと、平均との差が出ます。</p><span data-st="kotei">計算する</span></a><a href="./hoken/"><svg viewBox="0 0 240 92" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="240" height="92" fill="#8fd8d1"/><path d="M58 60a62 50 0 0 1 124 0Z" fill="#0b5d63" stroke="#083f44" stroke-width="3"/><path d="M99 60Q102 24 120 12Q138 24 141 60" fill="#fff" stroke="#083f44" stroke-width="3"/><path d="M120 60v34" stroke="#083f44" stroke-width="4"/></svg><h3>保険事業部</h3><p class="q">保険料を払いすぎていないか</p><p>平均とくらべて、減らせる額を出します。</p><span data-st="hoken">計算する</span></a><a href="./kuruma/"><svg viewBox="0 0 240 92" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="240" height="92" fill="#0b5d63"/><path d="M0 78h240" stroke="#8fd8d1" stroke-width="3"/><path d="M62 70V52q0-6 8-8l14-3 14-17q3-4 9-4h32q6 0 10 4l15 17 16 4q8 2 8 9v16Z" fill="#fff"/><path d="M98 40l10-12h14v12Zm32-12h10l11 12h-21Z" fill="#0b5d63"/><circle cx="90" cy="70" r="11" fill="#ffd23f" stroke="#083f44" stroke-width="4"/><circle cx="158" cy="70" r="11" fill="#ffd23f" stroke="#083f44" stroke-width="4"/></svg><h3>自動車事業部</h3><p class="q">車にいくらかかっているのか</p><p>保険・燃料・2台目の費用を計算します。</p><span data-st="kuruma">計算する</span></a><a href="./jutaku/"><svg viewBox="0 0 240 92" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="240" height="92" fill="#ffd23f"/><path d="M0 92V80h240v12Z" fill="#083f44"/><path d="M78 80V46l42-30 42 30v34Z" fill="#fff" stroke="#083f44" stroke-width="3"/><path d="M68 50l52-38 52 38" stroke="#083f44" stroke-width="5" fill="none"/><path d="M110 80V58h20v22Z" fill="#0b5d63"/></svg><h3>住宅事業部</h3><p class="q">住宅ローンは借り換えるべき？</p><p>諸費用を引いて、得か損かを判定します。</p><span data-st="jutaku">計算する</span></a><a href="./denki/"><svg viewBox="0 0 240 92" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="240" height="92" fill="#0b5d63"/><path d="M0 34Q60 52 120 26T240 30M0 44Q60 62 120 36T240 40" stroke="#8fd8d1" stroke-width="2" fill="none"/><path d="M120 12 100 92M120 12l20 80M108 60h24M104 76h32M98 26h44M102 38h36" stroke="#fff" stroke-width="3" fill="none"/></svg><h3>電力事業部</h3><p class="q">電気代の何が高いのか知りたい</p><p>家電を選ぶと、高い順に並びます。</p><span data-st="denki">計算する</span></a><a href="./gas/"><svg viewBox="0 0 240 92" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="240" height="92" fill="#dfe7e8"/><path d="M66 22h44q14 0 14 14v8" stroke="#0b5d63" stroke-width="9" fill="none"/><path d="M104 44h40l8 10H96Z" fill="#083f44"/><path d="M106 62l-4 12M118 62l-2 20M130 62l2 20M142 62l4 12" stroke="#2bb3a8" stroke-width="4" stroke-linecap="round"/></svg><h3>ガス・水道事業部</h3><p class="q">お風呂とシャワーの節約</p><p>続けられそうな工夫を選ぶだけです。</p><span data-st="gas">計算する</span></a><a href="./shokuhi/"><svg viewBox="0 0 240 92" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="240" height="92" fill="#8fd8d1"/><path d="M76 46h88q-4 34-28 40h-32q-24-6-28-40Z" fill="#fff" stroke="#083f44" stroke-width="3"/><path d="M84 46q4-18 18-16 8-12 20-4 14-6 20 6 12 0 14 14Z" fill="#ffd23f" stroke="#083f44" stroke-width="3"/><path d="M150 12 186 50M162 8l32 38" stroke="#0b5d63" stroke-width="5"/></svg><h3>食料事業部</h3><p class="q">食費は無理なく減らせる？</p><p>外食・飲み物・いつもの品で計算します。</p><span data-st="shokuhi">計算する</span></a><a href="./subsc/"><svg viewBox="0 0 240 92" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="240" height="92" fill="#083f44"/><g stroke="#fff" stroke-width="3"><rect x="50" y="22" width="54" height="50" rx="6" fill="#0b5d63"/><rect x="93" y="16" width="54" height="62" rx="6" fill="#ffd23f"/><rect x="136" y="22" width="54" height="50" rx="6" fill="#0b5d63"/></g><path d="M112 34v26l20-13Z" fill="#083f44"/></svg><h3>サブスク事業部</h3><p class="q">使っていないのに払っていないか</p><p>使っていないものを選ぶと合計が出ます。</p><span data-st="subsc">計算する</span></a><a href="./kaden/"><svg viewBox="0 0 240 92" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="240" height="92" fill="#dfe7e8"/><g stroke="#083f44" stroke-width="3"><rect x="58" y="16" width="42" height="90" rx="4" fill="#c7d3d4"/><path d="M58 46h42M92 28v10M92 54v16"/><rect x="136" y="10" width="50" height="96" rx="4" fill="#fff"/><path d="M136 50h50M161 50v56M155 60v12M167 60v12M178 24v14"/></g><path d="M108 58h18m-7-7 7 7-7 7" stroke="#0b5d63" stroke-width="4" fill="none"/></svg><h3>家電事業部</h3><p class="q">家電を買い替えると得なのか</p><p>国のデータで、元が取れるか判定します。</p><span data-st="kaden">計算する</span></a><a href="./zei/"><svg viewBox="0 0 240 92" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="240" height="92" fill="#ffd23f"/><path d="M74 34h92v46H74Z" fill="#fff" stroke="#083f44" stroke-width="3"/><path d="M66 24h108v14H66Z" fill="#0b5d63" stroke="#083f44" stroke-width="3"/><path d="M120 24v56" stroke="#0b5d63" stroke-width="10"/><path d="M120 24q-26-2-22-12 8-8 22 12 14-20 22-12 4 10-22 12Z" fill="#0b5d63"/></svg><h3>税務部</h3><p class="q">ふるさと納税はいくらまで？</p><p>年収を選ぶと、上限と返礼品の目安が出ます。</p><span data-st="zei">計算する</span></a></div>
   </div></div>
 
   <div class="band"><div class="in">
-    <h2>見直しの効果が大きい順</h2>
-    <p class="lead">1年に浮く額の目安です。電気をこまめに消すより、保険・車・スマホを先に見直すほうが効きます。</p>
-    <div class="rank"><a href="./hoken/"><span><b>生命保険を、平均から月1万円にする</b><small>2人以上の世帯。保障の内容が変わります</small></span><i style="--w:100.0%"></i><em class="num">¥233,000</em></a><a href="./kuruma/"><span><b>2台目の軽自動車を手放す</b><small>維持費の平均と税金。代わりの交通費は別です</small></span><i style="--w:63.3%"></i><em class="num">¥147,600</em></a><a href="./kotei/"><span><b>スマホ2台を、大手から格安SIMにする</b><small>通信と通話の平均の差</small></span><i style="--w:28.3%"></i><em class="num">¥65,904</em></a><a href="./jutaku/"><span><b>住宅ローンを2.0％から1.5％に借り換える</b><small>残高2,500万円・残り25年。諸費用3％を引いた1年あたり</small></span><i style="--w:17.9%"></i><em class="num">¥41,754</em></a><a href="./shokuhi/"><span><b>夫婦の外食を月2回減らす</b><small>1人1回800円の差と仮定</small></span><i style="--w:16.5%"></i><em class="num">¥38,400</em></a><a href="./subsc/"><span><b>使っていないサブスクを2つやめる</b><small>1つ月1,000円と仮定</small></span><i style="--w:10.3%"></i><em class="num">¥24,000</em></a><a href="./kuruma/"><span><b>自動車保険を大手からネット型にする</b><small>安くなった人の平均（保険会社のアンケート）</small></span><i style="--w:9.5%"></i><em class="num">¥22,174</em></a><a href="./zei/"><span><b>ふるさと納税を上限までする</b><small>年収500万円・独身か共働き。返礼品3割から2,000円を引いた額</small></span><i style="--w:7.0%"></i><em class="num">¥16,300</em></a><a href="./gas/"><span><b>シャワーを1人1日1分短くする</b><small>4人家族</small></span><i style="--w:4.3%"></i><em class="num">¥10,030</em></a><a href="./denki/"><span><b>電気の単価を1円下げる</b><small>3人世帯の平均</small></span><i style="--w:2.3%"></i><em class="num">¥5,386</em></a><a href="./kaden/"><span><b>65V型のテレビを買い替える</b><small>電気代の差だけ。本体代は引いていません</small></span><i style="--w:0.8%"></i><em class="num">¥1,938</em></a></div>
-    <p class="fine">それぞれ決まった条件での例です。計算のもとは<a href="./data/">計算方法と出典</a>にあります。</p>
+    <h2>見直しの時給ランキング</h2>
+    <p class="lead">1年に浮く額を、手続きにかかる時間で割りました。高いものから手をつけると、同じ手間でたくさん浮きます。</p>
+    <div class="rank"><a href="./subsc/"><span><b>使っていないサブスクを2つやめる</b><small>1つ月1,000円と仮定。1年に¥24,000、約30分</small></span><i style="--w:100.0%"></i><em class="num">¥48,000<small>／時間</small></em></a><a href="./kuruma/"><span><b>ほとんど使わない2台目の軽自動車を手放す</b><small>維持費の平均と税金。1年に¥147,600、約5時間</small></span><i style="--w:61.5%"></i><em class="num">¥29,500<small>／時間</small></em></a><a href="./hoken/"><span><b>生命保険を3割減らす</b><small>平均の年35.3万円から。1年に¥105,900、約4時間</small></span><i style="--w:55.2%"></i><em class="num">¥26,500<small>／時間</small></em></a><a href="./kuruma/"><span><b>自動車保険を大手からネット型にする</b><small>1台。安くなった人の平均（保険会社のアンケート）。1年に¥22,174、約1時間</small></span><i style="--w:46.2%"></i><em class="num">¥22,200<small>／時間</small></em></a><a href="./kotei/"><span><b>スマホ2台を、大手からサブブランドにする</b><small>通信と通話の平均の差。1年に¥41,016、約2時間半</small></span><i style="--w:34.2%"></i><em class="num">¥16,400<small>／時間</small></em></a><a href="./jutaku/"><span><b>住宅ローンを2.5％から1.5％に借り換える</b><small>残高2,500万円・残り20年。諸費用3％を引いた1年あたり。1年に¥104,572、約8時間</small></span><i style="--w:27.2%"></i><em class="num">¥13,100<small>／時間</small></em></a><a href="./zei/"><span><b>ふるさと納税を上限までする</b><small>年収500万円・独身か共働き。品物で受け取る額。1年に¥16,300、約1時間半</small></span><i style="--w:22.6%"></i><em class="num">¥10,900<small>／時間</small></em></a><a href="./denki/"><span><b>電力会社を変えて、単価を1円下げる</b><small>3人世帯の平均。1年に¥5,386、約30分</small></span><i style="--w:22.4%"></i><em class="num">¥10,800<small>／時間</small></em></a><a href="./kaden/"><span><b>白熱電球2個をLEDに替える</b><small>1日5時間使う場合。電球代は別。1年に¥5,261、約30分</small></span><i style="--w:21.9%"></i><em class="num">¥10,500<small>／時間</small></em></a><a href="./kotei/"><span><b>自宅のネット回線を見直す</b><small>月500円下がった場合。1年に¥6,000、約3時間</small></span><i style="--w:4.2%"></i><em class="num">¥2,000<small>／時間</small></em></a><a href="./kaden/"><span><b>電気代のために65V型のテレビを買い替える</b><small>電気代の差だけ。本体代は引いていません。1年に¥1,938、約3時間</small></span><i style="--w:1.3%"></i><em class="num">¥600<small>／時間</small></em></a></div>
+    <p class="fine">決まった条件での例です。時間は、調べる時間と手続きの時間を合わせて、このサイトで見積もりました。計算のもとは<a href="./data/">計算方法と出典</a>にあります。</p>
   </div></div>
 
   <div class="band"><div class="in">
@@ -70,7 +73,7 @@
     <dl>
       <dt>名称</dt><dd>めおと商会（めおとしょうかい）</dd>
       <dt>運営</dt><dd>投資ブログを書いている夫婦（個人）。会社ではありません。</dd>
-      <dt>方針</dt><dd>元が取れない買い替えは「取れない」と書きます。広告の有無で計算結果は変わりません。</dd>
+      <dt>方針</dt><dd>見直さなくていいものは「しなくていい」と書きます。広告の有無で、計算結果や順番は変わりません。</dd>
       <dt>データ</dt><dd>選んだ内容は、お使いのブラウザの中だけに保存され、運営者には送られません。</dd>
     </dl>
   </div></div>

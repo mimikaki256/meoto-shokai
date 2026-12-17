@@ -2,7 +2,8 @@
 const ROOT=document.documentElement.dataset.root;
 /* ▼ 設定：ここだけ書き換えれば使えます。
    BLOG は投資ブログへの案内です。url がブログ、post が「浮いたお金」の下に出す記事です。
-   PARTNERS に書いたものだけが、各事業部の計算結果のすぐ下に表示されます。書き方の例：
+   PARTNERS に書いたものだけが、各事業部の計算結果の下と、診断でその見直しが上位3つに出た人に表示されます。
+   for:"carins" のように書くと、その見直しのときだけ出ます（phone net hoken carins car2 loan elec propane subs furu）。書き方の例：
    kotei:[{url:"https://広告のリンク/",title:"サービス名",text:"ひとこと説明",pr:true}]
    アフィリエイトリンクを含むものは pr:true にすると「PR」と表示されます。 */
 const BLOG={name:"投資夫婦の資産形成術",url:"https://mimikaki.org/",
@@ -10,7 +11,7 @@ const BLOG={name:"投資夫婦の資産形成術",url:"https://mimikaki.org/",
 const PARTNERS={denki:[],kaden:[],hoken:[],kuruma:[],jutaku:[],gas:[],shokuhi:[],subsc:[],zei:[],kotei:[]};
 /* ▲ 設定ここまで */
 
-const KEY="meoto-group-v3",RATE=31,SUBS=1000,BULB=(54-7.5)*5*365/1000*RATE;
+const KEY="meoto-group-v4",RATE=31,SUBS=1000,BULB=(54-7.5)*5*365/1000*RATE;
 const PH={big:["大手4キャリア",4427],online:["オンライン専用プラン",3141],sub:["サブブランド",2718],mvno:["格安SIM（MVNO）",1681]};
 const EL=[["1人",7337],["2人",12144],["3人",13915],["4人",13928],["5人",15665],["6人以上",17322]];
 const K=[
@@ -29,7 +30,7 @@ const MU={
  eco:["運転でできること","",[["e1","ふんわり発進する",.0969],["e2","加速と減速を少なくする",.034],["e3","早めにアクセルを離す",.021],["e4","5秒以上の停車でエンジンを止める",.0201]].map(x=>[x[0],x[1],()=>fuel()*x[2]])],
  sl:["この1か月、使っていないもの","月額は仮の金額",[["v1","動画配信",1000],["v2","動画配信（2つ目）",1000],["mu","音楽",1000],["bk","電子書籍・雑誌",500],["nw","新聞・ニュース",2000],["cl","写真や書類の保存",400],["ap","アプリ・ゲーム",500],["gy","ジム",8000],["wt","ウォーターサーバー",4000],["bx","食品や日用品の定期便",2000]].map(x=>[x[0],x[1],()=>x[2]*12])]
 };
-const init=()=>({p1:"big",p2:"big",to:"sub",pp:1,cut:1,bulb:0,sb:1,net:0,hn:29417,ha:10000,ct:"std",km:7000,ci:22000,c2:"none",eco:["e1"],lb:2500,ly:25,lr:2,ln:1.5,gm:["sh","fu"],out:2,dr:2,pb:5,sl:[],ti:500,tf:0,on:{},sim:false,kd:0,ks:0,kc:K[0].c,kon:false,fx:FX.map(()=>["",""])});
+const init=()=>({p1:"big",p2:"big",to:"sub",pp:1,cut:1,bulb:0,d:{},q:0,fin:false,net:0,hn:29417,ha:10000,ct:"std",km:7000,ci:22000,c2:"none",eco:["e1"],lb:2500,ly:25,lr:2,ln:1.5,gm:["sh","fu"],out:2,dr:2,pb:5,sl:["v2","bk"],ti:500,tf:0,on:{},sim:false,kd:0,ks:0,kc:K[0].c,fx:FX.map(()=>["",""])});
 let st=init();
 try{const s=JSON.parse(localStorage.getItem(KEY)||"null");if(s&&Array.isArray(s.fx)&&s.fx.length===FX.length&&K[s.kd]&&K[s.kd].s[s.ks]&&PH[s.p1]&&PH[s.to]&&EL[s.pp])st={...st,...s}}catch(e){}
 /* このページにない部品は、空の箱で受け流す */
@@ -44,24 +45,24 @@ let el={diff:0,price:31,alt:28};
 
 /* questions: key, title, note, options */
 const phones=[["big","大手（ドコモ・au・ソフトバンク・楽天）"],["online","オンライン専用"],["sub","サブブランド"],["mvno","格安SIM"]];
+/* 診断で答えた額が選択肢にないときは、足して選べるようにする */
+const mine=(k,L,f)=>{const v=st[k],d=st.d;return (k==="hn"||k==="ha"?d.ins>0:d.lb)&&!L.some(o=>o[0]===v)?[...L,[v,f(v)]].sort((a,b)=>a[0]-b[0]):L};
 const Q={
  p1:()=>["スマホ（ひとり目）","今の契約",phones],
  p2:()=>["スマホ（ふたり目）","今の契約",[...phones,["none","いない"]]],
  to:()=>["乗り換えるなら","",[["online","オンライン専用"],["sub","サブブランド"],["mvno","格安SIM"]]],
  pp:()=>["世帯の人数","電気代の平均に使います",EL.map((e,i)=>[i,e[0]])],
  cut:()=>["電気の単価をいくら下げられそう？","1kWhあたり",[[0,"変えない"],[1,"1円"],[2,"2円"],[3,"3円"]]],
- bulb:()=>["白熱電球が残っている数","",[[0,"ない"],[1,"1個"],[3,"3個"],[5,"5個"]]],
- sb:()=>["使っていないサブスク","1つ月1,000円で計算",[[0,"ない"],[1,"1つ"],[2,"2つ"],[3,"3つ"]]],
  net:()=>["自宅のネット回線","月にいくら下げられそう？",[[0,"変えない"],[500,"500円"],[1000,"1,000円"],[2000,"2,000円"]]],
- hn:()=>["今の保険料","家族の合計（月額）",[[5000,"5,000円"],[10000,"1万円"],[20000,"2万円"],[29417,"約3万円（平均）"],[50000,"5万円"]]],
- ha:()=>["見直したあとの保険料","月額",[[0,"0円"],[3000,"3,000円"],[5000,"5,000円"],[10000,"1万円"],[20000,"2万円"]]],
+ hn:()=>["今の保険料","家族の合計（月額）",mine("hn",[[5000,"5,000円"],[10000,"1万円"],[20000,"2万円"],[29417,"約3万円（平均）"],[50000,"5万円"]],v=>v.toLocaleString()+"円")],
+ ha:()=>["見直したあとの保険料","月額",mine("ha",[[0,"0円"],[3000,"3,000円"],[5000,"5,000円"],[10000,"1万円"],[20000,"2万円"]],v=>v.toLocaleString()+"円（3割減）")],
  ct:()=>["おもに乗る車","",Object.entries(CARS).map(([k,c])=>[k,c[0]])],
  km:()=>["1年に走る距離","平均は約6,700km",[[3000,"3,000km"],[5000,"5,000km"],[7000,"7,000km"],[10000,"1万km"],[15000,"1.5万km"]]],
  ci:()=>["自動車保険","見積もりで下がりそうな額（年）",[[0,"変えない"],[10000,"1万円"],[22000,"約2万円（平均）"],[30000,"3万円"]]],
  c2:()=>["2台目の車","",[["none","ない・手放さない"],["kei","軽を手放す"],["std","普通車を手放す"]]],
- lb:()=>["ローンの残高","",[1000,1500,2000,2500,3000,4000].map(v=>[v,v.toLocaleString()+"万円"])],
+ lb:()=>["ローンの残高","",mine("lb",[1000,1500,2000,2500,3000,4000].map(v=>[v,v.toLocaleString()+"万円"]),v=>v.toLocaleString()+"万円")],
  ly:()=>["残りの年数","",[10,15,20,25,30,35].map(v=>[v,v+"年"])],
- lr:()=>["今の金利","年",[1,1.5,2,2.5,3,3.5].map(v=>[v,v.toFixed(1)+"％"])],
+ lr:()=>["今の金利","年",mine("lr",[1,1.5,2,2.5,3,3.5].map(v=>[v,v.toFixed(1)+"％"]),v=>v.toFixed(1)+"％")],
  ln:()=>["新しい金利","年",[1,1.3,1.5,2,2.5].map(v=>[v,v.toFixed(1)+"％"])],
  out:()=>["外食を減らす回数","家族みんなで・月に",[[0,"変えない"],[1,"1回"],[2,"2回"],[4,"4回"]]],
  dr:()=>["外で買う飲み物を、持参に替える","家族の合計・週に",[[0,"変えない"],[2,"2本"],[5,"5本"],[10,"10本"]]],
@@ -76,7 +77,7 @@ function chips(only){all("[data-ch]").forEach((b,j)=>{const k=b.dataset.ch;if(on
  b.innerHTML=`<fieldset><legend>${q[0]}${q[1]?`<small>${q[1]}</small>`:""}</legend><div class="ch">${q[2].map((o,i)=>`<label><input type="radio" id="c-${j}-${i}" name="c-${j}" data-k="${k}" value="${o[0]}">${o[1]}</label>`).join("")}</div></fieldset>`})}
 function multi(){all("[data-mu]").forEach(b=>{const k=b.dataset.mu,m=MU[k];
  b.innerHTML=`<fieldset><legend>${m[0]}${m[1]?`<small>${m[1]}</small>`:""}</legend><ul class="mu">${m[2].map(x=>`<li><label><input type="checkbox" data-m="${k}" value="${x[0]}"><span>${x[1]}</span><b class="num" data-mv="${k}.${x[0]}"></b></label></li>`).join("")}</ul></fieldset>`})}
-const sync=()=>{all("[data-m]").forEach(e=>e.checked=st[e.dataset.m].includes(e.value));all("[data-on]").forEach(e=>e.checked=!!st.on[e.dataset.on]);all("[data-n]").forEach(e=>{if(document.activeElement!==e)e.value=st[e.dataset.n]});all("[data-k]").forEach(e=>e.checked=e.value===String(st[e.dataset.k]));$("kon").checked=st.kon;if(document.activeElement!==$("kcIn"))$("kcIn").value=st.kc};
+const sync=()=>{all("[data-m]").forEach(e=>e.checked=st[e.dataset.m].includes(e.value));all("[data-on]").forEach(e=>e.checked=!!st.on[e.dataset.on]);all("[data-n]").forEach(e=>{if(document.activeElement!==e)e.value=st[e.dataset.n]});all("[data-k]").forEach(e=>e.checked=e.value===String(st[e.dataset.k]));if(document.activeElement!==$("kcIn"))$("kcIn").value=st.kc};
 
 function phone(i){
  const x=st.fx[i],k=st[i?"p2":"p1"];
@@ -88,7 +89,7 @@ const pmt=(p,r,n)=>{const m=r/1200;return m?p*m/(1-Math.pow(1+m,-n)):p/n};
 /* 新しい事業部：v＝1年に浮く額、b＝棒グラフ、m＝ひとこと */
 const DV={
  hoken(){const n=pos(st.hn)*12,a=pos(st.ha)*12,v=Math.max(0,n-a),d=n-353000;
-  return {v,t:v?`月${yen(pos(st.hn))}から${yen(pos(st.ha))}に`:"",b:[{n:"今の保険料",v:n},{n:"見直し後",v:a},{n:"2人以上の世帯の平均",v:353000}],
+  return {v,t:v?`月${yen(pos(st.hn))}から${yen(pos(st.ha))}に`:"",b:[{n:"今の保険料",v:n},{n:"見直し後",v:a},{n:"2人以上の世帯の平均",v:353000},{n:"運営者の家（掛け捨てだけ）",v:36000}],
    m:`<p>${Math.abs(d)<1e3?"今の保険料は、平均とほぼ同じです。":`今の保険料は平均より1年で <b class="num">${yen(Math.abs(d))}</b> ${d>0?"多い":"少ない"}です。`}${v?`見直すと、10年で <b class="num">${man(v*10)}</b> の差です。`:"今の金額のままです。"}</p><p>必要な保障まで減らさないよう、新しい保険が始まってから古い保険をやめてください。</p>`}},
  kuruma(){const e=msum("eco"),c=st.c2==="none"?0:CARS[st.c2][2],v=pos(st.ci)+c+e;
   return {v,t:[pos(st.ci)?"保険":"",c?"2台目":"",e?"燃料":""].filter(Boolean).join("、"),b:[{n:"自動車保険",v:pos(st.ci)},{n:"2台目の車",v:c},{n:"ガソリン代",v:e}],
@@ -101,9 +102,9 @@ const DV={
  shokuhi(){const o=st.out*12*ppl()*800,d=st.dr*52*120,F=FOOD[st.pp],p=(F[0]-F[1])*st.pb/100*12,v=o+d+p;
   return {v,t:[o?"外食":"",d?"飲み物":"",p?"いつもの品":""].filter(Boolean).join("、"),b:[{n:"外食",v:o},{n:"飲み物",v:d},{n:"いつもの品",v:p}],
    m:`<p>${EL[st.pp][0]}世帯の食費の平均は、月 <b class="num">${yen(F[0])}</b>（うち外食 <b class="num">${yen(F[1])}</b>）です。ひと月では <b class="num">${yen(v/12)}</b> の節約になります。</p><p>外食は1人1回800円、飲み物は1本120円の差で計算しています。</p>`}},
- subsc(){const L=MU.sl[2].filter(x=>st.sl.includes(x[0])),v=L.length?msum("sl"):st.sb*SUBS*12;
-  return {v,t:L.length?L.length+"つをやめた場合":v?"使っていない"+st.sb+"つ（1つ月1,000円）":"",b:L.length?L.map(x=>({n:x[1],v:x[2]()})):[{n:"トップで選んだ"+st.sb+"つ",v}],
-   m:`<p>${v?`10年払い続けると <b class="num">${man(v*10)}</b> です。`:"使っていないものがなければ、見直しはいりません。"}${L.length?"":"種類を選ぶと、その合計に切り替わります。"}</p><p>月額は仮の金額です。実際の額は、カードの明細で確かめてください。</p>`}},
+ subsc(){const L=MU.sl[2].filter(x=>st.sl.includes(x[0])),v=msum("sl");
+  return {v,b:L.map(x=>({n:x[1],v:x[2]()})),
+   m:`<p>${v?`10年払い続けると <b class="num">${man(v*10)}</b> です。`:"使っていないものがなければ、見直しはいりません。"}</p><p>月額は仮の金額です。実際の額は、カードの明細で確かめてください。</p>`}},
  zei(){const l=TAX[st.ti][st.tf]*1000,g=l*.3,v=Math.max(0,g-2000);
   return {v,t:v?`上限 ${yen(l)} まで寄付`:"",b:[{n:"寄付の上限の目安",v:l},{n:"返礼品（最大3割）",v:g},{n:"自己負担",v:2000}],
    m:`<p>上限の目安は <b class="num">${yen(l)}</b> です。迷ったら8割の <b class="num">${yen(Math.floor(l*.8/1000)*1000)}</b> くらいに抑えると安全です。</p><p>浮く額は現金ではなく品物です。日用品やお米など、どのみち買うものを選ぶと家計が楽になります。今年の分は12月31日の支払いまでです。</p>`}}
@@ -111,10 +112,110 @@ const DV={
 const GW=[5135, 8884, 10391, 11210, 11603, 14299];
 function saves(){
  const a=phone(0),b=phone(1),x2=st.fx[2],net=x2[0]!==""&&x2[1]!==""?Math.max(0,pos(x2[0])-pos(x2[1]))*12:st.net*12;
- const x=K[st.kd].s[st.ks],kd=Math.max(0,x[1]-x[2])*RATE,led=st.bulb*BULB;
- const e=st.sim?Math.max(0,el.diff):EL[st.pp][1]*12/RATE*st.cut;
- return {a,b,net,kotei:a+b+net,denki:e,kd,led,kaden:led+(st.kon&&K[st.kd].id!=="led"?kd:0)};
+ const x=K[st.kd].s[st.ks];
+ return {a,b,net,kotei:a+b+net,kd:Math.max(0,x[1]-x[2])*RATE};
 }
+
+/* ---- 診断：質問、答えから見直しを選ぶ、日付を決める ---- */
+const MON=[...Array(12)].map((_,i)=>[i+1,i+1+"月"]),UNK=["unk","わからない"];
+const QS=[
+ ["pp","何人で暮らしていますか？","",EL.map((e,i)=>[i,e[0]])],
+ ["ph","スマホは、おもにどの契約ですか？","",[["big","大手（ドコモ・au・ソフトバンク・楽天）"],["sub","サブブランド（ワイモバイル・UQモバイルなど）"],["online","オンライン専用（ahamo・povo・LINEMOなど）"],["mvno","格安SIM"],UNK]],
+ ["phn","家計で払っているスマホは何台？","",[[1,"1台"],[2,"2台"],[3,"3台"],[4,"4台以上"]],d=>d.ph==="big"||d.ph==="unk"],
+ ["net","自宅のネット回線は？","",[["old","3年以上、同じ契約のまま"],["new","3年以内に見直した"],["none","契約していない"]]],
+ ["ins","生命保険・医療保険は、家族の合計で月いくら？","自動車保険と火災保険は入れません",[[0,"入っていない"],[5e3,"1万円より少ない"],[15e3,"1万〜2万円"],[25e3,"2万〜3万円"],[4e4,"3万円より多い"],UNK]],
+ ["subs","この1か月、使っていないサブスクは？","動画、音楽、アプリ、ジムなど",[[0,"ない"],[1,"1つ"],[2,"2つ"],[3,"3つ以上"]]],
+ ["car","車は何台ありますか？","",[[0,"ない"],[1,"1台"],["day","2台以上（どれもよく使う）"],["week","2台以上（2台目は週に1〜2回）"],["rare","2台以上（2台目はほとんど使わない）"]]],
+ ["ci","自動車保険は、どこで入りましたか？","",[["agt","代理店・ディーラー"],["web","ネットで自分で（ネット型）"],UNK],d=>!!d.car],
+ ["cm","自動車保険の満期は何月？","保険証券に書いてあります",[...MON,UNK],d=>!!d.car&&d.ci!==undefined&&d.ci!=="web"],
+ ["home","お住まいは？","",[["rent","賃貸"],["loan","持ち家（ローンあり）"],["own","持ち家（ローンなし）"]]],
+ ["lr","住宅ローンの金利は？","",[[.8,"1％より低い"],[1.3,"1〜1.5％"],[1.8,"1.5〜2％"],[2.5,"2％より高い"],UNK],d=>d.home==="loan"],
+ ["lb","ローンの残りは、いくらくらい？","",[[700,"1,000万円より少ない"],[1500,"1,000万〜2,000万円"],[2500,"2,000万〜3,000万円"],[3500,"3,000万円より多い"]],d=>d.home==="loan"&&d.lr>1.5],
+ ["elec","電力会社を変えたことはありますか？","",[["no","ない（地域の大手のまま）"],["yes","変えたことがある"],UNK]],
+ ["gas","ガスの種類は？","",[["city","都市ガス"],["lp","プロパンガス"],["none","オール電化"],UNK],d=>d.home&&d.home!=="rent"],
+ ["furu","今年、ふるさと納税をしましたか？","",[["yes","上限近くまでした"],["no","していない・少しだけ"]]],
+ ["inc","寄付する人の年収は？","額面で、いちばん近いもの",[[0,"300万円より少ない"],[300,"300万円"],[400,"400万円"],[500,"500万円"],[600,"600万円"],[700,"700万円"],[800,"800万円以上"],UNK],d=>d.furu==="no"]
+];
+const qs=()=>QS.filter(q=>!q[4]||q[4](st.d));
+function diag(){
+ const d=st.d,A=[],N=[],O=st.on,n=d.pp===undefined?2:d.pp+1;
+ const add=(id,k,t,v,h,f,x)=>{if(v>=3000&&v/h>=1000)A.push({id,k,t,v:Math.round(v),h,f,...x});else N.push([t,v>=3000?`浮くのは1年で約${yen(v)}ですが、約${hr(h)}かかります。手間に見合いません。`:x&&x.no||`変えても1年で約${yen(v)}です。急がなくて大丈夫です。`])};
+ const un=(a,t)=>a==="unk"?t:"";
+ if(d.ph&&(d.phn||!["big","unk"].includes(d.ph))){const s=saves();
+  if(O.kotei&&s.a+s.b>0)add("phone","kotei","スマホの契約を変える",s.a+s.b,2.5,"契約中の会社のアプリで、直近3か月のデータ使用量を見る",{n:"通信事業部で計算した額です（2台分まで）。"});
+  else if(d.phn&&["big","unk"].includes(d.ph))add("phone","kotei",`スマホ${d.phn}台を、大手からサブブランドに変える`,(PH.big[1]-PH.sub[1])*12*d.phn,1.5+.5*d.phn,"契約中の会社のアプリで、直近3か月のデータ使用量を見る",{n:un(d.ph,"大手の契約だった場合の額です。")});
+  else N.push(["スマホの契約","もう大手より安い契約です。"])}
+ if(d.net==="old"||(O.kotei&&saves().net>0))add("net","kotei","自宅のネット回線を見直す",O.kotei&&saves().net>0?saves().net:6000,3,"今の月額と、解約金がかからない時期を確かめる",{n:"月500円下がった場合の額です。工事の立ち会いが必要なことがあります。"});
+ else if(d.net==="new")N.push(["自宅のネット回線","見直したばかりです。次は契約の更新月で十分です。"]);
+ if(d.ins!==undefined){const m=d.ins==="unk"?29417:d.ins,v=DV.hoken().v;
+  if(O.hoken&&v>0)add("hoken","hoken","保険料を見直す",v,4,"保険証券を全部出して、1枚に書き出す",{n:"保険事業部で計算した額です。新しい保険が始まってから、古い保険をやめます。"});
+  else if(m>1e4)add("hoken","hoken","生命保険・医療保険を見直す",m*.3*12,4,"保険証券を全部出して、1枚に書き出す",{n:(d.ins==="unk"?"平均の保険料で、":"")+"3割減った場合の額です。新しい保険が始まってから、古い保険をやめます。"});
+  else N.push(["生命保険・医療保険",m?"平均よりだいぶ少ない保険料です。減らすより、足りているかを確かめるほうが大事です。":"減らすものはありません。万一のときに困らないかだけ確かめてください。"])}
+ if(d.subs!==undefined){const v=O.subsc?DV.subsc().v:d.subs*SUBS*12;if(v)add("subs","subsc","使っていないサブスクをやめる",v,.5,"カードの明細を2か月分見て、使っていないものに印をつける",{n:O.subsc?"サブスク事業部で計算した額です。":"1つ月1,000円とした場合の額です。"});else N.push(["サブスク","使っていないものがありません。"])}
+ const two=["day","week","rare"].includes(d.car)?d.car:"";
+ if(d.car&&d.ci){const c=two==="day"?2:1;
+  if(d.ci==="web")N.push(["自動車保険","もうネット型です。満期の案内が来たときに、値上がりしていないかだけ見れば十分です。"]);
+  else if(O.kuruma||d.cm!==undefined)add("carins","kuruma","自動車保険を、ネット型と見積もりでくらべる",O.kuruma&&pos(st.ci)?pos(st.ci):22174*c,.5+.5*c,"保険証券を手元に出して、同じ条件で見積もりを取る",{n:O.kuruma?"自動車事業部で選んだ額です。":(two&&two!=="day"?"残す1台の分です。":"")+"切り替えて安くなった人の平均です。安くならない人もいます。",m:d.cm})}
+ if(two==="day")N.push(["2台目の車","ほとんど毎日使っているので、今のままが合っています。"]);
+ else if(two)add("car2","kuruma","2台目の車を手放す",CARS.kei[2]-(two==="week"?104000:0),5,"1か月のあいだ、2台目を使った日に印をつける",{n:two==="week"?"軽自動車の維持費から、カーシェアなどに週2,000円使うとして引いた額です。":"軽自動車の維持費と税金です。"});
+ if(d.home==="loan"&&d.lr!==undefined){const t="住宅ローンの借り換え",no="今の金利なら、借り換えの諸費用のほうが大きくなります。今のままで大丈夫です。";
+  if(d.lr==="unk")N.push([t,"金利がわかるまでは急がなくて大丈夫です。返済予定表を見て、2％より高ければ住宅事業部で計算してください。"]);
+  else if(d.lr<1.5)N.push([t,no]);
+  else if(d.lb){const P=d.lb*1e4,g=((pmt(P,d.lr,240)-pmt(P,1.5,240))*240-P*.03)/20,v=O.jutaku?DV.jutaku().v:g;if(v<3000)N.push([t,no]);else add("loan","jutaku","住宅ローンを借り換える",v,8,"返済予定表を出して、残高と金利を確かめる",{n:O.jutaku?"住宅事業部で計算した額です。":"残り20年、新しい金利1.5％で、諸費用3％を引いた額です。固定から変動に替えると、金利が上がるリスクがあります。"})}}
+ if(d.elec){if(d.elec==="yes")N.push(["電力会社","一度見直しているので、次は単価が上がったときで十分です。"]);
+  else add("elec","denki","電力会社をくらべる",st.sim?Math.max(0,el.diff):EL[n-1][1]*12/RATE,.5,"検針票で、1か月の使用量（kWh）を見る",{n:st.sim?"電力事業部で計算した額です。":`${EL[n-1][0]}世帯の平均で、単価が1円下がった場合の額です。`})}
+ if(d.gas==="lp"&&d.home){add("propane","gas","プロパンガスの会社をくらべる",9511*.1*12,1,"検針票で、基本料金と1m³の単価を見る",{n:"月10m³使い、1割下がった場合の額です。"})}
+ if(d.furu==="yes")N.push(["ふるさと納税","今年の分は終わっています。"]);
+ else if(d.furu&&d.inc!==undefined){const v=O.zei?DV.zei().v:d.inc>0?TAX[d.inc][n>1?1:0]*300-2000:0;
+  if(d.inc==="unk"&&!O.zei)N.push(["ふるさと納税","年収がわかってからで大丈夫です。源泉徴収票を見て、税務部で計算してください。"]);
+  else add("furu","zei","ふるさと納税で、日用品やお米を受け取る",v,1.5,"今年の年収を見積もって、上限を確かめる",{no:"上限が小さいので、急がなくて大丈夫です。",n:(O.zei?"税務部で計算した額です。":(n>1?"夫婦（配偶者控除あり）":"独身")+"の上限までの場合です。")+"現金ではなく品物で受け取ります。"})}
+ if(st.fin)N.push(["電気代のための家電の買い替え","冷蔵庫やテレビは、電気代の差だけでは10年たっても元が取れないことがほとんどです。壊れたときに選べば十分です。"]);
+ return {A:A.sort((a,b)=>b.v/b.h-a.v/a.h),N};
+}
+const DAY=864e5,jd=t=>`${t.getMonth()+1}月${t.getDate()}日`;
+function plan(){
+ const {A,N}=diag(),now=new Date(),t0=new Date(now.getFullYear(),now.getMonth(),now.getDate()),W=[],P=[];
+ A.forEach(a=>{
+  if(a.id==="carins"&&a.m>0){const y=t0.getFullYear()+(a.m<t0.getMonth()+1?1:0),s=new Date(y,a.m-3,1);
+   if(s>t0){a.at=new Date(+s+((6-s.getDay()+7)%7)*DAY);a.tag=`満期は${a.m}月`;return W.push(a)}a.tag=`満期は${a.m}月。今がちょうどいい時期です`}
+  if(a.id==="furu"&&t0.getMonth()>9){a.tag="12月31日の支払いまで";a.first=1}
+  P.push(a)});
+ const fx=P.findIndex(a=>a.first);if(fx>2)P.splice(2,0,P.splice(fx,1)[0]);
+ const sat=new Date(+t0+((6-t0.getDay()+7)%7)*DAY);
+ const top=P.slice(0,3),rest=P.slice(3);
+ [...top].sort((a,b)=>(b.first||0)-(a.first||0)).forEach((a,i)=>a.at=new Date(sat.getFullYear(),sat.getMonth(),sat.getDate()+7*i));
+ return {top,rest,wait:W,keep:N,now};
+}
+const hr=h=>h<1?Math.round(h*60)+"分":(h%1?Math.floor(h)+"時間半":h+"時間");
+const per=a=>yen(Math.round(a.v/a.h/100)*100);
+function wizard(focus){
+ const L=qs();st.q=Math.max(0,Math.min(st.q,L.length-1));const q=L[st.q];
+ $("wz").innerHTML=`<p class="pg"><span>${st.q+1}問目</span><i style="--w:${st.q/L.length*100}%"></i><span>あと${L.length-st.q}問ほど</span></p><h2 tabindex="-1">${q[1]}</h2>${q[2]?`<p class="lead">${q[2]}</p>`:""}<div class="opts${q[0]==="cm"?" m":""}">${q[3].map((o,i)=>`<button type="button" data-a="${i}" aria-pressed="${st.d[q[0]]===o[0]}">${o[1]}</button>`).join("")}</div>${st.q?`<button class="plain bk" type="button" data-bk>前の質問に戻る</button>`:""}`;
+ if(focus){const h=$("wz").querySelector("h2");if(h){h.focus({preventScroll:true});if(h.getBoundingClientRect().top<0)h.scrollIntoView({block:"center"})}}
+}
+function report(){
+ const p=plan(),T=p.top,v=T.reduce((t,a)=>t+a.v,0),h=T.reduce((t,a)=>t+a.h,0),all3=[...T,...p.rest,...p.wait].reduce((t,a)=>t+a.v,0);
+ $("rd").textContent=`${p.now.getFullYear()}年${jd(p.now)}`;
+ $("rh").textContent=T.length?`先に見直すのは、この${T.length>1?T.length+"つ":"1つ"}です。`:"今すぐ見直すものはありません。";
+ $("rs").innerHTML=T.length?`<div><p class="cap">${T.length>1?T.length+"つで":""}1年に浮く目安</p><p class="huge num">${yen(v)}</p></div><div><p>かかる時間は、合わせて約${hr(h)}。1時間あたり <b class="num">${yen(Math.round(v/h/100)*100)}</b> です。</p>${p.rest.length+p.wait.length?`<p>残りも全部見直すと、1年で <b class="num">${yen(all3)}</b> になります。</p>`:""}</div>`:"<p>答えの範囲では、急いで変えるところが見つかりませんでした。よく見直されている家計です。</p>";
+ const of=a=>PARTNERS[a.k].filter(x=>x.url&&(!x.for||x.for===a.id));
+ $("ics").hidden=!(T.length||p.wait.length);
+ $("r3").innerHTML=T.map((a,i)=>`<div class="it"><b>${i+1}</b><div>${a.tag?`<span class="tag">${a.tag}</span>`:""}<h2>${a.t}</h2><div class="fa"><span>1年に浮く額<b class="num">${yen(a.v)}</b></span><span>かかる時間<b>約${hr(a.h)}</b></span><span>見直しの時給<b class="num">${per(a)}</b></span><span>やる日<b>${jd(a.at)}（土）</b></span></div><p class="fs"><b>最初にやること</b>${a.f}</p><small>${a.n||""}</small><p class="lk"><a href="${to(a.k)}">条件を変えてくわしく計算する</a></p>${of(a).length?`<div class="pt">${of(a).map(offer).join("")}</div>`:""}</div></div>`).join("");
+ const li=(a,t)=>`<li><a href="${to(a.k)}">${a.t}</a><span>1年に ${yen(a.v)}、約${hr(a.h)}、時給 ${per(a)}${t||""}</span></li>`;
+ $("rb").innerHTML=(p.rest.length||p.wait.length?`<div>${p.wait.length?`<h2>時期を待つもの</h2><ul>${p.wait.map(a=>li(a,`。${a.tag}なので、${a.at.getFullYear()}年${jd(a.at)}ごろに始めます`)).join("")}</ul>`:""}${p.rest.length?`<h2${p.wait.length?' style="margin-top:30px"':""}>そのあとで見直すもの</h2><ul>${p.rest.map(a=>li(a)).join("")}</ul>`:""}</div>`:"")+`<div><h2>見直さなくていいもの</h2><ul>${p.keep.map(k=>`<li><b>${k[0]}</b><span>${k[1]}</span></li>`).join("")}</ul></div>`;
+ if(T.some(a=>of(a).some(x=>x.pr)))$("ad").hidden=false;
+}
+const offer=x=>`<a href="${esc(x.url)}" target="_blank" rel="noopener${x.pr?" sponsored":""}"><b>${esc(x.title)}</b>${x.pr?"<em>PR</em>":""}<br>${esc(x.text||"")}</a>`;
+/* 答えを、各事業部の最初の選択にも写す */
+function carry(){const d=st.d;if(d.pp!==undefined)st.pp=d.pp;
+ if(PH[d.ph]&&!st.on.kotei){st.p1=d.ph;st.p2=d.phn>1?d.ph:d.phn?"none":st.p2}
+ if(d.ins>0&&!st.on.hoken){st.hn=d.ins;st.ha=d.ins*.7}
+ if(d.lb&&!st.on.jutaku){st.lb=d.lb;st.lr=d.lr;st.ly=20;st.ln=1.5}
+ if(d.car==="rare"&&!st.on.kuruma)st.c2="kei";
+ if(d.inc>0&&!st.on.zei){st.ti=d.inc;st.tf=d.pp>0?1:0}}
+function icsFile(){const p=plan(),z=n=>String(n).padStart(2,"0"),D=t=>t.getFullYear()+z(t.getMonth()+1)+z(t.getDate()),e=s=>s.replace(/([,;\\])/g,"\\$1");
+ return ["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//meoto-shokai//kakei//JA",...[...p.top,...p.wait].flatMap(a=>["BEGIN:VEVENT",`UID:${a.id}-${D(a.at)}@meoto-shokai.com`,`DTSTAMP:${D(p.now)}T000000Z`,`DTSTART;VALUE=DATE:${D(a.at)}`,`SUMMARY:${e("家計の見直し："+a.t)}`,`DESCRIPTION:${e(`最初にやること：${a.f}。1年に浮く目安 ${yen(a.v)}、約${hr(a.h)}。`)}`,"END:VEVENT"]),"END:VCALENDAR",""].join("\r\n")}
+const to=id=>ROOT+id+"/";
 const bars=(L,mx)=>L.map(b=>`<${b.h?`a href="${b.h}"`:"div style=display:block"}${b.v===mx&&mx?' class="hi"':""}><div><b>${b.n}</b><span class="num">${yen(b.v)}</span></div><i style="--w:${mx?b.v/mx*100:0}%"></i>${b.t?`<small>${b.t}</small>`:""}</${b.h?"a":"div"}>`).join("");
 function pay(svg,s,c,ky,pb){
   const W=svg.clientWidth,H=svg.clientHeight;if(!W||!H)return;
@@ -126,23 +227,16 @@ function pay(svg,s,c,ky,pb){
 }
 
 
-const to=id=>ROOT+id+"/";
 function draw(){
  const s=saves(),N={},c=K[st.kd],x=c.s[st.ks],cost=pos(st.kc);
  for(const k in DV)N[k]=DV[k]();
- const used=k=>k==="subsc"||!!st.on[k];
- const S=s.kotei+s.denki+s.kaden+Object.keys(N).reduce((t,k)=>t+(used(k)?N[k].v:0),0);
- all('[data-o="sum"]').forEach(e=>e.textContent=yen(S));
- $("ten").innerHTML=S?`そのまま10年貯めると <b class="num">${man(S*10)}</b> になります。`:"今の契約がもう安いか、見直す項目が選ばれていません。";
- const kt=[s.a+s.b?"スマホ "+yen(s.a+s.b):"",s.net?"ネット回線 "+yen(s.net):""].filter(Boolean).join("、");
- const et=st.sim?`電力事業部の計算（単価${el.price}円から${el.alt}円）`:st.cut?`${EL[st.pp][0]}世帯の平均で、単価を${st.cut}円下げた場合`:"単価は変えない設定です";
- const dt=[st.bulb?`電球${st.bulb}個をLEDに`:"",st.kon&&c.id!=="led"?c.n+"の買い替え":""].filter(Boolean).join("、")||"見直す家電が選ばれていません";
- const V1={kotei:[s.kotei,kt],denki:[s.denki,et],kaden:[s.kaden,dt]},NM={"kotei": "通信事業部", "hoken": "保険事業部", "kuruma": "自動車事業部", "jutaku": "住宅事業部", "denki": "電力事業部", "gas": "ガス・水道事業部", "shokuhi": "食料事業部", "subsc": "サブスク事業部", "kaden": "家電事業部", "zei": "税務部"};
- const T=Object.keys(NM).map(k=>({k,n:NM[k],v:V1[k]?V1[k][0]:used(k)?N[k].v:0,t:V1[k]?V1[k][1]:N[k].t,h:to(k)}));
- const U=T.filter(t=>t.v>0).sort((a,b)=>b.v-a.v);
- $("bars").innerHTML=bars(U,U.length?U[0].v:0);
- $("cnt").textContent=`10事業部のうち${U.length}つを計上しています。`+(U.length<10?"下の事業部で計算すると、ここに足されます。":"");
- T.forEach(t=>all(`[data-st="${t.k}"]`).forEach(e=>e.innerHTML=t.v>0?`1年で <b class="num">${yen(t.v)}</b>`:"計算する"));
+ const G=diag(),sum=G.A.reduce((t,a)=>t+a.v,0),V1={kotei:s.kotei,denki:Math.max(0,el.diff)};
+ $("ask").hidden=st.fin;$("rep").hidden=!st.fin;if(st.fin)report();
+ all('[data-o="sum"]').forEach(e=>e.textContent=yen(sum));
+ const U=[...G.A].sort((a,b)=>b.v-a.v).slice(0,5);
+ $("bars").innerHTML=bars(U.map(a=>({n:a.t,v:a.v})),U.length?U[0].v:0);
+ $("cnt").textContent=G.A.length?`${G.A.length}つ見つかりました。最後まで答えると、かかる時間も入れて順番を決めます。`:"答えるたびに、見直すと浮く額がここに足されます。金額を調べる必要はありません。";
+ all("[data-st]").forEach(e=>{const k=e.dataset.st,v=st.on[k]?(V1[k]??N[k].v):G.A.filter(a=>a.k===k).reduce((t,a)=>t+a.v,0);e.innerHTML=v>0?`1年で <b class="num">${yen(v)}</b>`:"計算する"});
  for(const k in N){const r=N[k];
   all(`[data-big="${k}"]`).forEach(e=>{e.textContent=r.big||yen(r.v);e.classList.toggle("txt",!!r.big)});
   all(`[data-bars="${k}"]`).forEach(e=>e.innerHTML=bars(r.b,Math.max(0,...r.b.map(b=>b.v))));
@@ -154,14 +248,13 @@ function draw(){
  $("fBars").innerHTML=bars(F,Math.max(...F.map(f=>f.v)));
  st.fx.forEach((f,i)=>{const d=$("fd"+i);if(d)d.textContent=f[0]!==""&&f[1]!==""?yen(Math.max(0,pos(f[0])-pos(f[1]))*12):"−"});
  /* electricity */
- $("uMsg").innerHTML=st.sim?`連結決算には、ここで計算した差額 <b class="num">${yen(Math.max(0,el.diff))}</b> を使っています。`:`ここで計算した差額は1年で <b class="num">${yen(Math.max(0,el.diff))}</b> です。連結決算には、今は世帯人数の平均を使っています。`;
- $("uBtn").textContent=st.sim?"平均での計算に戻す":"この結果を決算に使う";
+ $("uMsg").innerHTML=`ここで計算した差額は1年で <b class="num">${yen(Math.max(0,el.diff))}</b> です。${st.sim?"診断の計画書に、この額を使っています。":"診断の計画書では、世帯人数の平均を使っています。"}`;
+ $("uBtn").textContent=st.sim?"平均での計算に戻す":"この結果を計画書に使う";
  /* appliances */
- $("kon").parentNode.hidden=c.id==="led";
  const pb=s.kd?cost/s.kd:Infinity,Y=c.id==="led"?5:10,bal=s.kd*Y-cost;
  $("kBig").innerHTML=!cost?"−":!s.kd?"取れません":pb>99?"99年以上":pb<1?Math.max(0,Math.ceil(pb*12))+"<small>か月</small>":pb.toFixed(1)+"<small>年</small>";
  $("kMsg").innerHTML=!cost?"<p>買い替え費用を選ぶか入力すると、何年で元が取れるかが出ます。</p>":s.kd?`<p>電気代の差は1年で <b class="num">${yen(s.kd)}</b>。${Y}年使うと、差し引き <b class="num">${yen(Math.abs(bal))}</b> の${bal>=0?"プラス":"マイナス"}です。</p><p>${bal>=0?"電気代だけで元が取れる買い替えです。":"電気代のためだけに急いで買い替えるのは損です。壊れたときや、容量を変えたいときに選ぶのが合っています。"}</p>`:"<p>このサイズでは、最近の機種のほうが電気代が安いとは言えません。新しさより、機種ごとの消費電力量を見比べて選ぶのが合っています。</p>";
- $("kNote").textContent=c.id==="led"?"54Wの白熱電球と7.5WのLEDの比較です（31円/kWh）。連結決算には、トップの「白熱電球が残っている数」を選ぶと入ります。":`${c.y}に掲載された${x[3]}機種（中央値 ${x[1]}kWh）と、2025〜2026年に掲載された${x[4]}機種（${x[2]}kWh）の比較です（31円/kWh）。これより古い家電は、差がもっと大きいことがあります。`;
+ $("kNote").textContent=c.id==="led"?"54Wの白熱電球と7.5WのLEDの比較です（31円/kWh）。":`${c.y}に掲載された${x[3]}機種（中央値 ${x[1]}kWh）と、2025〜2026年に掲載された${x[4]}機種（${x[2]}kWh）の比較です（31円/kWh）。これより古い家電は、差がもっと大きいことがあります。`;
  pay($("cK"),s.kd,cost,Y,pb);
  try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}
 }
@@ -169,22 +262,29 @@ function draw(){
 const fxRows=()=>{$("fx").innerHTML=FX.map((f,i)=>`<tr><td>${f}</td>${[0,1].map(j=>`<td><input id="f${i}${j}" type="number" inputmode="numeric" min="0" step="100" data-f="${i},${j}" value="${esc(st.fx[i][j])}" aria-label="${f} ${j?"見直し後":"今"}の月額"></td>`).join("")}<td class="num" id="fd${i}"></td></tr>`).join("")};
 document.addEventListener("input",e=>{
  const t=e.target;
- if(t.dataset.f){const [i,j]=t.dataset.f.split(",");st.fx[i][j]=t.value;return draw()}
- if(t.id==="kon"){st.kon=t.checked;return draw()}
+ if(t.dataset.f){const [i,j]=t.dataset.f.split(",");st.fx[i][j]=t.value;st.on.kotei??=true;sync();return draw()}
  if(t.id==="kcIn"){st.kc=t.value;sync();return draw()}
- const own=()=>{const p=t.closest("section[id]");const i=p&&p.id.slice(2);if(i&&DV[i]&&st.on[i]===undefined)st.on[i]=true};
+ const own=()=>{const p=t.closest("section[id]");const i=p&&p.id.slice(2);if(["kotei","hoken","kuruma","jutaku","subsc","zei"].includes(i)&&st.on[i]===undefined)st.on[i]=true};
  if(t.dataset.on){st.on[t.dataset.on]=t.checked;return draw()}
  if(t.dataset.m){const g=t.dataset.m;st[g]=st[g].filter(v=>v!==t.value);if(t.checked)st[g].push(t.value);own();sync();return draw()}
  if(t.dataset.n){st[t.dataset.n]=t.value;own();sync();return draw()}
  const k=t.dataset.k;if(!k)return;
  own();
  st[k]=["p1","p2","to","ct","c2"].includes(k)?t.value:+t.value;
- if(k==="cut"||(k==="pp"&&t.closest("#v-top")))st.sim=false;
  if(k==="kd"){st.ks=0;st.kc=K[st.kd].c;chips(["ks","kc"])}
  sync();draw();
 });
 $("uBtn").onclick=()=>{st.sim=!st.sim;draw()};
-$("reset").onclick=()=>{st=init();chips(["ks","kc"]);fxRows();el={diff:0,price:31,alt:28};try{localStorage.removeItem("denki-sim-v5")}catch(e){}$("ds-reset").click();sync();draw()};
+$("wz").onclick=e=>{const b=e.target.closest("button");if(!b)return;
+ if("bk" in b.dataset){st.q--;wizard(true);return draw()}
+ const q=qs()[st.q];st.d[q[0]]=q[3][+b.dataset.a][0];
+ const ok=new Set(qs().map(x=>x[0]));Object.keys(st.d).forEach(k=>{if(!ok.has(k))delete st.d[k]});
+ if(st.q+1>=qs().length){st.fin=true;carry();chips();sync();draw();const p=$("rep");scrollTo(0,p.offsetTop);$("rh").focus({preventScroll:true})}
+ else{st.q++;wizard(true);draw()}};
+$("redo").onclick=()=>{st.fin=false;st.q=0;wizard();draw();scrollTo(0,0)};
+$("prt").onclick=()=>print();
+$("ics").onclick=()=>{const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([icsFile()],{type:"text/calendar;charset=utf-8"}));a.download="kakei-minaoshi.ics";document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),6e4)};
+$("reset").onclick=()=>{st=init();chips();fxRows();wizard();scrollTo(0,0);el={diff:0,price:31,alt:28};try{localStorage.removeItem("denki-sim-v5")}catch(e){}$("ds-reset").click();sync();draw()};
 
 /* the electricity tool reports its result here */
 if(st.el&&isFinite(st.el.diff)&&isFinite(st.el.price)&&isFinite(st.el.alt))el=st.el;
@@ -193,10 +293,10 @@ if(window.dsimLast)el=st.el=window.dsimLast;
 
 /* sister blog, partners and source tables */
 const lk=(u,t)=>u?`<a href="${esc(u)}" target="_blank" rel="noopener">${esc(t)}</a>`:`<b>${esc(t)}</b>`,bl=lk(BLOG.url,BLOG.name);
-all("[data-blog]").forEach(e=>e.innerHTML="この金額を毎月の積立に足すと、どう変わる？ 姉妹ブログの「"+lk(BLOG.post.url,BLOG.post.title)+"」で書いています。");
+all("[data-blog]").forEach(e=>e.innerHTML="浮いたお金を毎月の積立に足すと、どう変わる？ 姉妹ブログの「"+lk(BLOG.post.url,BLOG.post.title)+"」で書いています。");
 all("[data-blog2]").forEach(e=>e.innerHTML="投資の話は、姉妹ブログ「"+bl+"」にまとめています。");
 let ads=false;
-all("[data-pt]").forEach(b=>{const L=PARTNERS[b.dataset.pt].filter(x=>x.url);b.hidden=!L.length;ads=ads||L.some(x=>x.pr);b.innerHTML="<h3>次にできること</h3>"+L.map(x=>`<a href="${esc(x.url)}" target="_blank" rel="noopener${x.pr?" sponsored":""}"><b>${esc(x.title)}</b>${x.pr?"<em>PR</em>":""}<br>${esc(x.text||"")}</a>`).join("")});
+all("[data-pt]").forEach(b=>{const L=PARTNERS[b.dataset.pt].filter(x=>x.url);b.hidden=!L.length;ads=ads||L.some(x=>x.pr);b.innerHTML="<h3>次にできること</h3>"+L.map(offer).join("")});
 $("ad").hidden=!ads;
 $("tP").innerHTML=Object.values(PH).map(p=>`<tr><td>${p[0]}</td><td class="num">${yen(p[1])}</td></tr>`).join("");
 $("tE").innerHTML=EL.map(p=>`<tr><td>${p[0]}</td><td class="num">${yen(p[1])}</td></tr>`).join("");
@@ -205,6 +305,6 @@ $("tK").innerHTML=K.filter(k=>k.id!=="led").map(k=>k.s.map(x=>{const d=(x[1]-x[2
 
 let lastW=0;
 const wo=new ResizeObserver(es=>{const w=es[0].contentRect.width;if(w!==lastW){lastW=w;draw()}});wo.observe(document.body);
-chips();multi();fxRows();sync();draw();
+chips();multi();fxRows();wizard();sync();draw();
 const cur=document.querySelector("nav a[aria-current]");if(cur)cur.parentNode.scrollLeft=cur.offsetLeft-cur.parentNode.offsetLeft-60;
 }

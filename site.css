@@ -1,5 +1,5 @@
 /* VOICE work: a trading house's annual report, applied to one household
-   IDEA 連結決算: pick a few options, each division reports what it saves, head office adds it up
+   IDEA 見直しの時給: answer by tapping, get the three things to fix first, ranked by yen saved per hour of effort
    PICTURE the choice form beside the teal result panel with each division as a bar
    COLOUR white ground, ink, group teal fields, electric yellow for the one figure that matters
    TYPE Shippori Mincho B1 for company lettering, Zen Kaku Gothic New for text, Inter for figures
@@ -37,24 +37,52 @@ input[type=checkbox]{width:24px;height:24px;accent-color:var(--teal);margin:0}
 .huge{font-size:clamp(42px,6.2vw,72px);font-weight:800;line-height:1.05;letter-spacing:-.02em;color:var(--hi);margin:6px 0}
 .huge.txt{font-size:clamp(30px,4vw,46px);letter-spacing:0}
 .huge small{font-size:.42em;letter-spacing:0;margin-left:3px}
+.wz{display:flex;flex-direction:column}
+.wz .pg{display:flex;align-items:center;gap:14px;font-size:14px;color:var(--mute);font-weight:700}
+.wz .pg i{flex:1;height:6px;border-radius:3px;background:var(--rule);overflow:hidden}.wz .pg i::before{content:"";display:block;height:100%;width:var(--w);background:var(--teal)}
+.wz h2{margin:24px 0 2px;outline:0}
+.opts{display:grid;gap:10px;margin:18px 0}
+.opts.m{grid-template-columns:repeat(4,1fr)}
+.opts button{font:inherit;font-weight:700;text-align:left;min-height:54px;padding:10px 18px;border:1px solid #aab6b9;border-radius:10px;background:#fff;color:var(--ink);cursor:pointer}
+.opts.m button{text-align:center;padding:10px 4px}
+.opts button:hover{border-color:var(--teal);color:var(--teal)}
+.opts button[aria-pressed=true]{background:var(--teal);border-color:var(--teal);color:#fff}
+.wz .bk{align-self:flex-start;margin-top:auto}
+.sum{margin-top:22px;display:grid;grid-template-columns:minmax(0,1fr);gap:10px 40px;align-items:center}
+.sum p+p{margin-top:6px}
+.it{display:grid;grid-template-columns:54px minmax(0,1fr);gap:0 16px;padding:26px 0;border-bottom:1px solid var(--rule)}
+.it>b{font:800 46px/1 "Shippori Mincho B1","Yu Mincho",serif;color:var(--teal)}
+.it h2{font-size:clamp(21px,2.3vw,27px);margin:0}
+.fa{display:flex;flex-wrap:wrap;gap:8px 30px;margin:12px 0}
+.fa span{font-size:14px;color:var(--mute)}.fa b{display:block;font-size:20px;color:var(--ink);line-height:1.3}
+.it .fs{background:var(--tint);border-radius:8px;padding:12px 16px}
+.it .fs b{display:block;font-size:14px;color:var(--teal)}
+.it small{display:block;color:var(--mute);font-size:14px;margin-top:8px}
+.it a,.rb a,.fine a{color:var(--teal);font-weight:700}
+.it .lk{margin-top:12px}.it .pt{margin-top:14px}
+.tag{display:inline-block;background:var(--hi);color:var(--ink);border-radius:5px;padding:1px 9px;font-weight:700;font-size:14px;margin-bottom:6px}
+.rb{display:grid;grid-template-columns:minmax(0,1fr);gap:34px 56px;margin-top:36px}
+.rb ul{margin:12px 0 0;padding:0;list-style:none;border-top:2px solid var(--ink)}
+.rb li{padding:12px 0;border-bottom:1px solid var(--rule)}.rb li span{display:block;color:var(--mute);font-size:15px}
+.act{display:flex;flex-wrap:wrap;gap:10px;margin-top:30px}
+@media(min-width:960px){.sum{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.rb{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.it{grid-template-columns:76px minmax(0,1fr)}.it>b{font-size:60px}.wz{min-height:470px}}
+@media print{header,footer,.noprint,#v-top>.band:not(#rep),.it .pt,.it .lk{display:none!important}.band{padding:0}.panel{background:#fff!important;color:#000!important;border:2px solid #000}.panel .huge{color:#000!important}.it{break-inside:avoid;padding:14px 0}body{font-size:13px}}
 .mu{margin:0;padding:0;list-style:none;clear:both}
 .mu label{display:flex;align-items:center;gap:12px;min-height:48px;border-top:1px solid var(--rule);cursor:pointer;padding:6px 0}
 .mu li:first-child label{border-top:0}
 .mu span{flex:1}.mu b{font-weight:600}
-.guide{display:grid;grid-template-columns:minmax(0,1fr);gap:44px}
+.guide{display:grid;grid-template-columns:minmax(0,1fr);gap:40px 56px}
 .guide h2{font-size:clamp(22px,2.3vw,27px)}
-.guide ol{margin:14px 0 0;padding-left:1.5em;display:grid;gap:14px}
+.guide ol{margin:4px 0 16px;padding-left:1.5em;display:grid;gap:12px}
 .guide li::marker{color:var(--teal);font-weight:800}
-.guide details{border-color:#c3d2d3;background:none}.guide details p{padding:0 0 14px;max-width:64ch}
+.guide details{border-color:#c3d2d3}.guide details p{padding:0 0 14px;max-width:64ch}
 .guide details:first-of-type{margin-top:12px}
 .guide a{color:var(--teal);font-weight:700;overflow-wrap:anywhere}
-.case{background:#fff;border:1px solid var(--rule);border-radius:12px;padding:20px 22px}
-.case h3{font-family:"Shippori Mincho B1","Yu Mincho",serif;font-size:21px}
-.case p+p{margin-top:8px}
+.guide .bl{margin-top:16px;font-size:15px}
 .sc{overflow-x:auto}.sc+.sc{margin-top:14px}
-@media(min-width:960px){.guide{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px 56px}.guide>.case{grid-column:1/-1}.guide>div:last-child:nth-child(odd):not(.case){grid-column:1/-1}.guide:has(.case)>div:last-child{grid-column:1/-1}.guide:not(:has(.case))>div:last-child:nth-child(3){grid-column:1/-1}}
+@media(min-width:960px){.guide:has(>div+div){grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
 .rank{margin-top:20px;border-top:2px solid var(--ink)}
-.rank a{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr) 7em;gap:4px 20px;align-items:center;padding:12px 0;border-bottom:1px solid var(--rule);color:var(--ink);text-decoration:none}
+.rank a{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr) 9.5em;gap:4px 20px;align-items:center;padding:12px 0;border-bottom:1px solid var(--rule);color:var(--ink);text-decoration:none}
 .rank a:hover b{color:var(--teal);text-decoration:underline}
 .rank small{display:block;color:var(--mute);font-size:14px}
 .rank i{display:block;height:14px;border-radius:3px;background:var(--teal);width:var(--w)}
