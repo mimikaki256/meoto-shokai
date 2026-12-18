@@ -30,9 +30,17 @@ const FOOD=[[44659, 9761], [79340, 10805], [92240, 14899], [103384, 20472], [112
 const MU={
  gm:["やってみること","",[["sh","シャワーを1人1日1分短くする",n=>2507.5*n],["lv","お湯をためる量を2〜3cm減らす",()=>4580],["iv","家族が間をあけずに入る",n=>n>1?2940:0],["bt","お風呂の温度を42℃から40℃にする",()=>2070],["st","シャワーの温度を42℃から40℃にする",()=>2000],["fu","お風呂にふたをする",()=>1470],["di","食器を洗うお湯を40℃から38℃にする",()=>1300]]],
  eco:["運転でできること","",[["e1","ふんわり発進する",.0969],["e2","加速と減速を少なくする",.034],["e3","早めにアクセルを離す",.021],["e4","5秒以上の停車でエンジンを止める",.0201]].map(x=>[x[0],x[1],()=>fuel()*x[2]])],
- sl:["この1か月、使っていないもの","1か月と1年の額（目安）",[["v1","動画配信",1500],["v2","動画配信（2つ目）",1000],["mu","音楽",1100],["bk","電子書籍・雑誌",980],["nw","新聞・ニュース",2000],["op","スマホの有料オプション",500],["cl","写真や書類の保存",400],["ap","アプリ・ゲーム",500],["gy","ジム",7000],["wt","ウォーターサーバー",4000],["bx","食品や日用品の定期便",2000]].map(x=>[x[0],x[1],()=>x[2]*12,x[2]])]
+ sl:["この1か月、使っていないもの","1か月と1年の額（目安）",[["v1","動画配信",1500],["v2","動画配信（2つ目）",1000],["mu","音楽",1100],["bk","電子書籍・雑誌",980],["nw","新聞・ニュース",2000],["op","スマホの有料オプション",500],["cl","写真や書類の保存",400],["ap","アプリ・ゲーム",500],["gy","ジム",7000],["wt","ウォーターサーバー",4000],["bx","食品や日用品の定期便",2000]].map(x=>[x[0],x[1],()=>x[2]*12,x[2]])],
+ tc:["当てはまるもの","右は、1年に戻る・減る額の目安",[
+  ["md","家族の医療費が、1年で10万円を超えた",()=>tsave(1e5,1e5)],
+  ["sm","市販の薬を、1年で1万2千円より多く買った",()=>st.tc.includes("md")?0:tsave(18000,18000)],
+  ["lf","生命保険・医療保険の控除証明書を、会社に出していない",()=>tsave(st.tf>1?6e4:4e4,28000)],
+  ["eq","地震保険の控除証明書を、会社に出していない",()=>tsave(2e4,1e4)],
+  ["fy","仕送りしている親や、16歳以上の子どもを、扶養に書いていない",()=>tsave(38e4,33e4)],
+  ["ic","iDeCoを、まだしていない",()=>st.wk==="hw"?0:Math.max(0,tsave(ideco()*12,ideco()*12)-2052)],
+  ["hl","住宅ローンを組んだ1年目なのに、確定申告をしていない",()=>{const x=tx();return Math.round(Math.min(175000,x.it+Math.min(x.rt,97500)))}]]]
 };
-const init=()=>({p1:"big",p2:"big",to:"sub",pp:1,cut:1,bulb:0,d:{},q:0,fin:false,net:0,hn:29417,ha:10000,ct:"std",km:7000,ci:22000,c2:"none",eco:["e1"],lb:2500,ly:25,lr:2,ln:1.5,gm:["sh","fu"],out:2,dr:2,pb:5,sl:["v2","bk"],hs:"m",fl:0,cn:1,nu:[],ti:500,tf:0,on:{},sim:false,kd:0,ks:0,kc:K[0].c,fx:FX.map(()=>["",""])});
+const init=()=>({p1:"big",p2:"big",to:"sub",pp:1,cut:1,bulb:0,d:{},q:0,fin:false,net:0,hn:29417,ha:10000,ct:"std",km:7000,ci:22000,c2:"none",eco:["e1"],lb:2500,ly:25,lr:2,ln:1.5,gm:["sh","fu"],out:2,dr:2,pb:5,sl:["v2","bk"],hs:"m",fl:0,cn:1,nu:[],wk:"co",im:10000,tc:["ic"],ti:500,tf:0,on:{},sim:false,kd:0,ks:0,kc:K[0].c,fx:FX.map(()=>["",""])});
 let st=init();
 try{const s=JSON.parse(localStorage.getItem(KEY)||"null");if(s&&Array.isArray(s.fx)&&s.fx.length===FX.length&&K[s.kd]&&K[s.kd].s[s.ks]&&PH[s.p1]&&PH[s.to]&&EL[s.pp])st={...st,...s}}catch(e){}
 /* このページにない部品は、空の箱で受け流す */
@@ -72,8 +80,10 @@ const Q={
  out:()=>["外食を減らす回数","家族みんなで・月に",[[0,"変えない"],[1,"1回"],[2,"2回"],[4,"4回"]]],
  dr:()=>["外で買う飲み物を、持参に替える","家族の合計・週に",[[0,"変えない"],[2,"2本"],[5,"5本"],[10,"10本"]]],
  pb:()=>["いつもの食品を、安い品に替える","家で食べる分の",[[0,"変えない"],[3,"3％"],[5,"5％"],[10,"10％"]]],
- ti:()=>["年収","寄付する人ひとりの額面",Object.keys(TAX).map(v=>[+v,(+v).toLocaleString()+"万円"])],
+ ti:()=>["年収","税金を払う人ひとりの額面",Object.keys(TAX).map(v=>[+v,(+v).toLocaleString()+"万円"])],
  tf:()=>["家族構成","中学生以下の子どもは数えません",TAXF.map((t,i)=>[i,t])],
+ wk:()=>["働き方","",[["co","会社員（会社の年金なし）"],["cp","会社員（企業年金あり）・公務員"],["se","自営業・フリーランス"],["hw","専業主婦・主夫"]]],
+ im:()=>["iDeCoの掛け金","始めるなら、月に",[[5000,"5,000円"],[10000,"1万円"],[20000,"2万円"],[30000,"3万円"]]],
  kd:()=>["買い替える家電","",K.map((k,i)=>[i,k.n])],
  ks:()=>["サイズ・種類","",K[st.kd].s.map((s,i)=>[i,s[0]])],
  kc:()=>["新しい家電の値段","本体＋取り付け",K[st.kd].cs.map(c=>[c,c<1e4?c.toLocaleString()+"円":c/1e4+"万円"])]
@@ -92,6 +102,14 @@ function phone(i){
 const ppl=()=>+st.pp+1,msum=k=>MU[k][2].filter(x=>st[k].includes(x[0])).reduce((t,x)=>t+x[2](ppl()),0);
 const pmt=(p,r,n)=>{const m=r/1200;return m?p*m/(1-Math.pow(1+m,-n)):p/n};
 /* 新しい事業部：v＝1年に浮く額、b＝棒グラフ、m＝ひとこと */
+/* 税金：年収と家族構成から、所得税の税率と額、住民税の額を出す（2026年分の目安） */
+const TXD=[[0,0],[38,33],[38,33],[63,45],[76,66],[101,78]],IDL={co:62000,cp:62000,se:75000,hw:23000};
+function tx(){const y=st.ti*1e4,se=st.wk==="se",kd=se?0:y<=36e5?y*.3+8e4:y<=66e5?y*.2+44e4:y<=85e5?y*.1+110e4:195e4,s=y-kd,sh=y*.15,kb=s<=489e4?104e4:s<=655e4?67e4:62e4,[a,b]=TXD[st.tf]||[0,0];
+ const t=Math.max(0,s-sh-kb-a*1e4),B=[[195e4,.05,0],[330e4,.1,97500],[695e4,.2,427500],[900e4,.23,636000],[18e6,.33,1536000],[4e7,.4,2796000],[1/0,.45,4796000]].find(x=>t<=x[0]);
+ return {r:B[1],it:Math.max(0,(t*B[1]-B[2])*1.021),rt:Math.max(0,s-sh-43e4-b*1e4)*.1}}
+const tsave=(D,Dr)=>{const x=tx();return Math.round(Math.min(x.it,D*x.r*1.021)+Math.min(x.rt,Dr*.1))},ideco=()=>Math.min(st.im,IDL[st.wk]||62000);
+const TN={md:"医療費控除",sm:"セルフメディケーション税制",lf:"生命保険料控除",eq:"地震保険料控除",fy:"扶養控除",ic:"iDeCo",hl:"住宅ローン控除"};
+const TP={md:[2,"確定申告"],sm:[2,"確定申告"],lf:[.25,"年末調整で証明書を出す"],eq:[.25,"年末調整で証明書を出す"],fy:[.5,"年末調整の扶養の書類に書く"],ic:[2,"金融機関で口座を申し込む"],hl:[3,"確定申告（2年目からは年末調整）"]};
 const DV={
  hoken(){const n=pos(st.hn)*12,a=pos(st.ha)*12,v=Math.max(0,n-a),d=n-353000;
   return {v,t:v?`月${yen(pos(st.hn))}から${yen(pos(st.ha))}に`:"",b:[{n:"今の保険料",v:n},{n:"見直し後",v:a},{n:"2人以上の世帯の平均",v:353000},{n:"運営者の家（掛け捨てだけ）",v:36000}],
@@ -295,6 +313,14 @@ function draw(){
  $("kNote").textContent=c.id==="led"?"60W形の白熱電球（54W）とLED電球（7.5W）を、1日5時間使う場合です。電気代は1kWh＝31円で計算しています。":`${c.y}ごろに売られていた${c.n}（${x[3]}機種）と、いま売られている${c.n}（${x[4]}機種）の、同じサイズでの電気代のまん中の値をくらべています。電気代は1kWh＝31円で計算しています。これより古い家電なら、差はもっと大きいことがあります。`;
  $("kBars").innerHTML=bars([{n:c.id==="led"?"白熱電球":`${c.y}ごろの${c.n}`,v:Math.round(x[1]*31)},{n:c.id==="led"?"LED電球":`いまの${c.n}`,v:Math.round(x[2]*31)}],Math.round(Math.max(x[1],x[2])*31));
  $("kLink").innerHTML=`機種ごとに「本体の値段＋電気代」でくらべたいときは、姉妹サイトの <a href="https://kadencost.com/${c.id==="led"?"bulb":c.id}/" target="_blank" rel="noopener">家電トータルコスト比較（${c.id==="led"?"LED電球":c.n}）</a> で調べられます。`;
+ {const se=st.wk==="se",L=MU.tc[2].filter(x=>st.tc.includes(x[0])).map(x=>{const h=se&&x[0]!=="ic"?.5:TP[x[0]][0];return {id:x[0],v:x[2](),h}}).sort((a,b)=>b.v-a.v),A=L.filter(a=>a.v>=3000&&a.v/a.h>=1000),Z=L.filter(a=>!A.includes(a)&&!(a.id==="sm"&&st.tc.includes("md"))),T=A.reduce((t,a)=>t+a.v,0),has=k=>st.tc.includes(k);
+  $("tBig").textContent=yen(T);
+  $("tBars").innerHTML=bars(A.map(a=>({n:TN[a.id],v:a.v,t:`${se&&a.id!=="ic"?"確定申告に書く":TP[a.id][1]}・約${hr(a.h)}・見直しの時給 ${yen(Math.round(a.v/a.h))}`})),Math.max(0,...A.map(a=>a.v)));
+  $("tMsg").innerHTML=(L.length?"":"<p>当てはまるものを選ぶと、戻る税金と減る税金の目安が出ます。</p>")
+   +(Z.length?`<p>手間に見合わないもの：${Z.map(a=>`${TN[a.id]}（${yen(a.v)}、約${hr(a.h)}）`).join("、")}。${has("md")&&has("sm")?"医療費控除とセルフメディケーション税制は、どちらか1つしか使えません。":""}</p>`:"")
+   +(has("ic")?(st.wk==="hw"?"<p>収入がなく税金を払っていない人は、iDeCoで税金は減りません。</p>":`<p>iDeCoは、60歳まで引き出せません。受け取るときに税金がかかることもあります。手数料（年約2,000円）は引いてあります。掛け金の上限は、2027年1月の引き落とし分から月${yen(IDL[st.wk])}${st.wk==="cp"?"から、会社の年金の掛け金を引いた額":""}です。</p>`):"")
+   +(has("lf")||has("eq")||has("fy")?"<p>今年の年末調整が終わっていても、翌年1月末までなら会社がやり直してくれることがあります。間に合わなければ確定申告です。</p>":"")
+   +(L.length?"<p>出し忘れた控除は、5年前の分まで確定申告で取り戻せます。確定申告をする年は、ふるさと納税のワンストップ特例が使えなくなるので、寄付した分も申告書に書きます。</p>":"");}
  pay($("cK"),s.kd,cost,Y,pb);
  try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}
 }
@@ -311,7 +337,7 @@ document.addEventListener("input",e=>{
  if(t.dataset.n){st[t.dataset.n]=t.value;own();sync();return draw()}
  const k=t.dataset.k;if(!k)return;
  own();
- st[k]=["p1","p2","to","ct","c2","hs"].includes(k)?t.value:+t.value;
+ st[k]=["p1","p2","to","ct","c2","hs","wk"].includes(k)?t.value:+t.value;
  if(k==="kd"){st.ks=0;st.kc=K[st.kd].c;chips(["ks","kc"])}
  sync();draw();
 });
