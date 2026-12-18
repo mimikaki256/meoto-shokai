@@ -268,7 +268,7 @@ function report(){
  $("rh").textContent=T.length?`先に見直すのは、この${T.length>1?T.length+"つ":"1つ"}です。`:"今すぐ見直すものはありません。";
  $("rs").innerHTML=T.length?`<div><p class="cap">${T.length>1?T.length+"つで":""}1年に浮く目安</p><p class="huge num">${yen(v)}</p></div><div><p>あなたがやる時間は、合わせて約${hr(h)}。1時間あたり <b class="num">${yen(Math.round(v/h/100)*100)}</b> です。</p>${T.length>1?`<p>全部やらなくても大丈夫です。1つ目だけで、1年に <b class="num">${yen(T[0].v)}</b> 浮きます。</p>`:""}${p.rest.length+p.wait.length?`<p>残りも全部見直すと、1年で <b class="num">${yen(all3)}</b> になります。</p>`:""}</div>`:"<p>答えの範囲では、急いで変えるところが見つかりませんでした。よく見直されている家計です。</p>";
  const of=a=>PARTNERS[a.k].filter(x=>(x.url||x.banner)&&(!x.for||x.for===a.id));
- $("ics").hidden=!(T.length||p.wait.length);
+ $("ics").hidden=!(T.length||p.wait.length);$("shr").hidden=!T.length;
  $("r3").innerHTML=T.map((a,i)=>`<div class="it"><b>${i+1}</b><div>${a.tag?`<span class="tag">${a.tag}</span>`:""}<h2>${a.t}</h2><div class="fa"><span>1年に浮く額<b class="num">${yen(a.v)}</b></span><span>かかる時間<b>約${hr(a.h)}</b></span><span>見直しの時給<b class="num">${per(a)}</b></span><span>やる日<b>${jd(a.at)}（土）</b></span></div><p class="fs"><b>いちばんラクなやり方（あなたがやるのは約${hr(a.h)}）</b>${a.lz}</p>${cmp(a)}${a.sh>a.h?`<details class="me"><summary>自分で調べて決めるなら（約${hr(a.sh)}）</summary><p>最初に、${a.f.replace(/。$/,"")}ところから始めます。</p></details>`:""}${a.alt?`<p class="alt"><b>光回線を残したいとき</b>${a.alt}</p>`:""}<small>${a.n||""}</small><p class="lk"><a href="${to(a.k)}">条件を変えてくわしく計算する</a></p></div></div>`).join("");
  const li=(a,t)=>`<li><a href="${to(a.k)}">${a.t}</a><span>1年に ${yen(a.v)}、約${hr(a.h)}、時給 ${per(a)}${t||""}</span></li>`;
  $("rb").innerHTML=(p.rest.length||p.wait.length?`<div>${p.wait.length?`<h2>時期を待つもの</h2><ul>${p.wait.map(a=>li(a,`。${a.tag}なので、${a.at.getFullYear()}年${jd(a.at)}ごろに始めます`)).join("")}</ul>`:""}${p.rest.length?`<h2${p.wait.length?' style="margin-top:30px"':""}>そのあとで見直すもの</h2><ul>${p.rest.map(a=>li(a)).join("")}</ul>`:""}</div>`:"")+`<div><h2>見直さなくていいもの</h2><ul>${p.keep.map(k=>`<li><b>${k[0]}</b><span>${k[1]}</span></li>`).join("")}</ul></div>`;
@@ -386,6 +386,10 @@ $("wz").onclick=e=>{const b=e.target.closest("button");if(!b)return;
  else{st.q++;wizard(true);draw()}};
 $("redo").onclick=()=>{st.fin=false;st.q=0;wizard();draw();scrollTo(0,0)};
 $("prt").onclick=()=>print();
+$("shr").onclick=async()=>{const p=plan(),T=p.top,u="https://meoto-shokai.com/";
+ const txt=["家計見直し計画書（めおと商会）","先に見直すもの：",...T.map((a,i)=>`${i+1}. ${a.t}（1年 ${yen(a.v)}・${jd(a.at)}）`),`合わせて1年に ${yen(T.reduce((s,a)=>s+a.v,0))} 浮く目安`].join("\n");
+ if(navigator.share){try{await navigator.share({title:"家計見直し計画書",text:txt,url:u})}catch(e){}return}
+ window.open("https://line.me/R/share?text="+encodeURIComponent(txt+"\n"+u),"_blank","noopener")};
 $("ics").onclick=()=>{const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([icsFile()],{type:"text/calendar;charset=utf-8"}));a.download="kakei-minaoshi.ics";document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),6e4)};
 $("reset").onclick=()=>{st=init();chips();fxRows();wizard();scrollTo(0,0);el={diff:0,price:31,alt:28};try{localStorage.removeItem("denki-sim-v5")}catch(e){}$("ds-reset").click();sync();draw()};
 
