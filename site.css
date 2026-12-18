@@ -14,7 +14,7 @@ body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 "Zen Kaku Got
 .num{font-family:Inter,"Zen Kaku Gothic New",sans-serif;font-variant-numeric:tabular-nums;white-space:nowrap}
 h1,h2{word-break:auto-phrase}
 h1,h2,.brand{font-family:"Shippori Mincho B1","Hiragino Mincho ProN","Yu Mincho",serif;line-height:1.25;text-wrap:balance}
-h1{font-size:clamp(32px,4.4vw,50px);font-weight:800;margin:0 0 10px}
+h1,h2.h1{font-size:clamp(32px,4.4vw,50px);font-weight:800;margin:0 0 10px}
 h2{font-size:clamp(24px,2.8vw,32px);font-weight:800;margin:0 0 8px}
 h3{font-size:18px;margin:0 0 4px}
 p{margin:0}
