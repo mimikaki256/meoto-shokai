@@ -42,7 +42,7 @@ const MU={
   ["ic","iDeCoを、まだしていない",()=>st.wk==="hw"?0:Math.max(0,tsave(ideco()*12,ideco()*12)-2052)],
   ["hl","住宅ローンを組んだ1年目なのに、確定申告をしていない",()=>{const x=tx();return Math.round(Math.min(175000,x.it+Math.min(x.rt,97500)))}]]]
 };
-const init=()=>({p1:"big",p2:"big",to:"sub",pp:1,cut:1,bulb:0,d:{},q:0,fin:false,net:0,hn:29417,ha:10000,ct:"std",km:7000,ci:22000,c2:"none",eco:["e1"],lb:2500,ly:25,lr:2,ln:1.5,gm:["sh","fu"],out:2,dr:2,pb:5,sl:["v2","bk"],hs:"m",fl:0,cn:1,pg:1,nu:[],wk:"co",im:10000,tc:["ic"],ti:500,tf:0,on:{},sim:false,kd:0,ks:0,kc:K[0].c,fx:FX.map(()=>["",""])});
+const init=()=>({p1:"big",p2:"big",to:"sub",pp:1,cut:1,bulb:0,d:{},q:0,fin:false,net:0,hn:29417,ha:10000,ct:"std",km:7000,ci:22000,c2:"none",eco:["e1"],lb:2500,ly:25,lr:2,ln:1.5,gm:["sh","fu"],out:2,dr:2,pb:5,sl:["v2","bk"],hs:"m",fl:0,cn:1,pg:1,cr:"d",nu:[],wk:"co",im:10000,tc:["ic"],ti:500,tf:0,on:{},sim:false,kd:0,ks:0,kc:K[0].c,fx:FX.map(()=>["",""])});
 let st=init();
 try{const s=JSON.parse(localStorage.getItem(KEY)||"null");if(s&&Array.isArray(s.fx)&&s.fx.length===FX.length&&K[s.kd]&&K[s.kd].s[s.ks]&&PH[s.p1]&&PH[s.to]&&EL[s.pp])st={...st,...s}}catch(e){}
 /* このページにない部品は、空の箱で受け流す */
@@ -67,6 +67,7 @@ const Q={
  cut:()=>["電気の単価をいくら下げられそう？","1kWhあたり",[[0,"変えない"],[1,"1円"],[2,"2円"],[3,"3円"]]],
  pg:()=>["1か月に使うデータ","直近3か月で、いちばん多い月",[[0,"3GBまで"],[1,"10GBくらい"],[2,"30GBくらい"],[3,"もっとたくさん"]]],
  cn:()=>["スマホを使う人数","家族で",[[1,"1人"],[2,"2人"],[3,"3人"],[4,"4人"],[5,"5人"]]],
+ cr:()=>["今のスマホの会社","",[["d","ドコモ"],["a","au・UQモバイル"],["s","ソフトバンク"],["y","ワイモバイル"],["o","そのほか（格安SIMなど）"]]],
  hs:()=>["住まい","光回線の平均に使います",[["m","マンション・アパート"],["h","戸建て"]]],
  fl:()=>["今の光回線","月額",[[0,"わからない（平均）"],[3000,"3,000円"],[4000,"4,000円"],[5000,"5,000円"],[6000,"6,000円"]]],
  net:()=>["自宅のネット回線","月にいくら下げられそう？",[[0,"変えない"],[500,"500円"],[1000,"1,000円"],[2000,"2,000円"]]],
@@ -331,6 +332,9 @@ function draw(){
   $("cMsg").innerHTML=why+(C<A?`<p>光回線をやめて${c>1?`${c}人とも`:""}無制限プランにすると、1か月 <b class="num">${yen(A-C)}</b>、1年で <b class="num">${yen((A-C)*12)}</b> 安くなります。</p>`:`<p>${c}人とも無制限プランにすると、今より1か月 <b class="num">${yen(C-A)}</b> 高くなります。光回線を残すほうが安いです。</p>`)+`<p>${S<P?`光回線を残して、スマホだけ変える場合は1年で <b class="num">${yen((P-S)*c*12)}</b> 浮きます。`:"光回線を残す場合、スマホはもう十分安い契約です。"}</p>`}
  if($("pcalc")){const g=st.pg,n=st.cn,cur=PH[st.p1][1],L=PL.map(x=>({n:x[0],v:x[1][g],t:x[2][g],ok:x[3][g]})),O=L.filter(x=>x.ok).sort((a,b)=>a.v-b.v),b=O[0];
   $("pcalc").innerHTML=`<p class="lb">あなたの場合（${PH[st.p1][0]}の平均 月${yen(cur)}${n>1?`×${n}人`:""}から乗り換えると）</p><table class="src wt"><thead><tr><th>会社</th><th>月額</th><th>1年で</th></tr></thead><tbody>${L.map(x=>`<tr${x===b?' class="best"':""}><td>${x.n}</td><td>${x.ok?`${yen(x.v)}<br><small>${x.t}</small>`:`<small>${x.t}で、足りません</small>`}</td><td class="num">${x.ok?(cur-x.v>0?`${yen((cur-x.v)*12*n)} 安い`:`${yen((x.v-cur)*12*n)} 高い`):"−"}</td></tr>`).join("")}</tbody></table><p>${cur-b.v>0?`いちばん安いのは<b>${b.n}</b>で、今より1年で <b class="num">${yen((cur-b.v)*12*n)}</b> 安くなります。`:`この使い方では、今の契約の平均（月${yen(cur)}）より安い会社はありません。データが足りなくて困っているときだけ、乗り換えを考えれば十分です。`}${(()=>{const m=Math.min(L[0].ok?L[0].v:1e9,L[1].ok?L[1].v:1e9);return m<cur&&b.n!=="UQモバイル"&&b.n!=="ワイモバイル"?`お店で相談したいなら、UQモバイルかワイモバイルでも、1年で <b class="num">${yen((cur-m)*12*n)}</b> 安くなります。`:""})()}</p><p class="fine">割引前の料金です。今のスマホ代は、選んだ契約の平均の額です。正確な額は、今の会社の請求書でくらべてください。</p>`}
+ if($("ncalc")){const h=st.hs==="h",n=st.cn,C={d:["ドコモ光",h?5720:4400,1210,"最大"],s:["ソフトバンク光",h?6050:4510,1100,""],y:["ソフトバンク光",h?6050:4510,1650,""],a:["auひかり",h?5610:0,0,""]}[st.cr];
+  $("ncalc").innerHTML=!C?`<p>セット割のあるスマホではないので、乗り換えるより、今の光回線の料金を見直すほうがラクです。スマホを乗り換えるなら、上の格安スマホの比較で、光回線なしの料金とくらべてください。</p>`
+   :`<p>合うのは<b>${C[0]}</b>です。月額は${C[1]?`${yen(C[1])}（${h?"戸建て":"マンション"}）`:"建物で変わります"}。</p>${C[2]?`<p>セット割で、スマホ代が1年で${C[3]} <b class="num">${yen(C[2]*12*n)}</b> 安くなります（${n}台分）。</p>`:"<p>セット割の額は、公式ページで確かめられませんでした。申し込む前に確かめてください。</p>"}<p class="fine">1ギガ・2年契約の割引前の額です（auひかりの戸建ては3年・ネットのみ）。</p>`}
  /* electricity */
  $("uMsg").innerHTML=`ここで計算した差額は1年で <b class="num">${yen(Math.max(0,el.diff))}</b> です。${st.sim?"診断の計画書に、この額を使っています。":"診断の計画書では、世帯人数の平均を使っています。"}`;
  $("uBtn").textContent=st.sim?"平均での計算に戻す":"この結果を計画書に使う";
@@ -365,7 +369,7 @@ document.addEventListener("input",e=>{
  if(t.dataset.n){st[t.dataset.n]=t.value;own();sync();return draw()}
  const k=t.dataset.k;if(!k)return;
  own();
- st[k]=["p1","p2","to","ct","c2","hs","wk"].includes(k)?t.value:+t.value;
+ st[k]=["p1","p2","to","ct","c2","hs","wk","cr"].includes(k)?t.value:+t.value;
  if(k==="kd"){st.ks=0;st.kc=K[st.kd].c;chips(["ks","kc"])}
  sync();draw();
 });
