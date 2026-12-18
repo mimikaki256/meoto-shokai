@@ -6,7 +6,9 @@ const ROOT=document.documentElement.dataset.root;
    ホームルーター（置くだけWi-Fi）の広告は入れない方針です。
    for:"carins" のように書くと、その見直しのときだけ出ます（phone net hoken carins car2 loan elec propane subs furu）。書き方の例：
    kotei:[{url:"https://広告のリンク/",title:"サービス名",text:"ひとこと説明",pr:true}]
-   アフィリエイトリンクを含むものは pr:true にすると「PR」と表示されます。 */
+   アフィリエイトリンクを含むものは pr:true にすると「PR」と表示されます。
+   バナー（300×250など）は、ASPのコードをそのまま banner に貼ります（1ピクセルの計測画像も消さない）：
+   kotei:[{banner:`<a href="..."><img src="..." width="300" height="250"></a><img src="..." width="1" height="1">`,pr:true}] */
 const BLOG={name:"投資夫婦の資産形成術",url:"https://mimikaki.org/",
  post:{url:"https://mimikaki.org/tsumitate-investment-contribution-power/",title:"積立投資は入金力で差がつく"}};
 const PARTNERS={denki:[],kaden:[],hoken:[],kuruma:[],jutaku:[],gas:[],shokuhi:[],subsc:[],zei:[],kotei:[]};
@@ -264,7 +266,7 @@ function report(){
  $("rd").textContent=`${p.now.getFullYear()}年${jd(p.now)}`;
  $("rh").textContent=T.length?`先に見直すのは、この${T.length>1?T.length+"つ":"1つ"}です。`:"今すぐ見直すものはありません。";
  $("rs").innerHTML=T.length?`<div><p class="cap">${T.length>1?T.length+"つで":""}1年に浮く目安</p><p class="huge num">${yen(v)}</p></div><div><p>あなたがやる時間は、合わせて約${hr(h)}。1時間あたり <b class="num">${yen(Math.round(v/h/100)*100)}</b> です。</p>${T.length>1?`<p>全部やらなくても大丈夫です。1つ目だけで、1年に <b class="num">${yen(T[0].v)}</b> 浮きます。</p>`:""}${p.rest.length+p.wait.length?`<p>残りも全部見直すと、1年で <b class="num">${yen(all3)}</b> になります。</p>`:""}</div>`:"<p>答えの範囲では、急いで変えるところが見つかりませんでした。よく見直されている家計です。</p>";
- const of=a=>PARTNERS[a.k].filter(x=>x.url&&(!x.for||x.for===a.id));
+ const of=a=>PARTNERS[a.k].filter(x=>(x.url||x.banner)&&(!x.for||x.for===a.id));
  $("ics").hidden=!(T.length||p.wait.length);
  $("r3").innerHTML=T.map((a,i)=>`<div class="it"><b>${i+1}</b><div>${a.tag?`<span class="tag">${a.tag}</span>`:""}<h2>${a.t}</h2><div class="fa"><span>1年に浮く額<b class="num">${yen(a.v)}</b></span><span>かかる時間<b>約${hr(a.h)}</b></span><span>見直しの時給<b class="num">${per(a)}</b></span><span>やる日<b>${jd(a.at)}（土）</b></span></div><p class="fs"><b>いちばんラクなやり方（あなたがやるのは約${hr(a.h)}）</b>${a.lz}</p>${cmp(a)}${a.sh>a.h?`<details class="me"><summary>自分で調べて決めるなら（約${hr(a.sh)}）</summary><p>最初に、${a.f.replace(/。$/,"")}ところから始めます。</p></details>`:""}${a.alt?`<p class="alt"><b>光回線を残したいとき</b>${a.alt}</p>`:""}<small>${a.n||""}</small><p class="lk"><a href="${to(a.k)}">条件を変えてくわしく計算する</a></p></div></div>`).join("");
  const li=(a,t)=>`<li><a href="${to(a.k)}">${a.t}</a><span>1年に ${yen(a.v)}、約${hr(a.h)}、時給 ${per(a)}${t||""}</span></li>`;
@@ -275,7 +277,7 @@ function cmp(a){const c=CMP[a.id];
  if(c)return `<p class="cmp"><a href="${to(c[0])}#${c[1]}">${c[2]} →</a></p>`;
  if(a.id==="tax")return `<p class="cmp"><a href="${ETAX}" target="_blank" rel="noopener">国税庁の確定申告書等作成コーナーを開く →</a></p>`;
  return ""}
-const offer=x=>`<a href="${esc(x.url)}" target="_blank" rel="noopener${x.pr?" sponsored":""}"><b>${esc(x.title)}</b>${x.pr?"<em>PR</em>":""}<br>${esc(x.text||"")}</a>`;
+const offer=x=>x.banner?`<div class="bn">${x.banner}${x.pr?"<em>PR</em>":""}</div>`:`<a href="${esc(x.url)}" target="_blank" rel="noopener${x.pr?" sponsored":""}"><b>${esc(x.title)}</b>${x.pr?"<em>PR</em>":""}<br>${esc(x.text||"")}</a>`;
 /* 答えを、各事業部の最初の選択にも写す */
 function carry(){const d=st.d;if(d.pp!==undefined)st.pp=d.pp;
  if(PH[d.ph]&&!st.on.kotei){st.p1=d.ph;st.p2=d.phn>1?d.ph:d.phn?"none":st.p2}
@@ -392,7 +394,7 @@ const lk=(u,t)=>u?`<a href="${esc(u)}" target="_blank" rel="noopener">${esc(t)}<
 all("[data-blog]").forEach(e=>e.innerHTML="浮いたお金を毎月の積立に足すと、どう変わる？ 姉妹ブログの「"+lk(BLOG.post.url,BLOG.post.title)+"」で書いています。");
 all("[data-blog2]").forEach(e=>e.innerHTML="投資の話は、姉妹ブログ「"+bl+"」にまとめています。");
 let ads=false;
-all("[data-pt]").forEach(b=>{const L=PARTNERS[b.dataset.pt].filter(x=>x.url);b.hidden=!L.length;ads=ads||L.some(x=>x.pr);b.innerHTML="<h3>次にできること</h3>"+L.map(offer).join("")});
+all("[data-pt]").forEach(b=>{const L=PARTNERS[b.dataset.pt].filter(x=>x.url||x.banner);b.hidden=!L.length;ads=ads||L.some(x=>x.pr);b.innerHTML="<h3>次にできること</h3>"+L.map(offer).join("")});
 $("ad").hidden=!ads;
 $("tP").innerHTML=Object.values(PH).map(p=>`<tr><td>${p[0]}</td><td class="num">${yen(p[1])}</td></tr>`).join("");
 $("tE").innerHTML=EL.map(p=>`<tr><td>${p[0]}</td><td class="num">${yen(p[1])}</td></tr>`).join("");
