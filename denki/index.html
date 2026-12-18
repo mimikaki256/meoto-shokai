@@ -75,7 +75,7 @@
 #dsim .how{font-weight:700;font-size:18px;margin-bottom:4px}
 #dsim .howsub{color:var(--mute);font-size:15px}
 #dsim .grp{margin-top:18px}
-#dsim .grp h4{font-size:14px;color:var(--mute);font-weight:700;margin:0 0 4px;padding-bottom:4px;border-bottom:2px solid var(--ink)}
+#dsim .grp h2{font-family:inherit;line-height:1.5;font-size:14px;color:var(--mute);font-weight:700;margin:0 0 4px;padding-bottom:4px;border-bottom:2px solid var(--ink)}
 #dsim .r{display:grid;grid-template-columns:minmax(0,1fr) 5.2em;gap:4px 12px;align-items:center;padding:8px 0;border-bottom:1px solid var(--rule)}
 #dsim .r.off .nmw b{color:var(--mute);font-weight:500}
 #dsim .r.off .cost{color:var(--mute);font-weight:400}
@@ -224,7 +224,7 @@ var seen={};rows.forEach(function(r){if(r.pi==null)return;seen[r.pi]=(seen[r.pi]
 root.classList.toggle("detail",$("detail").checked);
 $("rows").innerHTML=CAT.map(function(c,ci){
 var h=rows.map(function(r,i){if(r.cat!==ci)return "";var last=true;for(var j=i+1;j<rows.length;j++)if(rows[j].pi===r.pi&&rows[j].on)last=false;return rowHtml(r,i,last)}).join("");
-return h?'<div class="grp"><h4>'+c+'</h4>'+h+'</div>':"";
+return h?'<div class="grp"><h2>'+c+'</h2>'+h+'</div>':"";
 }).join("");
 calc();
 }
