@@ -158,7 +158,8 @@ legend small{font-weight:400;color:var(--mute);font-size:14px;margin-left:6px}
 .dbars a{color:#fff;text-decoration:none;display:block}
 .dbars a:hover b{text-decoration:underline}
 .dbars div{display:flex;justify-content:space-between;gap:12px;align-items:baseline}
-.dbars .num{font-size:20px;font-weight:600}
+.dbars .num{font-size:20px;font-weight:600;flex:none}
+.dbars div>b{flex:1;min-width:0}
 .dbars i{display:block;height:14px;border-radius:3px;background:rgba(255,255,255,.16);margin-top:6px;overflow:hidden}
 .dbars i::before{content:"";display:block;height:100%;width:var(--w);background:var(--aqua)}
 .dbars a.hi i::before{background:var(--hi)}
@@ -178,6 +179,7 @@ summary{font-weight:700;min-height:44px;display:flex;align-items:center;cursor:p
 .src{width:100%;border-collapse:collapse;font-size:15px;margin-top:14px}
 .src th,.src td{padding:9px 8px;border-bottom:1px solid var(--rule);text-align:right}
 .src th:first-child,.src td:first-child{text-align:left;padding-left:0}
+.wt th,.wt td{text-align:left;vertical-align:top}.wt td:first-child{white-space:nowrap;font-weight:700;padding-right:10px}
 .src thead th{color:var(--mute);font-size:14px;border-bottom:2px solid var(--ink)}
 .doc{max-width:820px}.doc h2{margin-top:40px}.doc p+p{margin-top:10px}.doc a,dd a{color:var(--teal);overflow-wrap:anywhere}
 @media(min-width:960px){.stage .panel,:is(#v-kotei,.nd) .panel{align-self:start;position:sticky;top:20px}}

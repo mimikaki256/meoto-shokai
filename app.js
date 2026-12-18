@@ -32,7 +32,7 @@ const MU={
  eco:["運転でできること","",[["e1","ふんわり発進する",.0969],["e2","加速と減速を少なくする",.034],["e3","早めにアクセルを離す",.021],["e4","5秒以上の停車でエンジンを止める",.0201]].map(x=>[x[0],x[1],()=>fuel()*x[2]])],
  sl:["この1か月、使っていないもの","月額は仮の金額",[["v1","動画配信",1000],["v2","動画配信（2つ目）",1000],["mu","音楽",1000],["bk","電子書籍・雑誌",500],["nw","新聞・ニュース",2000],["op","スマホの有料オプション",500],["cl","写真や書類の保存",400],["ap","アプリ・ゲーム",500],["gy","ジム",8000],["wt","ウォーターサーバー",4000],["bx","食品や日用品の定期便",2000]].map(x=>[x[0],x[1],()=>x[2]*12])]
 };
-const init=()=>({p1:"big",p2:"big",to:"sub",pp:1,cut:1,bulb:0,d:{},q:0,fin:false,net:0,hn:29417,ha:10000,ct:"std",km:7000,ci:22000,c2:"none",eco:["e1"],lb:2500,ly:25,lr:2,ln:1.5,gm:["sh","fu"],out:2,dr:2,pb:5,sl:["v2","bk"],hs:"m",fl:0,ti:500,tf:0,on:{},sim:false,kd:0,ks:0,kc:K[0].c,fx:FX.map(()=>["",""])});
+const init=()=>({p1:"big",p2:"big",to:"sub",pp:1,cut:1,bulb:0,d:{},q:0,fin:false,net:0,hn:29417,ha:10000,ct:"std",km:7000,ci:22000,c2:"none",eco:["e1"],lb:2500,ly:25,lr:2,ln:1.5,gm:["sh","fu"],out:2,dr:2,pb:5,sl:["v2","bk"],hs:"m",fl:0,cn:1,nu:[],ti:500,tf:0,on:{},sim:false,kd:0,ks:0,kc:K[0].c,fx:FX.map(()=>["",""])});
 let st=init();
 try{const s=JSON.parse(localStorage.getItem(KEY)||"null");if(s&&Array.isArray(s.fx)&&s.fx.length===FX.length&&K[s.kd]&&K[s.kd].s[s.ks]&&PH[s.p1]&&PH[s.to]&&EL[s.pp])st={...st,...s}}catch(e){}
 /* このページにない部品は、空の箱で受け流す */
@@ -55,6 +55,7 @@ const Q={
  to:()=>["乗り換えるなら","",[["online","オンライン専用"],["sub","サブブランド"],["mvno","格安SIM"]]],
  pp:()=>["世帯の人数","電気代の平均に使います",EL.map((e,i)=>[i,e[0]])],
  cut:()=>["電気の単価をいくら下げられそう？","1kWhあたり",[[0,"変えない"],[1,"1円"],[2,"2円"],[3,"3円"]]],
+ cn:()=>["スマホを使う人数","家族で",[[1,"1人"],[2,"2人"],[3,"3人"],[4,"4人"],[5,"5人"]]],
  hs:()=>["住まい","光回線の平均に使います",[["m","マンション・アパート"],["h","戸建て"]]],
  fl:()=>["今の光回線","月額",[[0,"わからない（平均）"],[3000,"3,000円"],[4000,"4,000円"],[5000,"5,000円"],[6000,"6,000円"]]],
  net:()=>["自宅のネット回線","月にいくら下げられそう？",[[0,"変えない"],[500,"500円"],[1000,"1,000円"],[2000,"2,000円"]]],
@@ -81,7 +82,7 @@ function chips(only){all("[data-ch]").forEach((b,j)=>{const k=b.dataset.ch;if(on
  b.innerHTML=`<fieldset><legend>${q[0]}${q[1]?`<small>${q[1]}</small>`:""}</legend><div class="ch">${q[2].map((o,i)=>`<label><input type="radio" id="c-${j}-${i}" name="c-${j}" data-k="${k}" value="${o[0]}">${o[1]}</label>`).join("")}</div></fieldset>`})}
 function multi(){all("[data-mu]").forEach(b=>{const k=b.dataset.mu,m=MU[k];
  b.innerHTML=`<fieldset><legend>${m[0]}${m[1]?`<small>${m[1]}</small>`:""}</legend><ul class="mu">${m[2].map(x=>`<li><label><input type="checkbox" data-m="${k}" value="${x[0]}"><span>${x[1]}</span><b class="num" data-mv="${k}.${x[0]}"></b></label></li>`).join("")}</ul></fieldset>`})}
-const sync=()=>{all("[data-m]").forEach(e=>e.checked=st[e.dataset.m].includes(e.value));all("[data-on]").forEach(e=>e.checked=!!st.on[e.dataset.on]);all("[data-n]").forEach(e=>{if(document.activeElement!==e)e.value=st[e.dataset.n]});all("[data-k]").forEach(e=>e.checked=e.value===String(st[e.dataset.k]));if(document.activeElement!==$("kcIn"))$("kcIn").value=st.kc};
+const sync=()=>{all("[data-m]").forEach(e=>e.checked=st[e.dataset.m].includes(e.value));all("[data-on]").forEach(e=>e.checked=!!st.on[e.dataset.on]);all("[data-nu]").forEach(e=>e.checked=(st.nu||[]).includes(e.dataset.nu));all("[data-n]").forEach(e=>{if(document.activeElement!==e)e.value=st[e.dataset.n]});all("[data-k]").forEach(e=>e.checked=e.value===String(st[e.dataset.k]));if(document.activeElement!==$("kcIn"))$("kcIn").value=st.kc};
 
 function phone(i){
  const x=st.fx[i],k=st[i?"p2":"p1"];
@@ -127,7 +128,7 @@ const QS=[
  ["ph","スマホは、おもにどの契約ですか？","",[["big","大手（ドコモ・au・ソフトバンク・楽天）"],["sub","サブブランド（ワイモバイル・UQモバイルなど）"],["online","オンライン専用（ahamo・povo・LINEMOなど）"],["mvno","格安SIM"],UNK]],
  ["phn","家計で払っているスマホは何台？","",[[1,"1台"],[2,"2台"],[3,"3台"],[4,"4台以上"]],d=>d.ph==="big"||d.ph==="unk"],
  ["net","自宅のネット回線は？","",[["old","3年以上、同じ契約のまま"],["new","3年以内に見直した"],["none","契約していない"]]],
- ["use","家のネットは、おもに何に使っていますか？","",[["light","動画・SNS・調べものくらい"],["heavy","オンラインゲーム・在宅勤務・大きなファイルのやりとり"]],d=>d.pp===0&&(d.net==="old"||d.net==="new")],
+ ["use","家のネットは、おもに何に使っていますか？","家族がいるなら、いちばんたくさん使う人に合わせて",[["light","スマホやパソコンで、動画・SNS・調べものくらい"],["tv","テレビの大きな画面でも動画配信を見る"],["heavy","オンラインゲーム・在宅勤務・家族で同時にたくさん使う"]],d=>d.net==="old"||d.net==="new"],
  ["ins","生命保険・医療保険は、家族の合計で月いくら？","自動車保険と火災保険は入れません",[[0,"入っていない"],[5e3,"1万円より少ない"],[15e3,"1万〜2万円"],[25e3,"2万〜3万円"],[4e4,"3万円より多い"],UNK]],
  ["subs","使っていないのに、払い続けているものは？","契約したことを忘れているものが多いです。思い当たるものを全部選んでください。",[
   ["v1","無料体験から始めた動画（Netflix・U-NEXT・Disney+ など）"],["v2","入ったままの2つ目の動画サービス"],["mu","音楽（Spotify・Apple Music など）"],
@@ -162,12 +163,14 @@ function diag(){
  const d=st.d,A=[],N=[],O=st.on,n=d.pp===undefined?2:d.pp+1;
  const add=(id,k,t,v,sh,f,x)=>{const h=LZ[id][0]({h:sh,...x});if(v>=3000&&v/h>=1000)A.push({id,k,t,v:Math.round(v),h,sh,f,lz:LZ[id][1],...x});else N.push([t,v>=3000?`浮くのは1年で約${yen(v)}ですが、約${hr(h)}かかります。手間に見合いません。`:x&&x.no||`変えても1年で約${yen(v)}です。急がなくて大丈夫です。`])};
  const un=(a,t)=>a==="unk"?t:"";
- const so=d.use==="light"&&d.ph;
- if(so){const F=FIB[d.home==="loan"||d.home==="own"?"h":"m"],P=PH[d.ph==="unk"?"big":d.ph][1],S=Math.min(P,PH.sub[1]);
-  add("simonly","kotei","ネット回線をやめて、スマホの無制限プランだけにする",(F+P-UNL)*12,3,"今のネット回線の解約金と、工事費の残りがないかを確かめる",{
-   n:`光回線（${d.home==="loan"||d.home==="own"?"戸建て":"マンション"}の平均 月${yen(F)}）と、今のスマホ（${d.ph==="unk"?"大手の":""}平均 月${yen(P)}）を、無制限プラン（月3,278円）1つにした場合の額です。混雑する時間は遅くなることがあります。`,
-   alt:`オンラインゲームなどで光回線を残すなら、${S<P?`スマホだけサブブランドにしても1年で <b class="num">${yen((P-S)*12)}</b> 浮きます。`:"スマホはもう十分安いので、光回線の更新月に料金を見直せば十分です。"}`})}
- if(d.use==="heavy")N.push(["ネット回線をやめること","オンラインゲームや在宅勤務には、光回線のほうが速さが安定します。光回線は残して、料金だけ見直すのが合っています。"]);
+ const c=d.phn||Math.min(n,4),hh=d.home==="loan"||d.home==="own",F=FIB[hh?"h":"m"],P=d.ph?PH[d.ph==="unk"?"big":d.ph][1]:0,so=d.use==="light"&&d.ph&&(F+P*c-UNL*c)*12>=3000;
+ if(so){const S=Math.min(P,PH.sub[1]);
+  add("simonly","kotei",c>1?`ネット回線をやめて、スマホ${c}台を無制限プランにする`:"ネット回線をやめて、スマホの無制限プランだけにする",(F+P*c-UNL*c)*12,3,"今のネット回線の解約金と、工事費の残りがないかを確かめる",{
+   n:`光回線（${hh?"戸建て":"マンション"}の平均 月${yen(F)}）と、今のスマホ${c>1?`${c}台`:""}（${d.ph==="unk"?"大手の":""}平均 1台月${yen(P)}）を、無制限プラン（1台月3,278円）にした場合の額です。${d.phn?"":c>1?`スマホの台数は、家族の人数（${c}人）としています。`:""}混雑する時間は遅くなることがあります。`,
+   alt:`オンラインゲームなどで光回線を残すなら、${S<P?`スマホだけサブブランドにしても1年で <b class="num">${yen((P-S)*c*12)}</b> 浮きます。`:"スマホはもう十分安いので、光回線の更新月に料金を見直せば十分です。"}`})}
+ else if(d.use==="light"&&d.ph)N.push(["ネット回線をやめること",`${c}人とも無制限プランにすると、今と同じか高くなります。光回線を残すほうが安いです。`]);
+ if(d.use==="heavy")N.push(["ネット回線をやめること","オンラインゲームや在宅勤務、家族で同時にたくさん使うなら、光回線のほうが速さが安定します。光回線は残して、料金だけ見直すのが合っています。"]);
+ if(d.use==="tv")N.push(["ネット回線をやめること","テレビで動画配信を見るなら、光回線があると手軽です。残して、料金だけ見直すのが合っています。"]);
  if(!so&&d.ph&&(d.phn||!["big","unk"].includes(d.ph))){const s=saves();
   if(O.kotei&&s.a+s.b>0)add("phone","kotei","スマホの契約を変える",s.a+s.b,2.5,"契約中の会社のアプリで、直近3か月のデータ使用量を見る",{n:"通信事業部で計算した額です（2台分まで）。"});
   else if(d.phn&&["big","unk"].includes(d.ph))add("phone","kotei",`スマホ${d.phn}台を、大手からサブブランドに変える`,(PH.big[1]-PH.sub[1])*12*d.phn,1.5+.5*d.phn,"契約中の会社のアプリで、直近3か月のデータ使用量を見る",{c:d.phn,n:un(d.ph,"大手の契約だった場合の額です。")});
@@ -276,9 +279,12 @@ function draw(){
  $("fBars").innerHTML=bars(F,Math.max(...F.map(f=>f.v)));
  st.fx.forEach((f,i)=>{const d=$("fd"+i);if(d)d.textContent=f[0]!==""&&f[1]!==""?yen(Math.max(0,pos(f[0])-pos(f[1]))*12):"−"});
  /* 光回線をやめる比較 */
- {const F=st.fl||FIB[st.hs],P=PH[st.p1][1],S=Math.min(P,PH[st.to][1]),L=[{n:"今のまま（光回線＋今のスマホ）",v:F+P},{n:`光回線を残して、スマホを${PH[st.to][0]}に`,v:F+S},{n:"光回線をやめて、スマホを無制限プランに",v:UNL}];
-  $("cBars").innerHTML=bars(L,L[0].v);
-  $("cMsg").innerHTML=`<p>光回線をやめると、1か月 <b class="num">${yen(F+P-UNL)}</b>、1年で <b class="num">${yen((F+P-UNL)*12)}</b> 安くなります。</p><p>${S<P?`光回線を残して、スマホだけ変える場合は1年で <b class="num">${yen((P-S)*12)}</b> です。`:"光回線を残す場合は、スマホはもう十分安い契約です。"}</p>`}
+ {const c=st.cn,F=st.fl||FIB[st.hs],P=PH[st.p1][1],S=Math.min(P,PH[st.to][1]),u=st.nu,need=["game","work","many","weak"].some(x=>u.includes(x)),A=F+P*c,C=UNL*c;
+  const L=[{n:"今のまま（光回線＋今のスマホ）",v:A},{n:`光回線を残して、スマホを${PH[st.to][0]}に`,v:F+S*c},{n:"光回線をやめて、全員を無制限プランに",v:C}];
+  $("cV").textContent=need?"あるほうがいい":u.includes("tv")?"どちらでも":C>=A?"残すほうが安い":"なくてもよさそう";
+  $("cBars").innerHTML=bars(L,Math.max(...L.map(x=>x.v)));
+  const why=need?`<p>${[u.includes("game")&&"オンラインゲーム",u.includes("work")&&"在宅勤務",u.includes("many")&&"家族の同時の動画",u.includes("weak")&&"電波の弱い部屋"].filter(Boolean).join("、")}があるなら、光回線のほうが速さが安定します。光回線は残して、料金を見直すのが合っています。</p>`:u.includes("tv")?"<p>テレビで動画を見るなら、光回線があると手軽です。スマホをテレビにつなぐ手間をいとわなければ、なくても見られます。</p>":"";
+  $("cMsg").innerHTML=why+(C<A?`<p>光回線をやめて${c>1?`${c}人とも`:""}無制限プランにすると、1か月 <b class="num">${yen(A-C)}</b>、1年で <b class="num">${yen((A-C)*12)}</b> 安くなります。</p>`:`<p>${c}人とも無制限プランにすると、今より1か月 <b class="num">${yen(C-A)}</b> 高くなります。光回線を残すほうが安いです。</p>`)+`<p>${S<P?`光回線を残して、スマホだけ変える場合は1年で <b class="num">${yen((P-S)*c*12)}</b> 浮きます。`:"光回線を残す場合、スマホはもう十分安い契約です。"}</p>`}
  /* electricity */
  $("uMsg").innerHTML=`ここで計算した差額は1年で <b class="num">${yen(Math.max(0,el.diff))}</b> です。${st.sim?"診断の計画書に、この額を使っています。":"診断の計画書では、世帯人数の平均を使っています。"}`;
  $("uBtn").textContent=st.sim?"平均での計算に戻す":"この結果を計画書に使う";
@@ -298,6 +304,7 @@ document.addEventListener("input",e=>{
  if(t.id==="kcIn"){st.kc=t.value;sync();return draw()}
  const own=()=>{const p=t.closest("section[id]");const i=p&&p.id.slice(2);if(["kotei","hoken","kuruma","jutaku","subsc","zei"].includes(i)&&st.on[i]===undefined)st.on[i]=true};
  if(t.dataset.on){st.on[t.dataset.on]=t.checked;return draw()}
+ if(t.dataset.nu){const v=t.dataset.nu;st.nu=st.nu.filter(x=>x!==v);if(t.checked)st.nu.push(v);return draw()}
  if(t.dataset.m){const g=t.dataset.m;st[g]=st[g].filter(v=>v!==t.value);if(t.checked)st[g].push(t.value);own();sync();return draw()}
  if(t.dataset.n){st[t.dataset.n]=t.value;own();sync();return draw()}
  const k=t.dataset.k;if(!k)return;
