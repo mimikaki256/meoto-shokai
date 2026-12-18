@@ -176,7 +176,7 @@ const LZ={
  loan:[()=>5,"借り換えの比較サービスに返済予定表の数字を入れて、銀行選びと手続きを手伝ってもらいます。審査と契約があるので、半日はみておきます。"],
  elec:[()=>.5,"比較サイトに郵便番号と人数を入れて、安い会社に申し込みます。今の電力会社に解約の連絡をする必要はありません。"],
  propane:[()=>.5,"プロパンガスの見積もりサービスに申し込んで、安い会社を紹介してもらいます。切り替えの手続きは、新しい会社が進めてくれることがほとんどです。"],
- furu:[()=>1,"ふるさと納税のサイトで、お米か日用品を上限まで選びます。会社員で寄付先が5つまでなら、ワンストップ特例を申請するだけで確定申告はいりません（アプリで申請できる自治体もあります）。申請は寄付の翌年1月10日までです。"]};
+ furu:[()=>1,"ふるさと納税のサイトで、お米か日用品を上限まで選びます。会社員で寄付先が5つまでなら、ワンストップ特例を申請するだけで確定申告はいりません（アプリで申請できる自治体もあります）。申請は寄付の翌年1月10日までです。どのサイトで寄付するかは、<a href=\"zei/#furu-rank\">ふるさと納税サイトのランキング</a>で比べています。"]};
 function diag(){
  const d=st.d,A=[],N=[],O=st.on,n=d.pp===undefined?2:d.pp+1;
  const add=(id,k,t,v,sh,f,x)=>{const h=LZ[id][0]({h:sh,...x});if(v>=3000&&v/h>=1000)A.push({id,k,t,v:Math.round(v),h,sh,f,lz:LZ[id][1],...x});else N.push([t,v>=3000?`浮くのは1年で約${yen(v)}ですが、約${hr(h)}かかります。手間に見合いません。`:x&&x.no||`変えても1年で約${yen(v)}です。急がなくて大丈夫です。`])};
@@ -263,7 +263,7 @@ function carry(){const d=st.d;if(d.pp!==undefined)st.pp=d.pp;
  if(Array.isArray(d.subs)&&!st.on.subsc)st.sl=[...d.subs];
  if(d.inc>0&&!st.on.zei){st.ti=d.inc;st.tf=d.pp>0?1:0}}
 function icsFile(){const p=plan(),z=n=>String(n).padStart(2,"0"),D=t=>t.getFullYear()+z(t.getMonth()+1)+z(t.getDate()),e=s=>s.replace(/([,;\\])/g,"\\$1");
- return ["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//meoto-shokai//kakei//JA",...[...p.top,...p.wait].flatMap(a=>["BEGIN:VEVENT",`UID:${a.id}-${D(a.at)}@meoto-shokai.com`,`DTSTAMP:${D(p.now)}T000000Z`,`DTSTART;VALUE=DATE:${D(a.at)}`,`SUMMARY:${e("家計の見直し："+a.t)}`,`DESCRIPTION:${e(`${a.lz} 1年に浮く目安 ${yen(a.v)}、約${hr(a.h)}。`)}`,"END:VEVENT"]),"END:VCALENDAR",""].join("\r\n")}
+ return ["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//meoto-shokai//kakei//JA",...[...p.top,...p.wait].flatMap(a=>["BEGIN:VEVENT",`UID:${a.id}-${D(a.at)}@meoto-shokai.com`,`DTSTAMP:${D(p.now)}T000000Z`,`DTSTART;VALUE=DATE:${D(a.at)}`,`SUMMARY:${e("家計の見直し："+a.t)}`,`DESCRIPTION:${e(`${a.lz.replace(/<[^>]+>/g,"")} 1年に浮く目安 ${yen(a.v)}、約${hr(a.h)}。`)}`,"END:VEVENT"]),"END:VCALENDAR",""].join("\r\n")}
 const to=id=>ROOT+id+"/";
 const bars=(L,mx)=>L.map(b=>`<${b.h?`a href="${b.h}"`:"div style=display:block"}${b.v===mx&&mx?' class="hi"':""}><div><b>${b.n}</b><span class="num">${yen(b.v)}</span></div><i style="--w:${mx?b.v/mx*100:0}%"></i>${b.t?`<small>${b.t}</small>`:""}</${b.h?"a":"div"}>`).join("");
 function pay(svg,s,c,ky,pb){
