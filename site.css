@@ -72,6 +72,7 @@ input[type=checkbox]{width:24px;height:24px;accent-color:var(--teal);margin:0}
 .faq{margin-top:18px}.faq details{border-bottom:1px solid var(--rule);padding:8px 0}.faq summary{cursor:pointer;font-weight:700}.faq details p{margin:6px 0 0}
 .pcalc{border:2px solid var(--teal);border-radius:10px;padding:14px 16px;margin:14px 0}.pcalc tr.best td{background:var(--tint);font-weight:700}
 .bn{text-align:center}.bn img{max-width:100%;height:auto}.bn img[width="1"]{position:absolute;width:1px;height:1px}.bn em{display:block;font-style:normal;font-size:12px;color:var(--mute)}
+.cpk{margin-top:8px;font-size:15px}.cpk b{color:var(--teal);margin-right:8px}
 .cmp{margin-top:14px}
 .cmp a{display:block;background:var(--teal);color:#fff!important;border-radius:8px;padding:13px 16px;text-decoration:none;font-weight:700}
 .cmp a:hover{background:var(--deep)}
@@ -82,7 +83,7 @@ input[type=checkbox]{width:24px;height:24px;accent-color:var(--teal);margin:0}
 .rb li{padding:12px 0;border-bottom:1px solid var(--rule)}.rb li span{display:block;color:var(--mute);font-size:15px}
 .act{display:flex;flex-wrap:wrap;gap:10px;margin-top:30px}
 @media(min-width:960px){.sum{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.rb{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.it{grid-template-columns:76px minmax(0,1fr)}.it>b{font-size:60px}.wz{min-height:470px}}
-@media print{header,footer,.noprint,#v-top>.band:not(#rep),.it .pt,.it .lk,.cmp{display:none!important}.band{padding:0}.panel{background:#fff!important;color:#000!important;border:2px solid #000}.panel .huge{color:#000!important}.it{break-inside:avoid;padding:14px 0}body{font-size:13px}}
+@media print{header,footer,.noprint,#v-top>.band:not(#rep),.it .pt,.it .lk,.cmp,.cpk{display:none!important}.band{padding:0}.panel{background:#fff!important;color:#000!important;border:2px solid #000}.panel .huge{color:#000!important}.it{break-inside:avoid;padding:14px 0}body{font-size:13px}}
 .ch2{margin-top:56px}
 .guide.qa{display:block;margin-top:14px}.qa details p{max-width:70ch}
 .ch2~.sc td:first-child{white-space:nowrap;font-weight:700}
