@@ -402,6 +402,9 @@ if(window.dsimLast)el=st.el=window.dsimLast;
 
 /* sister blog, partners and source tables */
 const lk=(u,t)=>u?`<a href="${esc(u)}" target="_blank" rel="noopener">${esc(t)}</a>`:`<b>${esc(t)}</b>`,bl=lk(BLOG.url,BLOG.name);
+all("[data-share]").forEach(b=>b.onclick=async()=>{const u=location.origin+location.pathname,ti=document.title.split("｜")[0];
+ if(navigator.share){try{await navigator.share({title:ti,url:u})}catch(e){}return}
+ window.open("https://line.me/R/share?text="+encodeURIComponent(ti+"\n"+u),"_blank","noopener")});
 all("[data-blog]").forEach(e=>e.innerHTML="浮いたお金を毎月の積立に足すと、どう変わる？ 姉妹ブログの「"+lk(BLOG.post.url,BLOG.post.title)+"」で書いています。");
 all("[data-blog2]").forEach(e=>e.innerHTML="投資の話は、姉妹ブログ「"+bl+"」にまとめています。");
 let ads=false;
