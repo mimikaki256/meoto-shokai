@@ -161,7 +161,8 @@ const QS=[
  ["elec","電力会社を変えたことはありますか？","",[["no","ない（地域の大手のまま）"],["yes","変えたことがある"],UNK]],
  ["gas","ガスの種類は？","",[["city","都市ガス"],["lp","プロパンガス"],["none","オール電化"],UNK],d=>d.home&&d.home!=="rent"],
  ["furu","今年、ふるさと納税をしましたか？","",[["yes","上限近くまでした"],["no","していない・少しだけ"]]],
- ["inc","寄付する人の年収は？","額面で、いちばん近いもの",[[0,"300万円より少ない"],[300,"300万円"],[400,"400万円"],[500,"500万円"],[600,"600万円"],[700,"700万円"],[800,"800万円以上"],UNK],d=>d.furu==="no"]
+ ["inc","寄付する人の年収は？","額面で、いちばん近いもの",[[0,"300万円より少ない"],[300,"300万円"],[400,"400万円"],[500,"500万円"],[600,"600万円"],[700,"700万円"],[800,"800万円以上"],UNK],d=>d.furu==="no"],
+ ["tax","税金で、当てはまるものは？","年末調整や確定申告で、出し忘れやすいものです。当てはまるものを全部選んでください。",[["md","家族の医療費が、1年で10万円を超えた"],["lf","生命保険・医療保険の控除証明書を、会社に出していない"],["eq","地震保険の控除証明書を、会社に出していない"],["fy","仕送りしている親や、16歳以上の子どもを、扶養に書いていない"],["ic","iDeCoを、まだしていない"],["hl","住宅ローンを組んだ1年目なのに、確定申告をしていない"]],null,"multi"]
 ];
 const qs=()=>QS.filter(q=>!q[4]||q[4](st.d));
 /* いちばんラクなやり方：[あなたがやる時間, やり方]。順番もこの時間で決める（広告の有無とは関係なし） */
@@ -176,11 +177,18 @@ const LZ={
  loan:[()=>5,"借り換えの比較サービスに返済予定表の数字を入れて、銀行選びと手続きを手伝ってもらいます。審査と契約があるので、半日はみておきます。"],
  elec:[()=>.5,"比較サイトに郵便番号と人数を入れて、安い会社に申し込みます。今の電力会社に解約の連絡をする必要はありません。"],
  propane:[()=>.5,"プロパンガスの見積もりサービスに申し込んで、安い会社を紹介してもらいます。切り替えの手続きは、新しい会社が進めてくれることがほとんどです。"],
+ tax:[x=>x.h,"年末調整に間に合えば、会社に控除証明書や扶養の書類を出すだけです。間に合わなければ、スマホで確定申告（e-Tax）をします。出し忘れた控除は、5年前の分まで取り戻せます。"],
+ ideco:[()=>2,"ネット証券で、iDeCoの口座を申し込みます。掛け金は月5,000円から選べて、全額が控除になります。60歳まで引き出せないので、生活費に困らない額にします。"],
  furu:[()=>1,"ふるさと納税のサイトで、お米か日用品を上限まで選びます。会社員で寄付先が5つまでなら、ワンストップ特例を申請するだけで確定申告はいりません（アプリで申請できる自治体もあります）。申請は寄付の翌年1月10日までです。どのサイトで寄付するかは、<a href=\"zei/#furu-rank\">ふるさと納税サイトのランキング</a>で比べています。"]};
 function diag(){
  const d=st.d,A=[],N=[],O=st.on,n=d.pp===undefined?2:d.pp+1;
  const add=(id,k,t,v,sh,f,x)=>{const h=LZ[id][0]({h:sh,...x});if(v>=3000&&v/h>=1000)A.push({id,k,t,v:Math.round(v),h,sh,f,lz:LZ[id][1],...x});else N.push([t,v>=3000?`浮くのは1年で約${yen(v)}ですが、約${hr(h)}かかります。手間に見合いません。`:x&&x.no||`変えても1年で約${yen(v)}です。急がなくて大丈夫です。`])};
  const un=(a,t)=>a==="unk"?t:"";
+ if(Array.isArray(d.tax)&&d.tax.length){const ti=d.inc>0?d.inc:d.inc===0?300:500,o={ti,tf:n>1?1:0,wk:"co",im:1e4,tc:d.tax},K=Object.keys(o),old=K.map(x=>st[x]);K.forEach(x=>st[x]=o[x]);
+  try{const S=d.tax.filter(x=>x!=="ic").map(x=>MU.tc[2].find(y=>y[0]===x)).sort((a,b)=>b[2]()-a[2]()),v=S.reduce((t,x)=>t+x[2](),0),as=`年収${ti}万円・会社員${n>1?"・配偶者控除あり":""}として計算した目安です。`;
+   if(S.length)add("tax","zei",`${S.slice(0,2).map(x=>TN[x[0]]).join("と")}${S.length>2?`など${S.length}つ`:""}を取り戻す`,v,S.some(x=>x[0]==="md"||x[0]==="hl")?2:.5,"源泉徴収票と、控除の証明書や領収書を集める",{n:as+"出し忘れた年の分だけ戻ります。"});
+   if(d.tax.includes("ic"))add("ideco","zei","iDeCoを月1万円始めて、税金を減らす",MU.tc[2].find(y=>y[0]==="ic")[2](),2,"ネット証券のiDeCoの口座をくらべる",{n:as+"掛け金は月1万円、手数料を引いた額です。続けると毎年減ります。60歳まで引き出せません。"})}
+  finally{K.forEach((x,i)=>st[x]=old[i])}}
  const c=d.phn||Math.min(n,4),hh=d.home==="loan"||d.home==="own",F=FIB[hh?"h":"m"],P=d.ph?PH[d.ph==="unk"?"big":d.ph][1]:0,so=d.use==="light"&&d.ph&&(F+P*c-UNL*c)*12>=3000;
  if(so){const S=Math.min(P,PH.sub[1]);
   add("simonly","kotei",c>1?`ネット回線をやめて、スマホ${c}台を無制限プランにする`:"ネット回線をやめて、スマホの無制限プランだけにする",(F+P*c-UNL*c)*12,3,"今のネット回線の解約金と、工事費の残りがないかを確かめる",{
@@ -238,7 +246,7 @@ const hr=h=>h<1?Math.round(h*60)+"分":h%1===0?h+"時間":h%1===.5?Math.floor(h)
 const per=a=>yen(Math.round(a.v/a.h/100)*100);
 function wizard(focus){
  const L=qs();st.q=Math.max(0,Math.min(st.q,L.length-1));const q=L[st.q],M=q[5]==="multi";
- $("wz").innerHTML=`<p class="pg"><span>${st.q+1}問目</span><i style="--w:${st.q/L.length*100}%"></i><span>あと${L.length-st.q}問ほど</span></p><h2 tabindex="-1">${q[1]}</h2>${q[2]?`<p class="lead">${q[2]}</p>`:""}${M?`<details class="hw"><summary>契約中のものを、スマホで確かめる方法</summary><p><b>iPhone</b>「設定」→ いちばん上の自分の名前 →「サブスクリプション」</p><p><b>Android</b>「Google Play」→ 右上の自分のアイコン →「お支払いと定期購入」→「定期購入」</p><p><b>カードの明細</b>毎月同じ額が引かれているものに、見覚えがあるか見てください。</p></details>`:""}<div class="opts${q[0]==="cm"?" m":M?" ck":""}">${q[3].map((o,i)=>`<button type="button" data-a="${i}" aria-pressed="${M?(st.d[q[0]]||[]).includes(o[0]):st.d[q[0]]===o[0]}">${o[1]}</button>`).join("")}</div>${M?`<button class="go nx" type="button" data-nx>${(st.d[q[0]]||[]).length?`${st.d[q[0]].length}つ選んで、次へ`:"当てはまるものはない"}</button>`:""}${st.q?`<button class="plain bk" type="button" data-bk>前の質問に戻る</button>`:""}`;
+ $("wz").innerHTML=`<p class="pg"><span>${st.q+1}問目</span><i style="--w:${st.q/L.length*100}%"></i><span>あと${L.length-st.q}問ほど</span></p><h2 tabindex="-1">${q[1]}</h2>${q[2]?`<p class="lead">${q[2]}</p>`:""}${M&&q[0]==="subs"?`<details class="hw"><summary>契約中のものを、スマホで確かめる方法</summary><p><b>iPhone</b>「設定」→ いちばん上の自分の名前 →「サブスクリプション」</p><p><b>Android</b>「Google Play」→ 右上の自分のアイコン →「お支払いと定期購入」→「定期購入」</p><p><b>カードの明細</b>毎月同じ額が引かれているものに、見覚えがあるか見てください。</p></details>`:""}<div class="opts${q[0]==="cm"?" m":M?" ck":""}">${q[3].map((o,i)=>`<button type="button" data-a="${i}" aria-pressed="${M?(st.d[q[0]]||[]).includes(o[0]):st.d[q[0]]===o[0]}">${o[1]}</button>`).join("")}</div>${M?`<button class="go nx" type="button" data-nx>${(st.d[q[0]]||[]).length?`${st.d[q[0]].length}つ選んで、次へ`:"当てはまるものはない"}</button>`:""}${st.q?`<button class="plain bk" type="button" data-bk>前の質問に戻る</button>`:""}`;
  if(focus){const h=$("wz").querySelector("h2");if(h){h.focus({preventScroll:true});if(h.getBoundingClientRect().top<0)h.scrollIntoView({block:"center"})}}
 }
 function report(){
@@ -261,6 +269,7 @@ function carry(){const d=st.d;if(d.pp!==undefined)st.pp=d.pp;
  if(d.lb&&!st.on.jutaku){st.lb=d.lb;st.lr=d.lr;st.ly=20;st.ln=1.5}
  if(d.car==="rare"&&!st.on.kuruma)st.c2="kei";
  if(Array.isArray(d.subs)&&!st.on.subsc)st.sl=[...d.subs];
+ if(Array.isArray(d.tax)&&!st.on.zei)st.tc=[...d.tax];
  if(d.inc>0&&!st.on.zei){st.ti=d.inc;st.tf=d.pp>0?1:0}}
 function icsFile(){const p=plan(),z=n=>String(n).padStart(2,"0"),D=t=>t.getFullYear()+z(t.getMonth()+1)+z(t.getDate()),e=s=>s.replace(/([,;\\])/g,"\\$1");
  return ["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//meoto-shokai//kakei//JA",...[...p.top,...p.wait].flatMap(a=>["BEGIN:VEVENT",`UID:${a.id}-${D(a.at)}@meoto-shokai.com`,`DTSTAMP:${D(p.now)}T000000Z`,`DTSTART;VALUE=DATE:${D(a.at)}`,`SUMMARY:${e("家計の見直し："+a.t)}`,`DESCRIPTION:${e(`${a.lz.replace(/<[^>]+>/g,"")} 1年に浮く目安 ${yen(a.v)}、約${hr(a.h)}。`)}`,"END:VEVENT"]),"END:VCALENDAR",""].join("\r\n")}
