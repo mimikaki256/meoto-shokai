@@ -39,7 +39,7 @@ const MU={
   ["lf","生命保険・医療保険の控除証明書を、会社に出していない",()=>tsave(st.tf>1?6e4:4e4,28000)],
   ["eq","地震保険の控除証明書を、会社に出していない",()=>tsave(2e4,1e4)],
   ["fy","仕送りしている親や、16歳以上の子どもを、扶養に書いていない",()=>tsave(38e4,33e4)],
-  ["ic","iDeCoを、まだしていない",()=>st.wk==="hw"?0:Math.max(0,tsave(ideco()*12,ideco()*12)-2052)],
+  ["ic","iDeCoを、まだしていない",()=>st.wk==="hw"?0:Math.max(0,tsave(ideco()*12,ideco()*12)-2232)],
   ["hl","住宅ローンを組んだ1年目なのに、確定申告をしていない",()=>{const x=tx();return Math.round(Math.min(175000,x.it+Math.min(x.rt,97500)))}]]]
 };
 const init=()=>({p1:"big",p2:"big",to:"sub",pp:1,cut:1,bulb:0,d:{},q:0,fin:false,net:0,hn:29417,ha:10000,ct:"std",km:7000,ci:22000,c2:"none",eco:["e1"],lb:2500,ly:25,lr:2,ln:1.5,gm:["sh","fu"],out:2,dr:2,pb:5,sl:["v2","bk"],hs:"m",fl:0,cn:1,pg:1,cr:"d",cmn:4,nu:[],wk:"co",im:10000,tc:["ic"],ti:500,tf:0,on:{},sim:false,kd:0,ks:0,kc:K[0].c,fx:FX.map(()=>["",""])});
@@ -56,7 +56,7 @@ const man=v=>v<1e4?yen(v):(v/1e4).toLocaleString("ja-JP",{maximumFractionDigits:
 let el={diff:0,price:31,alt:28};
 
 /* questions: key, title, note, options */
-const phones=[["big","大手（ドコモ・au・ソフトバンク・楽天）"],["online","オンライン専用"],["sub","サブブランド"],["mvno","格安SIM"]];
+const phones=[["big","大手（ドコモ・au・ソフトバンク）"],["online","オンライン専用・楽天"],["sub","サブブランド"],["mvno","格安SIM"]];
 /* 診断で答えた額が選択肢にないときは、足して選べるようにする */
 const mine=(k,L,f)=>{const v=st[k],d=st.d;return (k==="hn"||k==="ha"?d.ins>0:d.lb)&&!L.some(o=>o[0]===v)?[...L,[v,f(v)]].sort((a,b)=>a[0]-b[0]):L};
 const Q={
@@ -108,7 +108,7 @@ const ppl=()=>+st.pp+1,msum=k=>MU[k][2].filter(x=>st[k].includes(x[0])).reduce((
 const pmt=(p,r,n)=>{const m=r/1200;return m?p*m/(1-Math.pow(1+m,-n)):p/n};
 /* 新しい事業部：v＝1年に浮く額、b＝棒グラフ、m＝ひとこと */
 /* 税金：年収と家族構成から、所得税の税率と額、住民税の額を出す（2026年分の目安） */
-const TXD=[[0,0],[38,33],[38,33],[63,45],[76,66],[101,78]],IDL={co:62000,cp:62000,se:75000,hw:23000};
+const TXD=[[0,0],[38,33],[38,33],[63,45],[76,66],[101,78]],IDL={co:62000,cp:54000,se:75000,hw:23000};
 function tx(){const y=st.ti*1e4,se=st.wk==="se",kd=se?0:y<=36e5?y*.3+8e4:y<=66e5?y*.2+44e4:y<=85e5?y*.1+110e4:195e4,s=y-kd,sh=y*.15,kb=s<=489e4?104e4:s<=655e4?67e4:62e4,[a,b]=TXD[st.tf]||[0,0];
  const t=Math.max(0,s-sh-kb-a*1e4),B=[[195e4,.05,0],[330e4,.1,97500],[695e4,.2,427500],[900e4,.23,636000],[18e6,.33,1536000],[4e7,.4,2796000],[1/0,.45,4796000]].find(x=>t<=x[0]);
  return {r:B[1],it:Math.max(0,(t*B[1]-B[2])*1.021),rt:Math.max(0,s-sh-43e4-b*1e4)*.1}}
@@ -148,7 +148,7 @@ function saves(){
 const MON=[...Array(12)].map((_,i)=>[i+1,i+1+"月"]),UNK=["unk","わからない"];
 const QS=[
  ["pp","何人で暮らしていますか？","",EL.map((e,i)=>[i,e[0]])],
- ["ph","スマホは、おもにどの契約ですか？","",[["big","大手（ドコモ・au・ソフトバンク・楽天）"],["sub","サブブランド（ワイモバイル・UQモバイルなど）"],["online","オンライン専用（ahamo・povo・LINEMOなど）"],["mvno","格安SIM"],UNK]],
+ ["ph","スマホは、おもにどの契約ですか？","",[["big","大手（ドコモ・au・ソフトバンク）"],["sub","サブブランド（ワイモバイル・UQモバイルなど）"],["online","オンライン専用・楽天モバイル（ahamo・povo・LINEMOなど）"],["mvno","格安SIM"],UNK]],
  ["phn","家計で払っているスマホは何台？","",[[1,"1台"],[2,"2台"],[3,"3台"],[4,"4台以上"]],d=>d.ph==="big"||d.ph==="unk"],
  ["net","自宅のネット回線は？","",[["old","3年以上、同じ契約のまま"],["new","3年以内に見直した"],["unk","いつ契約したか覚えていない"],["none","契約していない"]]],
  ["use","家のネットは、おもに何に使っていますか？","家族がいるなら、いちばんたくさん使う人に合わせて",[["light","スマホやパソコンで、動画・SNS・調べものくらい"],["tv","テレビの大きな画面でも動画配信を見る"],["heavy","オンラインゲーム・在宅勤務・家族で同時にたくさん使う"]],d=>d.net==="old"||d.net==="new"||d.net==="unk"],
