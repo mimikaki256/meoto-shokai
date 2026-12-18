@@ -40,7 +40,7 @@ const MU={
   ["ic","iDeCoを、まだしていない",()=>st.wk==="hw"?0:Math.max(0,tsave(ideco()*12,ideco()*12)-2052)],
   ["hl","住宅ローンを組んだ1年目なのに、確定申告をしていない",()=>{const x=tx();return Math.round(Math.min(175000,x.it+Math.min(x.rt,97500)))}]]]
 };
-const init=()=>({p1:"big",p2:"big",to:"sub",pp:1,cut:1,bulb:0,d:{},q:0,fin:false,net:0,hn:29417,ha:10000,ct:"std",km:7000,ci:22000,c2:"none",eco:["e1"],lb:2500,ly:25,lr:2,ln:1.5,gm:["sh","fu"],out:2,dr:2,pb:5,sl:["v2","bk"],hs:"m",fl:0,cn:1,nu:[],wk:"co",im:10000,tc:["ic"],ti:500,tf:0,on:{},sim:false,kd:0,ks:0,kc:K[0].c,fx:FX.map(()=>["",""])});
+const init=()=>({p1:"big",p2:"big",to:"sub",pp:1,cut:1,bulb:0,d:{},q:0,fin:false,net:0,hn:29417,ha:10000,ct:"std",km:7000,ci:22000,c2:"none",eco:["e1"],lb:2500,ly:25,lr:2,ln:1.5,gm:["sh","fu"],out:2,dr:2,pb:5,sl:["v2","bk"],hs:"m",fl:0,cn:1,pg:1,nu:[],wk:"co",im:10000,tc:["ic"],ti:500,tf:0,on:{},sim:false,kd:0,ks:0,kc:K[0].c,fx:FX.map(()=>["",""])});
 let st=init();
 try{const s=JSON.parse(localStorage.getItem(KEY)||"null");if(s&&Array.isArray(s.fx)&&s.fx.length===FX.length&&K[s.kd]&&K[s.kd].s[s.ks]&&PH[s.p1]&&PH[s.to]&&EL[s.pp])st={...st,...s}}catch(e){}
 /* このページにない部品は、空の箱で受け流す */
@@ -63,6 +63,7 @@ const Q={
  to:()=>["乗り換えるなら","",[["online","オンライン専用"],["sub","サブブランド"],["mvno","格安SIM"]]],
  pp:()=>["世帯の人数","電気代の平均に使います",EL.map((e,i)=>[i,e[0]])],
  cut:()=>["電気の単価をいくら下げられそう？","1kWhあたり",[[0,"変えない"],[1,"1円"],[2,"2円"],[3,"3円"]]],
+ pg:()=>["1か月に使うデータ","直近3か月で、いちばん多い月",[[0,"3GBまで"],[1,"10GBくらい"],[2,"30GBくらい"],[3,"もっとたくさん"]]],
  cn:()=>["スマホを使う人数","家族で",[[1,"1人"],[2,"2人"],[3,"3人"],[4,"4人"],[5,"5人"]]],
  hs:()=>["住まい","光回線の平均に使います",[["m","マンション・アパート"],["h","戸建て"]]],
  fl:()=>["今の光回線","月額",[[0,"わからない（平均）"],[3000,"3,000円"],[4000,"4,000円"],[5000,"5,000円"],[6000,"6,000円"]]],
@@ -228,6 +229,12 @@ function diag(){
  if(st.fin)N.push(["電気代のための家電の買い替え","冷蔵庫やテレビは、電気代の差だけでは10年たっても元が取れないことがほとんどです。壊れたときに選べば十分です。"]);
  return {A:A.sort((a,b)=>b.v/b.h-a.v/a.h),N};
 }
+/* 格安スマホの比較：データ量ごとの月額 [会社, [3GB,10GB,30GB,もっと], 中身, 足りないなら0] */
+const PL=[["UQモバイル",[2948,4048,3828,3828],["5GBまで","30GBまで","35GB・10分かけ放題込み","35GBまで"],[1,1,1,0]],
+ ["ワイモバイル",[3278,4378,4378,5478],["5GB","30GB","30GB","35GBまで"],[1,1,1,0]],
+ ["LINEMO",[990,2090,2970,2970],["3GB","10GB","30GB・5分かけ放題込み","30GBまで"],[1,1,1,0]],
+ ["楽天モバイル",[1078,2178,3278,3278],["3GBまで","20GBまで","無制限","無制限"],[1,1,1,1]],
+ ["ahamo",[3135,3135,3135,4125],["40GB・5分かけ放題込み","40GB","40GB","60GB"],[1,1,1,1]]];
 /* 診断結果から飛ぶ、おすすめ比較 [ページ, 場所, ボタンの文] */
 const CMP={phone:["kotei","rk-phone","格安スマホ5社をくらべる"],simonly:["kotei","rk-phone","データ無制限のプランをくらべる"],net:["kotei","rk-net","今のスマホに合う光回線を見る"],hoken:["hoken","rk-hoken","無料の保険相談の窓口をくらべる"],carins:["kuruma","rk-carins","自動車保険の一括見積もりをくらべる"],car2:["kuruma","rk-car2","車の一括査定をくらべる"],loan:["jutaku","rk-loan","借り換えの相談先を見る"],elec:["denki","rk-elec","電力会社の比較サイトをくらべる"],propane:["gas","rk-propane","プロパンガスの見積もりサービスを見る"],ideco:["zei","rk-ideco","iDeCoの証券会社をくらべる"],furu:["zei","furu-rank","ふるさと納税サイトをくらべる"]};
 const ETAX="https://www.keisan.nta.go.jp/";
@@ -319,6 +326,8 @@ function draw(){
   $("cBars").innerHTML=bars(L,Math.max(...L.map(x=>x.v)));
   const why=need?`<p>${[u.includes("game")&&"オンラインゲーム",u.includes("work")&&"在宅勤務",u.includes("many")&&"家族の同時の動画",u.includes("weak")&&"電波の弱い部屋"].filter(Boolean).join("、")}があるなら、光回線のほうが速さが安定します。光回線は残して、料金を見直すのが合っています。</p>`:u.includes("tv")?"<p>テレビで動画を見るなら、光回線があると手軽です。スマホをテレビにつなぐ手間をいとわなければ、なくても見られます。</p>":"";
   $("cMsg").innerHTML=why+(C<A?`<p>光回線をやめて${c>1?`${c}人とも`:""}無制限プランにすると、1か月 <b class="num">${yen(A-C)}</b>、1年で <b class="num">${yen((A-C)*12)}</b> 安くなります。</p>`:`<p>${c}人とも無制限プランにすると、今より1か月 <b class="num">${yen(C-A)}</b> 高くなります。光回線を残すほうが安いです。</p>`)+`<p>${S<P?`光回線を残して、スマホだけ変える場合は1年で <b class="num">${yen((P-S)*c*12)}</b> 浮きます。`:"光回線を残す場合、スマホはもう十分安い契約です。"}</p>`}
+ if($("pcalc")){const g=st.pg,n=st.cn,cur=PH[st.p1][1],L=PL.map(x=>({n:x[0],v:x[1][g],t:x[2][g],ok:x[3][g]})),O=L.filter(x=>x.ok).sort((a,b)=>a.v-b.v),b=O[0];
+  $("pcalc").innerHTML=`<p class="lb">あなたの場合（${PH[st.p1][0]}の平均 月${yen(cur)}${n>1?`×${n}人`:""}から乗り換えると）</p><table class="src wt"><thead><tr><th>会社</th><th>月額</th><th>1年で</th></tr></thead><tbody>${L.map(x=>`<tr${x===b?' class="best"':""}><td>${x.n}</td><td>${x.ok?`${yen(x.v)}<br><small>${x.t}</small>`:`<small>${x.t}で、足りません</small>`}</td><td class="num">${x.ok?(cur-x.v>0?`${yen((cur-x.v)*12*n)} 安い`:`${yen((x.v-cur)*12*n)} 高い`):"−"}</td></tr>`).join("")}</tbody></table><p>${cur-b.v>0?`いちばん安いのは<b>${b.n}</b>で、今より1年で <b class="num">${yen((cur-b.v)*12*n)}</b> 安くなります。`:`この使い方では、今の契約の平均（月${yen(cur)}）より安い会社はありません。データが足りなくて困っているときだけ、乗り換えを考えれば十分です。`}${(()=>{const m=Math.min(L[0].ok?L[0].v:1e9,L[1].ok?L[1].v:1e9);return m<cur&&b.n!=="UQモバイル"&&b.n!=="ワイモバイル"?`お店で相談したいなら、UQモバイルかワイモバイルでも、1年で <b class="num">${yen((cur-m)*12*n)}</b> 安くなります。`:""})()}</p><p class="fine">割引前の料金です。今のスマホ代は、選んだ契約の平均の額です。正確な額は、今の会社の請求書でくらべてください。</p>`}
  /* electricity */
  $("uMsg").innerHTML=`ここで計算した差額は1年で <b class="num">${yen(Math.max(0,el.diff))}</b> です。${st.sim?"診断の計画書に、この額を使っています。":"診断の計画書では、世帯人数の平均を使っています。"}`;
  $("uBtn").textContent=st.sim?"平均での計算に戻す":"この結果を計画書に使う";
