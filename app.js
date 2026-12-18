@@ -30,7 +30,7 @@ const FOOD=[[44659, 9761], [79340, 10805], [92240, 14899], [103384, 20472], [112
 const MU={
  gm:["やってみること","",[["sh","シャワーを1人1日1分短くする",n=>2507.5*n],["lv","お湯をためる量を2〜3cm減らす",()=>4580],["iv","家族が間をあけずに入る",n=>n>1?2940:0],["bt","お風呂の温度を42℃から40℃にする",()=>2070],["st","シャワーの温度を42℃から40℃にする",()=>2000],["fu","お風呂にふたをする",()=>1470],["di","食器を洗うお湯を40℃から38℃にする",()=>1300]]],
  eco:["運転でできること","",[["e1","ふんわり発進する",.0969],["e2","加速と減速を少なくする",.034],["e3","早めにアクセルを離す",.021],["e4","5秒以上の停車でエンジンを止める",.0201]].map(x=>[x[0],x[1],()=>fuel()*x[2]])],
- sl:["この1か月、使っていないもの","月額は仮の金額",[["v1","動画配信",1000],["v2","動画配信（2つ目）",1000],["mu","音楽",1000],["bk","電子書籍・雑誌",500],["nw","新聞・ニュース",2000],["op","スマホの有料オプション",500],["cl","写真や書類の保存",400],["ap","アプリ・ゲーム",500],["gy","ジム",8000],["wt","ウォーターサーバー",4000],["bx","食品や日用品の定期便",2000]].map(x=>[x[0],x[1],()=>x[2]*12])]
+ sl:["この1か月、使っていないもの","1か月と1年の額（目安）",[["v1","動画配信",1500],["v2","動画配信（2つ目）",1000],["mu","音楽",1100],["bk","電子書籍・雑誌",980],["nw","新聞・ニュース",2000],["op","スマホの有料オプション",500],["cl","写真や書類の保存",400],["ap","アプリ・ゲーム",500],["gy","ジム",7000],["wt","ウォーターサーバー",4000],["bx","食品や日用品の定期便",2000]].map(x=>[x[0],x[1],()=>x[2]*12,x[2]])]
 };
 const init=()=>({p1:"big",p2:"big",to:"sub",pp:1,cut:1,bulb:0,d:{},q:0,fin:false,net:0,hn:29417,ha:10000,ct:"std",km:7000,ci:22000,c2:"none",eco:["e1"],lb:2500,ly:25,lr:2,ln:1.5,gm:["sh","fu"],out:2,dr:2,pb:5,sl:["v2","bk"],hs:"m",fl:0,cn:1,nu:[],ti:500,tf:0,on:{},sim:false,kd:0,ks:0,kc:K[0].c,fx:FX.map(()=>["",""])});
 let st=init();
@@ -76,7 +76,7 @@ const Q={
  tf:()=>["家族構成","中学生以下の子どもは数えません",TAXF.map((t,i)=>[i,t])],
  kd:()=>["買い替える家電","",K.map((k,i)=>[i,k.n])],
  ks:()=>["サイズ・種類","",K[st.kd].s.map((s,i)=>[i,s[0]])],
- kc:()=>["買い替え費用","仮の金額",K[st.kd].cs.map(c=>[c,c<1e4?c.toLocaleString()+"円":c/1e4+"万円"])]
+ kc:()=>["新しい家電の値段","本体＋取り付け",K[st.kd].cs.map(c=>[c,c<1e4?c.toLocaleString()+"円":c/1e4+"万円"])]
 };
 function chips(only){all("[data-ch]").forEach((b,j)=>{const k=b.dataset.ch;if(only&&!only.includes(k))return;const q=Q[k]();
  b.innerHTML=`<fieldset><legend>${q[0]}${q[1]?`<small>${q[1]}</small>`:""}</legend><div class="ch">${q[2].map((o,i)=>`<label><input type="radio" id="c-${j}-${i}" name="c-${j}" data-k="${k}" value="${o[0]}">${o[1]}</label>`).join("")}</div></fieldset>`})}
@@ -109,7 +109,7 @@ const DV={
    m:`<p>${EL[st.pp][0]}世帯の食費の平均は、月 <b class="num">${yen(F[0])}</b>（うち外食 <b class="num">${yen(F[1])}</b>）です。ひと月では <b class="num">${yen(v/12)}</b> の節約になります。</p><p>外食は1人1回800円、飲み物は1本120円の差で計算しています。</p>`}},
  subsc(){const L=MU.sl[2].filter(x=>st.sl.includes(x[0])),v=msum("sl");
   return {v,b:L.map(x=>({n:x[1],v:x[2]()})),
-   m:`<p>${v?`10年払い続けると <b class="num">${man(v*10)}</b> です。`:"使っていないものがなければ、見直しはいりません。"}</p><p>月額は仮の金額です。実際の額は、カードの明細で確かめてください。</p>`}},
+   m:`<p>${v?`10年払い続けると <b class="num">${man(v*10)}</b> です。`:"使っていないものがなければ、見直しはいりません。"}</p><p>金額は、よくある料金から決めた目安です。実際の額は、カードの明細で確かめてください。</p>`}},
  zei(){const l=TAX[st.ti][st.tf]*1000,g=l*.3,v=Math.max(0,g-2000);
   return {v,t:v?`上限 ${yen(l)} まで寄付`:"",b:[{n:"寄付の上限の目安",v:l},{n:"返礼品（最大3割）",v:g},{n:"自己負担",v:2000}],
    m:`<p>上限の目安は <b class="num">${yen(l)}</b> です。迷ったら8割の <b class="num">${yen(Math.floor(l*.8/1000)*1000)}</b> くらいに抑えると安全です。</p><p>浮く額は現金ではなく品物です。日用品やお米など、どのみち買うものを選ぶと家計が楽になります。今年の分は12月31日の支払いまでです。</p>`}}
@@ -272,7 +272,7 @@ function draw(){
   all(`[data-big="${k}"]`).forEach(e=>{e.textContent=r.big||yen(r.v);e.classList.toggle("txt",!!r.big)});
   all(`[data-bars="${k}"]`).forEach(e=>e.innerHTML=bars(r.b,Math.max(0,...r.b.map(b=>b.v))));
   all(`[data-msg="${k}"]`).forEach(e=>e.innerHTML=r.m)}
- all("[data-mv]").forEach(e=>{const [k,i]=e.dataset.mv.split(".");e.textContent=yen(MU[k][2].find(x=>x[0]===i)[2](ppl()))});
+ all("[data-mv]").forEach(e=>{const [k,i]=e.dataset.mv.split(".");const x=MU[k][2].find(x=>x[0]===i);e.innerHTML=x[3]?`<small>月</small>${yen(x[3])}<small>・1年</small>${yen(x[3]*12)}`:yen(x[2](ppl()))});
  /* fixed costs */
  $("fBig").textContent=yen(s.kotei);
  const F=[{n:"スマホ（ひとり目）",v:s.a},{n:"スマホ（ふたり目）",v:s.b},{n:"自宅のネット回線",v:s.net}].filter((f,i)=>i<1||f.v||(i===1&&st.p2!=="none"));
@@ -292,7 +292,9 @@ function draw(){
  const pb=s.kd?cost/s.kd:Infinity,Y=c.id==="led"?5:10,bal=s.kd*Y-cost;
  $("kBig").innerHTML=!cost?"−":!s.kd?"取れません":pb>99?"99年以上":pb<1?Math.max(0,Math.ceil(pb*12))+"<small>か月</small>":pb.toFixed(1)+"<small>年</small>";
  $("kMsg").innerHTML=!cost?"<p>買い替え費用を選ぶか入力すると、何年で元が取れるかが出ます。</p>":s.kd?`<p>電気代の差は1年で <b class="num">${yen(s.kd)}</b>。${Y}年使うと、差し引き <b class="num">${yen(Math.abs(bal))}</b> の${bal>=0?"プラス":"マイナス"}です。</p><p>${bal>=0?"電気代だけで元が取れる買い替えです。":"電気代のためだけに急いで買い替えるのは損です。壊れたときや、容量を変えたいときに選ぶのが合っています。"}</p>`:"<p>このサイズでは、最近の機種のほうが電気代が安いとは言えません。新しさより、機種ごとの消費電力量を見比べて選ぶのが合っています。</p>";
- $("kNote").textContent=c.id==="led"?"54Wの白熱電球と7.5WのLEDの比較です（31円/kWh）。":`${c.y}に掲載された${x[3]}機種（中央値 ${x[1]}kWh）と、2025〜2026年に掲載された${x[4]}機種（${x[2]}kWh）の比較です（31円/kWh）。これより古い家電は、差がもっと大きいことがあります。`;
+ $("kNote").textContent=c.id==="led"?"60W形の白熱電球（54W）とLED電球（7.5W）を、1日5時間使う場合です。電気代は1kWh＝31円で計算しています。":`${c.y}ごろに売られていた${c.n}（${x[3]}機種）と、いま売られている${c.n}（${x[4]}機種）の、同じサイズでの電気代のまん中の値をくらべています。電気代は1kWh＝31円で計算しています。これより古い家電なら、差はもっと大きいことがあります。`;
+ $("kBars").innerHTML=bars([{n:c.id==="led"?"白熱電球":`${c.y}ごろの${c.n}`,v:Math.round(x[1]*31)},{n:c.id==="led"?"LED電球":`いまの${c.n}`,v:Math.round(x[2]*31)}],Math.round(Math.max(x[1],x[2])*31));
+ $("kLink").innerHTML=`機種ごとに「本体の値段＋電気代」でくらべたいときは、姉妹サイトの <a href="https://kadencost.com/${c.id==="led"?"bulb":c.id}/" target="_blank" rel="noopener">家電トータルコスト比較（${c.id==="led"?"LED電球":c.n}）</a> で調べられます。`;
  pay($("cK"),s.kd,cost,Y,pb);
  try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}
 }
