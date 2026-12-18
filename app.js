@@ -12,6 +12,7 @@ const PARTNERS={denki:[],kaden:[],hoken:[],kuruma:[],jutaku:[],gas:[],shokuhi:[]
 /* ▲ 設定ここまで */
 
 const KEY="meoto-group-v4",RATE=31,SUBS=1000,BULB=(54-7.5)*5*365/1000*RATE;
+const UNL=3278,FIB={m:4132,h:5367};
 const PH={big:["大手4キャリア",4427],online:["オンライン専用プラン",3141],sub:["サブブランド",2718],mvno:["格安SIM（MVNO）",1681]};
 const EL=[["1人",7337],["2人",12144],["3人",13915],["4人",13928],["5人",15665],["6人以上",17322]];
 const K=[
@@ -30,7 +31,7 @@ const MU={
  eco:["運転でできること","",[["e1","ふんわり発進する",.0969],["e2","加速と減速を少なくする",.034],["e3","早めにアクセルを離す",.021],["e4","5秒以上の停車でエンジンを止める",.0201]].map(x=>[x[0],x[1],()=>fuel()*x[2]])],
  sl:["この1か月、使っていないもの","月額は仮の金額",[["v1","動画配信",1000],["v2","動画配信（2つ目）",1000],["mu","音楽",1000],["bk","電子書籍・雑誌",500],["nw","新聞・ニュース",2000],["op","スマホの有料オプション",500],["cl","写真や書類の保存",400],["ap","アプリ・ゲーム",500],["gy","ジム",8000],["wt","ウォーターサーバー",4000],["bx","食品や日用品の定期便",2000]].map(x=>[x[0],x[1],()=>x[2]*12])]
 };
-const init=()=>({p1:"big",p2:"big",to:"sub",pp:1,cut:1,bulb:0,d:{},q:0,fin:false,net:0,hn:29417,ha:10000,ct:"std",km:7000,ci:22000,c2:"none",eco:["e1"],lb:2500,ly:25,lr:2,ln:1.5,gm:["sh","fu"],out:2,dr:2,pb:5,sl:["v2","bk"],ti:500,tf:0,on:{},sim:false,kd:0,ks:0,kc:K[0].c,fx:FX.map(()=>["",""])});
+const init=()=>({p1:"big",p2:"big",to:"sub",pp:1,cut:1,bulb:0,d:{},q:0,fin:false,net:0,hn:29417,ha:10000,ct:"std",km:7000,ci:22000,c2:"none",eco:["e1"],lb:2500,ly:25,lr:2,ln:1.5,gm:["sh","fu"],out:2,dr:2,pb:5,sl:["v2","bk"],hs:"m",fl:0,ti:500,tf:0,on:{},sim:false,kd:0,ks:0,kc:K[0].c,fx:FX.map(()=>["",""])});
 let st=init();
 try{const s=JSON.parse(localStorage.getItem(KEY)||"null");if(s&&Array.isArray(s.fx)&&s.fx.length===FX.length&&K[s.kd]&&K[s.kd].s[s.ks]&&PH[s.p1]&&PH[s.to]&&EL[s.pp])st={...st,...s}}catch(e){}
 /* このページにない部品は、空の箱で受け流す */
@@ -53,6 +54,8 @@ const Q={
  to:()=>["乗り換えるなら","",[["online","オンライン専用"],["sub","サブブランド"],["mvno","格安SIM"]]],
  pp:()=>["世帯の人数","電気代の平均に使います",EL.map((e,i)=>[i,e[0]])],
  cut:()=>["電気の単価をいくら下げられそう？","1kWhあたり",[[0,"変えない"],[1,"1円"],[2,"2円"],[3,"3円"]]],
+ hs:()=>["住まい","光回線の平均に使います",[["m","マンション・アパート"],["h","戸建て"]]],
+ fl:()=>["今の光回線","月額",[[0,"わからない（平均）"],[3000,"3,000円"],[4000,"4,000円"],[5000,"5,000円"],[6000,"6,000円"]]],
  net:()=>["自宅のネット回線","月にいくら下げられそう？",[[0,"変えない"],[500,"500円"],[1000,"1,000円"],[2000,"2,000円"]]],
  hn:()=>["今の保険料","家族の合計（月額）",mine("hn",[[5000,"5,000円"],[10000,"1万円"],[20000,"2万円"],[29417,"約3万円（平均）"],[50000,"5万円"]],v=>v.toLocaleString()+"円")],
  ha:()=>["見直したあとの保険料","月額",mine("ha",[[0,"0円"],[3000,"3,000円"],[5000,"5,000円"],[10000,"1万円"],[20000,"2万円"]],v=>v.toLocaleString()+"円（3割減）")],
@@ -123,6 +126,7 @@ const QS=[
  ["ph","スマホは、おもにどの契約ですか？","",[["big","大手（ドコモ・au・ソフトバンク・楽天）"],["sub","サブブランド（ワイモバイル・UQモバイルなど）"],["online","オンライン専用（ahamo・povo・LINEMOなど）"],["mvno","格安SIM"],UNK]],
  ["phn","家計で払っているスマホは何台？","",[[1,"1台"],[2,"2台"],[3,"3台"],[4,"4台以上"]],d=>d.ph==="big"||d.ph==="unk"],
  ["net","自宅のネット回線は？","",[["old","3年以上、同じ契約のまま"],["new","3年以内に見直した"],["none","契約していない"]]],
+ ["use","家のネットは、おもに何に使っていますか？","",[["light","動画・SNS・調べものくらい"],["heavy","オンラインゲーム・在宅勤務・大きなファイルのやりとり"]],d=>d.pp===0&&(d.net==="old"||d.net==="new")],
  ["ins","生命保険・医療保険は、家族の合計で月いくら？","自動車保険と火災保険は入れません",[[0,"入っていない"],[5e3,"1万円より少ない"],[15e3,"1万〜2万円"],[25e3,"2万〜3万円"],[4e4,"3万円より多い"],UNK]],
  ["subs","使っていないのに、払い続けているものは？","契約したことを忘れているものが多いです。思い当たるものを全部選んでください。",[
   ["v1","無料体験から始めた動画（Netflix・U-NEXT・Disney+ など）"],["v2","入ったままの2つ目の動画サービス"],["mu","音楽（Spotify・Apple Music など）"],
@@ -143,6 +147,7 @@ const qs=()=>QS.filter(q=>!q[4]||q[4](st.d));
 /* いちばんラクなやり方：[あなたがやる時間, やり方]。順番もこの時間で決める（広告の有無とは関係なし） */
 const LZ={
  phone:[x=>1+.25*(x.c||2),"乗り換え先の公式サイトで、今の電話番号のまま申し込みます。大手からワイモバイル・UQモバイルへなら、今の会社で手続きする必要もありません（MNPワンストップ）。あとは届いたSIMを差すだけです。"],
+ simonly:[()=>1.5,"無制限プランに、今の電話番号のまま申し込みます。届いたら数日、家のWi-Fiの代わりにスマホのテザリングで過ごしてみて、困らなければ光回線の解約を申し込みます。"],
  net:[()=>1,"乗り換える前に、今の会社に「解約を考えている」と電話して、安いプランや割引がないか聞きます。下がるかは会社しだいです。"],
  hoken:[()=>1.5,"無料の保険相談で保険証券を見せて、「減らせるところ」を聞きます。オンラインでもできます。相談先は保険を売る会社なので、新しい保険をすすめられても、入らなくて大丈夫です。"],
  subs:[x=>x.h,"スマホの「サブスクリプション」の画面を開いて、選んだものを解約します。カードの明細で、ほかにないかも見ます。"],
@@ -156,12 +161,18 @@ function diag(){
  const d=st.d,A=[],N=[],O=st.on,n=d.pp===undefined?2:d.pp+1;
  const add=(id,k,t,v,sh,f,x)=>{const h=LZ[id][0]({h:sh,...x});if(v>=3000&&v/h>=1000)A.push({id,k,t,v:Math.round(v),h,sh,f,lz:LZ[id][1],...x});else N.push([t,v>=3000?`浮くのは1年で約${yen(v)}ですが、約${hr(h)}かかります。手間に見合いません。`:x&&x.no||`変えても1年で約${yen(v)}です。急がなくて大丈夫です。`])};
  const un=(a,t)=>a==="unk"?t:"";
- if(d.ph&&(d.phn||!["big","unk"].includes(d.ph))){const s=saves();
+ const so=d.use==="light"&&d.ph;
+ if(so){const F=FIB[d.home==="loan"||d.home==="own"?"h":"m"],P=PH[d.ph==="unk"?"big":d.ph][1],S=Math.min(P,PH.sub[1]);
+  add("simonly","kotei","ネット回線をやめて、スマホの無制限プランだけにする",(F+P-UNL)*12,3,"今のネット回線の解約金と、工事費の残りがないかを確かめる",{
+   n:`光回線（${d.home==="loan"||d.home==="own"?"戸建て":"マンション"}の平均 月${yen(F)}）と、今のスマホ（${d.ph==="unk"?"大手の":""}平均 月${yen(P)}）を、無制限プラン（月3,278円）1つにした場合の額です。混雑する時間は遅くなることがあります。`,
+   alt:`オンラインゲームなどで光回線を残すなら、${S<P?`スマホだけサブブランドにしても1年で <b class="num">${yen((P-S)*12)}</b> 浮きます。`:"スマホはもう十分安いので、光回線の更新月に料金を見直せば十分です。"}`})}
+ if(d.use==="heavy")N.push(["ネット回線をやめること","オンラインゲームや在宅勤務には、光回線のほうが速さが安定します。光回線は残して、料金だけ見直すのが合っています。"]);
+ if(!so&&d.ph&&(d.phn||!["big","unk"].includes(d.ph))){const s=saves();
   if(O.kotei&&s.a+s.b>0)add("phone","kotei","スマホの契約を変える",s.a+s.b,2.5,"契約中の会社のアプリで、直近3か月のデータ使用量を見る",{n:"通信事業部で計算した額です（2台分まで）。"});
   else if(d.phn&&["big","unk"].includes(d.ph))add("phone","kotei",`スマホ${d.phn}台を、大手からサブブランドに変える`,(PH.big[1]-PH.sub[1])*12*d.phn,1.5+.5*d.phn,"契約中の会社のアプリで、直近3か月のデータ使用量を見る",{c:d.phn,n:un(d.ph,"大手の契約だった場合の額です。")});
   else N.push(["スマホの契約","もう大手より安い契約です。"])}
- if(d.net==="old"||(O.kotei&&saves().net>0))add("net","kotei","自宅のネット回線を見直す",O.kotei&&saves().net>0?saves().net:6000,3,"今の月額と、解約金がかからない時期を確かめる",{n:"月500円下がった場合の額です。工事の立ち会いが必要なことがあります。"});
- else if(d.net==="new")N.push(["自宅のネット回線","見直したばかりです。次は契約の更新月で十分です。"]);
+ if(!so&&(d.net==="old"||(O.kotei&&saves().net>0)))add("net","kotei","自宅のネット回線を見直す",O.kotei&&saves().net>0?saves().net:6000,3,"今の月額と、解約金がかからない時期を確かめる",{n:"月500円下がった場合の額です。工事の立ち会いが必要なことがあります。"});
+ else if(!so&&d.net==="new")N.push(["自宅のネット回線","見直したばかりです。次は契約の更新月で十分です。"]);
  if(d.ins!==undefined){const m=d.ins==="unk"?29417:d.ins,v=DV.hoken().v;
   if(O.hoken&&v>0)add("hoken","hoken","保険料を見直す",v,4,"保険証券を全部出して、1枚に書き出す",{n:"保険事業部で計算した額です。新しい保険が始まってから、古い保険をやめます。"});
   else if(m>1e4)add("hoken","hoken","生命保険・医療保険を見直す",m*.3*12,4,"保険証券を全部出して、1枚に書き出す",{n:(d.ins==="unk"?"平均の保険料で、":"")+"3割減った場合の額です。新しい保険が始まってから、古い保険をやめます。"});
@@ -215,7 +226,7 @@ function report(){
  $("rs").innerHTML=T.length?`<div><p class="cap">${T.length>1?T.length+"つで":""}1年に浮く目安</p><p class="huge num">${yen(v)}</p></div><div><p>あなたがやる時間は、合わせて約${hr(h)}。1時間あたり <b class="num">${yen(Math.round(v/h/100)*100)}</b> です。</p>${T.length>1?`<p>全部やらなくても大丈夫です。1つ目だけで、1年に <b class="num">${yen(T[0].v)}</b> 浮きます。</p>`:""}${p.rest.length+p.wait.length?`<p>残りも全部見直すと、1年で <b class="num">${yen(all3)}</b> になります。</p>`:""}</div>`:"<p>答えの範囲では、急いで変えるところが見つかりませんでした。よく見直されている家計です。</p>";
  const of=a=>PARTNERS[a.k].filter(x=>x.url&&(!x.for||x.for===a.id));
  $("ics").hidden=!(T.length||p.wait.length);
- $("r3").innerHTML=T.map((a,i)=>`<div class="it"><b>${i+1}</b><div>${a.tag?`<span class="tag">${a.tag}</span>`:""}<h2>${a.t}</h2><div class="fa"><span>1年に浮く額<b class="num">${yen(a.v)}</b></span><span>かかる時間<b>約${hr(a.h)}</b></span><span>見直しの時給<b class="num">${per(a)}</b></span><span>やる日<b>${jd(a.at)}（土）</b></span></div><p class="fs"><b>いちばんラクなやり方（あなたがやるのは約${hr(a.h)}）</b>${a.lz}</p>${of(a).length?`<div class="pt">${of(a).map(offer).join("")}</div>`:""}${a.sh>a.h?`<details class="me"><summary>自分で調べて決めるなら（約${hr(a.sh)}）</summary><p>最初に、${a.f.replace(/。$/,"")}ところから始めます。</p></details>`:""}<small>${a.n||""}</small><p class="lk"><a href="${to(a.k)}">条件を変えてくわしく計算する</a></p></div></div>`).join("");
+ $("r3").innerHTML=T.map((a,i)=>`<div class="it"><b>${i+1}</b><div>${a.tag?`<span class="tag">${a.tag}</span>`:""}<h2>${a.t}</h2><div class="fa"><span>1年に浮く額<b class="num">${yen(a.v)}</b></span><span>かかる時間<b>約${hr(a.h)}</b></span><span>見直しの時給<b class="num">${per(a)}</b></span><span>やる日<b>${jd(a.at)}（土）</b></span></div><p class="fs"><b>いちばんラクなやり方（あなたがやるのは約${hr(a.h)}）</b>${a.lz}</p>${of(a).length?`<div class="pt">${of(a).map(offer).join("")}</div>`:""}${a.sh>a.h?`<details class="me"><summary>自分で調べて決めるなら（約${hr(a.sh)}）</summary><p>最初に、${a.f.replace(/。$/,"")}ところから始めます。</p></details>`:""}${a.alt?`<p class="alt"><b>光回線を残したいとき</b>${a.alt}</p>`:""}<small>${a.n||""}</small><p class="lk"><a href="${to(a.k)}">条件を変えてくわしく計算する</a></p></div></div>`).join("");
  const li=(a,t)=>`<li><a href="${to(a.k)}">${a.t}</a><span>1年に ${yen(a.v)}、約${hr(a.h)}、時給 ${per(a)}${t||""}</span></li>`;
  $("rb").innerHTML=(p.rest.length||p.wait.length?`<div>${p.wait.length?`<h2>時期を待つもの</h2><ul>${p.wait.map(a=>li(a,`。${a.tag}なので、${a.at.getFullYear()}年${jd(a.at)}ごろに始めます`)).join("")}</ul>`:""}${p.rest.length?`<h2${p.wait.length?' style="margin-top:30px"':""}>そのあとで見直すもの</h2><ul>${p.rest.map(a=>li(a)).join("")}</ul>`:""}</div>`:"")+`<div><h2>見直さなくていいもの</h2><ul>${p.keep.map(k=>`<li><b>${k[0]}</b><span>${k[1]}</span></li>`).join("")}</ul></div>`;
  if(T.some(a=>of(a).some(x=>x.pr)))$("ad").hidden=false;
@@ -263,6 +274,10 @@ function draw(){
  const F=[{n:"スマホ（ひとり目）",v:s.a},{n:"スマホ（ふたり目）",v:s.b},{n:"自宅のネット回線",v:s.net}].filter((f,i)=>i<1||f.v||(i===1&&st.p2!=="none"));
  $("fBars").innerHTML=bars(F,Math.max(...F.map(f=>f.v)));
  st.fx.forEach((f,i)=>{const d=$("fd"+i);if(d)d.textContent=f[0]!==""&&f[1]!==""?yen(Math.max(0,pos(f[0])-pos(f[1]))*12):"−"});
+ /* 光回線をやめる比較 */
+ {const F=st.fl||FIB[st.hs],P=PH[st.p1][1],S=Math.min(P,PH[st.to][1]),L=[{n:"今のまま（光回線＋今のスマホ）",v:F+P},{n:`光回線を残して、スマホを${PH[st.to][0]}に`,v:F+S},{n:"光回線をやめて、スマホを無制限プランに",v:UNL}];
+  $("cBars").innerHTML=bars(L,L[0].v);
+  $("cMsg").innerHTML=`<p>光回線をやめると、1か月 <b class="num">${yen(F+P-UNL)}</b>、1年で <b class="num">${yen((F+P-UNL)*12)}</b> 安くなります。</p><p>${S<P?`光回線を残して、スマホだけ変える場合は1年で <b class="num">${yen((P-S)*12)}</b> です。`:"光回線を残す場合は、スマホはもう十分安い契約です。"}</p>`}
  /* electricity */
  $("uMsg").innerHTML=`ここで計算した差額は1年で <b class="num">${yen(Math.max(0,el.diff))}</b> です。${st.sim?"診断の計画書に、この額を使っています。":"診断の計画書では、世帯人数の平均を使っています。"}`;
  $("uBtn").textContent=st.sim?"平均での計算に戻す":"この結果を計画書に使う";
@@ -286,7 +301,7 @@ document.addEventListener("input",e=>{
  if(t.dataset.n){st[t.dataset.n]=t.value;own();sync();return draw()}
  const k=t.dataset.k;if(!k)return;
  own();
- st[k]=["p1","p2","to","ct","c2"].includes(k)?t.value:+t.value;
+ st[k]=["p1","p2","to","ct","c2","hs"].includes(k)?t.value:+t.value;
  if(k==="kd"){st.ks=0;st.kc=K[st.kd].c;chips(["ks","kc"])}
  sync();draw();
 });
