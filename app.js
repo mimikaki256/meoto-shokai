@@ -40,7 +40,7 @@ const MU={
   ["ic","iDeCoを、まだしていない",()=>st.wk==="hw"?0:Math.max(0,tsave(ideco()*12,ideco()*12)-2052)],
   ["hl","住宅ローンを組んだ1年目なのに、確定申告をしていない",()=>{const x=tx();return Math.round(Math.min(175000,x.it+Math.min(x.rt,97500)))}]]]
 };
-const init=()=>({p1:"big",p2:"big",to:"sub",pp:1,cut:1,bulb:0,d:{},q:0,fin:false,net:0,hn:29417,ha:10000,ct:"std",km:7000,ci:22000,c2:"none",eco:["e1"],lb:2500,ly:25,lr:2,ln:1.5,gm:["sh","fu"],out:2,dr:2,pb:5,sl:["v2","bk"],hs:"m",fl:0,cn:1,nu:[],wk:"co",im:10000,tc:["ic"],ti:500,tf:0,on:{},sim:false,kd:0,ks:0,kc:K[0].c,fx:FX.map(()=>["",""])});
+const init=()=>({p1:"big",p2:"big",to:"sub",pp:1,cut:1,bulb:0,d:{},q:0,fin:false,net:0,hn:29417,ha:10000,ct:"std",km:7000,ci:22000,c2:"none",eco:["e1"],lb:2500,ly:25,lr:2,ln:1.5,gm:["sh","fu"],out:2,dr:2,pb:5,sl:["v2","bk"],hs:"m",fl:0,cn:1,nu:[],wk:"co",im:10000,tc:["ic"],ti:500,tf:0,on:{},dn:{},sim:false,kd:0,ks:0,kc:K[0].c,fx:FX.map(()=>["",""])});
 let st=init();
 try{const s=JSON.parse(localStorage.getItem(KEY)||"null");if(s&&Array.isArray(s.fx)&&s.fx.length===FX.length&&K[s.kd]&&K[s.kd].s[s.ks]&&PH[s.p1]&&PH[s.to]&&EL[s.pp])st={...st,...s}}catch(e){}
 /* このページにない部品は、空の箱で受け流す */
@@ -228,6 +228,22 @@ function diag(){
  if(st.fin)N.push(["電気代のための家電の買い替え","冷蔵庫やテレビは、電気代の差だけでは10年たっても元が取れないことがほとんどです。壊れたときに選べば十分です。"]);
  return {A:A.sort((a,b)=>b.v/b.h-a.v/a.h),N};
 }
+/* 申し込みまでの手順。2つ目の値が1の段に、申し込み先（広告）を出す */
+const GO={
+ phone:{q:"電話番号もLINEも、そのまま使えます。今の会社の解約も、乗り換えると自動で終わります。",s:[["今の会社のアプリで、直近3か月のデータ使用量を見る（5分）"],["本人確認書類（運転免許証かマイナンバーカード）と、支払いに使うカードを用意する"],["乗り換え先の公式サイトで、今の電話番号のまま申し込む（約30分）",1],["SIMが届いたら差し替えて、初期設定をする。eSIMなら届くのを待たずに使えます"]]},
+ simonly:{q:"合わなければ、光回線を解約しないまま元に戻れます。",s:[["本人確認書類と、支払いに使うカードを用意する"],["無制限プランに、今の電話番号のまま申し込む",1],["届いたら3日ほど、家のWi-Fiを切って、テザリングだけで過ごしてみる"],["困らなければ、光回線の解約を申し込む。解約金と、機器の返し方を確かめる"]]},
+ net:{q:"ドコモ光やソフトバンク光など、同じNTTの回線どうしなら、工事なしで乗り換えられることが多いです。",s:[["会員ページで、今の月額と、解約金がかからない月を見る"],["今の会社に「解約を考えている」と電話して、安いプランを聞く"],["下がらなければ、乗り換え先に申し込む。キャッシュバックの申請方法と期限を、カレンダーに入れる",1],["開通したら、前の回線の解約と、機器の返送をする"]]},
+ hoken:{q:"相談は無料です。すすめられた保険に入らなくても大丈夫です。",s:[["保険証券を全部出す。見つからなければ、保険会社のマイページで見る"],["無料の保険相談を予約する（オンラインでもできます）",1],["相談で「減らせるところ」を聞く。その場では決めない"],["新しい保険が始まってから、古い保険を解約する"]]},
+ carins:{q:"等級は、会社を変えてもそのまま引き継げます。",s:[["保険証券か、満期の案内のハガキを手元に出す"],["一括見積もりに、証券を見ながら1回入力する（約15分）",1],["いちばん合う会社に、満期日から始まるように申し込む"],["今の保険は更新しない。自動で更新される契約なら、止める連絡をする"]]},
+ car2:{q:"名義変更は、買い取る店がやってくれます。",s:[["車検証を出して、年式と走行距離を見る"],["車の一括査定に申し込む",1],["いちばん高い店に売る"],["自動車保険の「中断証明書」をもらう。また車を持つとき、等級を使えます"]]},
+ loan:{q:"諸費用を入れても得になるかを、申し込む前に見せてもらえます。",s:[["返済予定表を出して、残高・金利・残りの年数を見る"],["借り換えの比較サービスに、その数字を入れる",1],["すすめられた2〜3行の仮審査に申し込む"],["本審査と契約。今の銀行への返済は、新しい銀行が手続きします"]]},
+ elec:{q:"電気が止まったり、停電しやすくなったりすることはありません。工事もいりません。",s:[["検針票か電力会社のアプリで、1か月の使用量と「供給地点特定番号」を見る"],["比較サイトで安い会社を選んで、申し込む（約15分）",1],["終わり。今の電力会社への連絡はいりません"]]},
+ propane:{q:"賃貸の家では、大家さんの同意がいることがあります。",s:[["検針票で、基本料金と1m³の単価を見る"],["プロパンガスの見積もりサービスに申し込む",1],["紹介された会社と契約する。切り替えは、新しい会社が進めます"]]},
+ subs:{q:"解約しても、次の請求日までは使えることがほとんどです。",s:[["iPhoneは「設定」→自分の名前→「サブスクリプション」、Androidは「Google Play」→「お支払いと定期購入」を開く"],["選んだものを解約する"],["カードの明細を1か月分見て、ほかに払っているものがないか確かめる"]]},
+ tax:{q:"戻るお金は、申告から1か月ほどで口座に入ります。",s:[["源泉徴収票と、控除の証明書や領収書を集める"],["年末調整に間に合えば、会社に出す。間に合わなければ、マイナンバーカードとスマホでe-Taxから確定申告する",2]]},
+ ideco:{q:"60歳まで引き出せないので、生活費に困らない額にします。",s:[["ネット証券のiDeCoをくらべる。口座の手数料と、選べる商品を見る",1],["口座を申し込む。会社員も、会社に書いてもらう書類はいりません"],["掛け金（月5,000円から）と、商品を決める"],["毎年の年末調整で、届いた掛金の証明書を会社に出す"]]},
+ furu:{q:"上限までなら、自己負担は2,000円です。",s:[["税金のページで、今年の上限を確かめる"],["ふるさと納税のサイトを選んで、お米か日用品を寄付する",3],["ワンストップ特例の申請をする（翌年1月10日までに届くように）"]]}};
+const ETAX="https://www.keisan.nta.go.jp/";
 const DAY=864e5,jd=t=>`${t.getMonth()+1}月${t.getDate()}日`;
 function plan(){
  const {A,N}=diag(),now=new Date(),t0=new Date(now.getFullYear(),now.getMonth(),now.getDate()),W=[],P=[];
@@ -254,13 +270,21 @@ function report(){
  $("rd").textContent=`${p.now.getFullYear()}年${jd(p.now)}`;
  $("rh").textContent=T.length?`先に見直すのは、この${T.length>1?T.length+"つ":"1つ"}です。`:"今すぐ見直すものはありません。";
  $("rs").innerHTML=T.length?`<div><p class="cap">${T.length>1?T.length+"つで":""}1年に浮く目安</p><p class="huge num">${yen(v)}</p></div><div><p>あなたがやる時間は、合わせて約${hr(h)}。1時間あたり <b class="num">${yen(Math.round(v/h/100)*100)}</b> です。</p>${T.length>1?`<p>全部やらなくても大丈夫です。1つ目だけで、1年に <b class="num">${yen(T[0].v)}</b> 浮きます。</p>`:""}${p.rest.length+p.wait.length?`<p>残りも全部見直すと、1年で <b class="num">${yen(all3)}</b> になります。</p>`:""}</div>`:"<p>答えの範囲では、急いで変えるところが見つかりませんでした。よく見直されている家計です。</p>";
+ {const D=T.filter(done);if(D.length)$("rs").insertAdjacentHTML("beforeend",`<p class="dn">できた見直し：${D.length}つ。これで1年に <b class="num">${yen(D.reduce((t,a)=>t+a.v,0))}</b> 浮きます。</p>`)}
  const of=a=>PARTNERS[a.k].filter(x=>x.url&&(!x.for||x.for===a.id));
  $("ics").hidden=!(T.length||p.wait.length);
- $("r3").innerHTML=T.map((a,i)=>`<div class="it"><b>${i+1}</b><div>${a.tag?`<span class="tag">${a.tag}</span>`:""}<h2>${a.t}</h2><div class="fa"><span>1年に浮く額<b class="num">${yen(a.v)}</b></span><span>かかる時間<b>約${hr(a.h)}</b></span><span>見直しの時給<b class="num">${per(a)}</b></span><span>やる日<b>${jd(a.at)}（土）</b></span></div><p class="fs"><b>いちばんラクなやり方（あなたがやるのは約${hr(a.h)}）</b>${a.lz}</p>${of(a).length?`<div class="pt">${of(a).map(offer).join("")}</div>`:""}${a.sh>a.h?`<details class="me"><summary>自分で調べて決めるなら（約${hr(a.sh)}）</summary><p>最初に、${a.f.replace(/。$/,"")}ところから始めます。</p></details>`:""}${a.alt?`<p class="alt"><b>光回線を残したいとき</b>${a.alt}</p>`:""}<small>${a.n||""}</small><p class="lk"><a href="${to(a.k)}">条件を変えてくわしく計算する</a></p></div></div>`).join("");
+ $("r3").innerHTML=T.map((a,i)=>`<div class="it"><b>${i+1}</b><div>${a.tag?`<span class="tag">${a.tag}</span>`:""}<h2>${a.t}</h2><div class="fa"><span>1年に浮く額<b class="num">${yen(a.v)}</b></span><span>かかる時間<b>約${hr(a.h)}</b></span><span>見直しの時給<b class="num">${per(a)}</b></span><span>やる日<b>${jd(a.at)}（土）</b></span></div><p class="fs"><b>いちばんラクなやり方（あなたがやるのは約${hr(a.h)}）</b>${a.lz}</p>${road(a,of(a))}${a.sh>a.h?`<details class="me"><summary>自分で調べて決めるなら（約${hr(a.sh)}）</summary><p>最初に、${a.f.replace(/。$/,"")}ところから始めます。</p></details>`:""}${a.alt?`<p class="alt"><b>光回線を残したいとき</b>${a.alt}</p>`:""}<small>${a.n||""}</small><p class="lk"><a href="${to(a.k)}">条件を変えてくわしく計算する</a></p></div></div>`).join("");
  const li=(a,t)=>`<li><a href="${to(a.k)}">${a.t}</a><span>1年に ${yen(a.v)}、約${hr(a.h)}、時給 ${per(a)}${t||""}</span></li>`;
  $("rb").innerHTML=(p.rest.length||p.wait.length?`<div>${p.wait.length?`<h2>時期を待つもの</h2><ul>${p.wait.map(a=>li(a,`。${a.tag}なので、${a.at.getFullYear()}年${jd(a.at)}ごろに始めます`)).join("")}</ul>`:""}${p.rest.length?`<h2${p.wait.length?' style="margin-top:30px"':""}>そのあとで見直すもの</h2><ul>${p.rest.map(a=>li(a)).join("")}</ul>`:""}</div>`:"")+`<div><h2>見直さなくていいもの</h2><ul>${p.keep.map(k=>`<li><b>${k[0]}</b><span>${k[1]}</span></li>`).join("")}</ul></div>`;
  if(T.some(a=>of(a).some(x=>x.pr)))$("ad").hidden=false;
 }
+const done=a=>{const g=GO[a.id],d=st.dn[a.id];return !!g&&Array.isArray(d)&&g.s.every((x,i)=>d.includes(i))};
+function road(a,O){const g=GO[a.id];if(!g)return O.length?`<div class="pt">${O.map(offer).join("")}</div>`:"";
+ const d=Array.isArray(st.dn[a.id])?st.dn[a.id]:[];
+ const cta=t=>t===2?`<div class="pt"><a href="${ETAX}" target="_blank" rel="noopener"><b>国税庁の確定申告書等作成コーナー</b><br>スマホとマイナンバーカードで申告できます</a></div>`
+  :t===3?`<div class="pt">${O.map(offer).join("")}<a href="${to("zei")}#furu-rank"><b>ふるさと納税サイトのランキングを見る</b><br>日用品やお米の多さと、手続きのラクさでくらべています</a></div>`
+  :O.length?`<div class="pt">${O.map(offer).join("")}</div>`:`<div class="pt"><a href="${to(a.k)}"><b>くらべ方と選ぶときの注意を見る</b><br>このサイトの、くわしい計算と解説のページです</a></div>`;
+ return `<div class="road${done(a)?" ok":""}"><p class="rt">申し込みまでの手順</p><ol>${g.s.map((x,i)=>`<li><label><input type="checkbox" data-dn="${a.id}.${i}"${d.includes(i)?" checked":""}><span>${x[0]}</span></label>${x[1]?cta(x[1]):""}</li>`).join("")}</ol><p class="q">${g.q}</p>${done(a)?`<p class="dn">できました。1年で <b class="num">${yen(a.v)}</b> 浮きます。</p>`:""}</div>`}
 const offer=x=>`<a href="${esc(x.url)}" target="_blank" rel="noopener${x.pr?" sponsored":""}"><b>${esc(x.title)}</b>${x.pr?"<em>PR</em>":""}<br>${esc(x.text||"")}</a>`;
 /* 答えを、各事業部の最初の選択にも写す */
 function carry(){const d=st.d;if(d.pp!==undefined)st.pp=d.pp;
@@ -341,6 +365,7 @@ document.addEventListener("input",e=>{
  if(t.id==="kcIn"){st.kc=t.value;sync();return draw()}
  const own=()=>{const p=t.closest("section[id]");const i=p&&p.id.slice(2);if(["kotei","hoken","kuruma","jutaku","subsc","zei"].includes(i)&&st.on[i]===undefined)st.on[i]=true};
  if(t.dataset.on){st.on[t.dataset.on]=t.checked;return draw()}
+ if(t.dataset.dn){const [i,j]=t.dataset.dn.split(".");const L=Array.isArray(st.dn[i])?st.dn[i]:[];st.dn[i]=t.checked?[...new Set([...L,+j])]:L.filter(x=>x!==+j);draw();const b=document.querySelector(`[data-dn="${i}.${j}"]`);if(b)b.focus({preventScroll:true});return}
  if(t.dataset.nu){const v=t.dataset.nu;st.nu=st.nu.filter(x=>x!==v);if(t.checked)st.nu.push(v);return draw()}
  if(t.dataset.m){const g=t.dataset.m;st[g]=st[g].filter(v=>v!==t.value);if(t.checked)st[g].push(t.value);own();sync();return draw()}
  if(t.dataset.n){st[t.dataset.n]=t.value;own();sync();return draw()}
