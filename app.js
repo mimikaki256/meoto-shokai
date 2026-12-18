@@ -3,6 +3,7 @@ const ROOT=document.documentElement.dataset.root;
 /* ▼ 設定：ここだけ書き換えれば使えます。
    BLOG は投資ブログへの案内です。url がブログ、post が「浮いたお金」の下に出す記事です。
    PARTNERS に書いたものだけが、各事業部の計算結果の下と、診断でその見直しが上位3つに出た人に表示されます。
+   ホームルーター（置くだけWi-Fi）の広告は入れない方針です。
    for:"carins" のように書くと、その見直しのときだけ出ます（phone net hoken carins car2 loan elec propane subs furu）。書き方の例：
    kotei:[{url:"https://広告のリンク/",title:"サービス名",text:"ひとこと説明",pr:true}]
    アフィリエイトリンクを含むものは pr:true にすると「PR」と表示されます。 */
@@ -171,7 +172,7 @@ function diag(){
   if(O.kotei&&s.a+s.b>0)add("phone","kotei","スマホの契約を変える",s.a+s.b,2.5,"契約中の会社のアプリで、直近3か月のデータ使用量を見る",{n:"通信事業部で計算した額です（2台分まで）。"});
   else if(d.phn&&["big","unk"].includes(d.ph))add("phone","kotei",`スマホ${d.phn}台を、大手からサブブランドに変える`,(PH.big[1]-PH.sub[1])*12*d.phn,1.5+.5*d.phn,"契約中の会社のアプリで、直近3か月のデータ使用量を見る",{c:d.phn,n:un(d.ph,"大手の契約だった場合の額です。")});
   else N.push(["スマホの契約","もう大手より安い契約です。"])}
- if(!so&&(d.net==="old"||(O.kotei&&saves().net>0)))add("net","kotei","自宅のネット回線を見直す",O.kotei&&saves().net>0?saves().net:6000,3,"今の月額と、解約金がかからない時期を確かめる",{n:"月500円下がった場合の額です。工事の立ち会いが必要なことがあります。"});
+ if(!so&&(d.net==="old"||(O.kotei&&saves().net>0)))add("net","kotei","自宅のネット回線を見直す",O.kotei&&saves().net>0?saves().net:6000,3,"今の月額と、解約金がかからない時期を確かめる",{n:"月500円下がった場合の額です。乗り換えるなら、キャッシュバックの受け取り方と工事の有無を先に確かめてください（通信のページにまとめています）。"});
  else if(!so&&d.net==="new")N.push(["自宅のネット回線","見直したばかりです。次は契約の更新月で十分です。"]);
  if(d.ins!==undefined){const m=d.ins==="unk"?29417:d.ins,v=DV.hoken().v;
   if(O.hoken&&v>0)add("hoken","hoken","保険料を見直す",v,4,"保険証券を全部出して、1枚に書き出す",{n:"保険事業部で計算した額です。新しい保険が始まってから、古い保険をやめます。"});
