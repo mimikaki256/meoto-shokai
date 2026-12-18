@@ -28,7 +28,7 @@ const FOOD=[[44659, 9761], [79340, 10805], [92240, 14899], [103384, 20472], [112
 const MU={
  gm:["やってみること","",[["sh","シャワーを1人1日1分短くする",n=>2507.5*n],["lv","お湯をためる量を2〜3cm減らす",()=>4580],["iv","家族が間をあけずに入る",n=>n>1?2940:0],["bt","お風呂の温度を42℃から40℃にする",()=>2070],["st","シャワーの温度を42℃から40℃にする",()=>2000],["fu","お風呂にふたをする",()=>1470],["di","食器を洗うお湯を40℃から38℃にする",()=>1300]]],
  eco:["運転でできること","",[["e1","ふんわり発進する",.0969],["e2","加速と減速を少なくする",.034],["e3","早めにアクセルを離す",.021],["e4","5秒以上の停車でエンジンを止める",.0201]].map(x=>[x[0],x[1],()=>fuel()*x[2]])],
- sl:["この1か月、使っていないもの","月額は仮の金額",[["v1","動画配信",1000],["v2","動画配信（2つ目）",1000],["mu","音楽",1000],["bk","電子書籍・雑誌",500],["nw","新聞・ニュース",2000],["cl","写真や書類の保存",400],["ap","アプリ・ゲーム",500],["gy","ジム",8000],["wt","ウォーターサーバー",4000],["bx","食品や日用品の定期便",2000]].map(x=>[x[0],x[1],()=>x[2]*12])]
+ sl:["この1か月、使っていないもの","月額は仮の金額",[["v1","動画配信",1000],["v2","動画配信（2つ目）",1000],["mu","音楽",1000],["bk","電子書籍・雑誌",500],["nw","新聞・ニュース",2000],["op","スマホの有料オプション",500],["cl","写真や書類の保存",400],["ap","アプリ・ゲーム",500],["gy","ジム",8000],["wt","ウォーターサーバー",4000],["bx","食品や日用品の定期便",2000]].map(x=>[x[0],x[1],()=>x[2]*12])]
 };
 const init=()=>({p1:"big",p2:"big",to:"sub",pp:1,cut:1,bulb:0,d:{},q:0,fin:false,net:0,hn:29417,ha:10000,ct:"std",km:7000,ci:22000,c2:"none",eco:["e1"],lb:2500,ly:25,lr:2,ln:1.5,gm:["sh","fu"],out:2,dr:2,pb:5,sl:["v2","bk"],ti:500,tf:0,on:{},sim:false,kd:0,ks:0,kc:K[0].c,fx:FX.map(()=>["",""])});
 let st=init();
@@ -124,7 +124,10 @@ const QS=[
  ["phn","家計で払っているスマホは何台？","",[[1,"1台"],[2,"2台"],[3,"3台"],[4,"4台以上"]],d=>d.ph==="big"||d.ph==="unk"],
  ["net","自宅のネット回線は？","",[["old","3年以上、同じ契約のまま"],["new","3年以内に見直した"],["none","契約していない"]]],
  ["ins","生命保険・医療保険は、家族の合計で月いくら？","自動車保険と火災保険は入れません",[[0,"入っていない"],[5e3,"1万円より少ない"],[15e3,"1万〜2万円"],[25e3,"2万〜3万円"],[4e4,"3万円より多い"],UNK]],
- ["subs","この1か月、使っていないサブスクは？","動画、音楽、アプリ、ジムなど",[[0,"ない"],[1,"1つ"],[2,"2つ"],[3,"3つ以上"]]],
+ ["subs","使っていないのに、払い続けているものは？","契約したことを忘れているものが多いです。思い当たるものを全部選んでください。",[
+  ["v1","無料体験から始めた動画（Netflix・U-NEXT・Disney+ など）"],["v2","入ったままの2つ目の動画サービス"],["mu","音楽（Spotify・Apple Music など）"],
+  ["op","スマホを買ったときに付けたオプション（留守電・補償・セキュリティ）"],["cl","写真の保存容量（iCloud・Google One）"],["ap","アプリやゲームの月額課金"],
+  ["bk","電子書籍・雑誌の読み放題"],["nw","新聞やニュースの電子版"],["gy","ジムや習い事（月に数回も行っていない）"],["wt","ウォーターサーバー"],["bx","食品や日用品の定期便"]],0,"multi"],
  ["car","車は何台ありますか？","",[[0,"ない"],[1,"1台"],["day","2台以上（どれもよく使う）"],["week","2台以上（2台目は週に1〜2回）"],["rare","2台以上（2台目はほとんど使わない）"]]],
  ["ci","自動車保険は、どこで入りましたか？","",[["agt","代理店・ディーラー"],["web","ネットで自分で（ネット型）"],UNK],d=>!!d.car],
  ["cm","自動車保険の満期は何月？","保険証券に書いてあります",[...MON,UNK],d=>!!d.car&&d.ci!==undefined&&d.ci!=="web"],
@@ -151,7 +154,7 @@ function diag(){
   if(O.hoken&&v>0)add("hoken","hoken","保険料を見直す",v,4,"保険証券を全部出して、1枚に書き出す",{n:"保険事業部で計算した額です。新しい保険が始まってから、古い保険をやめます。"});
   else if(m>1e4)add("hoken","hoken","生命保険・医療保険を見直す",m*.3*12,4,"保険証券を全部出して、1枚に書き出す",{n:(d.ins==="unk"?"平均の保険料で、":"")+"3割減った場合の額です。新しい保険が始まってから、古い保険をやめます。"});
   else N.push(["生命保険・医療保険",m?"平均よりだいぶ少ない保険料です。減らすより、足りているかを確かめるほうが大事です。":"減らすものはありません。万一のときに困らないかだけ確かめてください。"])}
- if(d.subs!==undefined){const v=O.subsc?DV.subsc().v:d.subs*SUBS*12;if(v)add("subs","subsc","使っていないサブスクをやめる",v,.5,"カードの明細を2か月分見て、使っていないものに印をつける",{n:O.subsc?"サブスク事業部で計算した額です。":"1つ月1,000円とした場合の額です。"});else N.push(["サブスク","使っていないものがありません。"])}
+ if(Array.isArray(d.subs)){const S=MU.sl[2].filter(x=>d.subs.includes(x[0])).sort((a,b)=>b[2]()-a[2]()),v=O.subsc?DV.subsc().v:S.reduce((t,x)=>t+x[2](),0);if(v)add("subs","subsc",O.subsc?"使っていないサブスクをやめる":`使っていない${S.slice(0,2).map(x=>x[1]).join("と")}${S.length>2?`など${S.length}つ`:""}をやめる`,v,.5+.25*Math.max(0,S.length-2),"スマホの「サブスクリプション」の画面と、カードの明細2か月分を見て、解約するものに印をつける",{n:O.subsc?"サブスク事業部で計算した額です。":"種類ごとの仮の月額から出した額です。解約は、次の支払日の前までに済ませます。"});else N.push(["サブスク","使っていないものがありません。"])}
  const two=["day","week","rare"].includes(d.car)?d.car:"";
  if(d.car&&d.ci){const c=two==="day"?2:1;
   if(d.ci==="web")N.push(["自動車保険","もうネット型です。満期の案内が来たときに、値上がりしていないかだけ見れば十分です。"]);
@@ -189,8 +192,8 @@ function plan(){
 const hr=h=>h<1?Math.round(h*60)+"分":(h%1?Math.floor(h)+"時間半":h+"時間");
 const per=a=>yen(Math.round(a.v/a.h/100)*100);
 function wizard(focus){
- const L=qs();st.q=Math.max(0,Math.min(st.q,L.length-1));const q=L[st.q];
- $("wz").innerHTML=`<p class="pg"><span>${st.q+1}問目</span><i style="--w:${st.q/L.length*100}%"></i><span>あと${L.length-st.q}問ほど</span></p><h2 tabindex="-1">${q[1]}</h2>${q[2]?`<p class="lead">${q[2]}</p>`:""}<div class="opts${q[0]==="cm"?" m":""}">${q[3].map((o,i)=>`<button type="button" data-a="${i}" aria-pressed="${st.d[q[0]]===o[0]}">${o[1]}</button>`).join("")}</div>${st.q?`<button class="plain bk" type="button" data-bk>前の質問に戻る</button>`:""}`;
+ const L=qs();st.q=Math.max(0,Math.min(st.q,L.length-1));const q=L[st.q],M=q[5]==="multi";
+ $("wz").innerHTML=`<p class="pg"><span>${st.q+1}問目</span><i style="--w:${st.q/L.length*100}%"></i><span>あと${L.length-st.q}問ほど</span></p><h2 tabindex="-1">${q[1]}</h2>${q[2]?`<p class="lead">${q[2]}</p>`:""}${M?`<details class="hw"><summary>契約中のものを、スマホで確かめる方法</summary><p><b>iPhone</b>「設定」→ いちばん上の自分の名前 →「サブスクリプション」</p><p><b>Android</b>「Google Play」→ 右上の自分のアイコン →「お支払いと定期購入」→「定期購入」</p><p><b>カードの明細</b>毎月同じ額が引かれているものに、見覚えがあるか見てください。</p></details>`:""}<div class="opts${q[0]==="cm"?" m":M?" ck":""}">${q[3].map((o,i)=>`<button type="button" data-a="${i}" aria-pressed="${M?(st.d[q[0]]||[]).includes(o[0]):st.d[q[0]]===o[0]}">${o[1]}</button>`).join("")}</div>${M?`<button class="go nx" type="button" data-nx>${(st.d[q[0]]||[]).length?`${st.d[q[0]].length}つ選んで、次へ`:"当てはまるものはない"}</button>`:""}${st.q?`<button class="plain bk" type="button" data-bk>前の質問に戻る</button>`:""}`;
  if(focus){const h=$("wz").querySelector("h2");if(h){h.focus({preventScroll:true});if(h.getBoundingClientRect().top<0)h.scrollIntoView({block:"center"})}}
 }
 function report(){
@@ -212,6 +215,7 @@ function carry(){const d=st.d;if(d.pp!==undefined)st.pp=d.pp;
  if(d.ins>0&&!st.on.hoken){st.hn=d.ins;st.ha=d.ins*.7}
  if(d.lb&&!st.on.jutaku){st.lb=d.lb;st.lr=d.lr;st.ly=20;st.ln=1.5}
  if(d.car==="rare"&&!st.on.kuruma)st.c2="kei";
+ if(Array.isArray(d.subs)&&!st.on.subsc)st.sl=[...d.subs];
  if(d.inc>0&&!st.on.zei){st.ti=d.inc;st.tf=d.pp>0?1:0}}
 function icsFile(){const p=plan(),z=n=>String(n).padStart(2,"0"),D=t=>t.getFullYear()+z(t.getMonth()+1)+z(t.getDate()),e=s=>s.replace(/([,;\\])/g,"\\$1");
  return ["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//meoto-shokai//kakei//JA",...[...p.top,...p.wait].flatMap(a=>["BEGIN:VEVENT",`UID:${a.id}-${D(a.at)}@meoto-shokai.com`,`DTSTAMP:${D(p.now)}T000000Z`,`DTSTART;VALUE=DATE:${D(a.at)}`,`SUMMARY:${e("家計の見直し："+a.t)}`,`DESCRIPTION:${e(`最初にやること：${a.f}。1年に浮く目安 ${yen(a.v)}、約${hr(a.h)}。`)}`,"END:VEVENT"]),"END:VCALENDAR",""].join("\r\n")}
@@ -277,7 +281,11 @@ document.addEventListener("input",e=>{
 $("uBtn").onclick=()=>{st.sim=!st.sim;draw()};
 $("wz").onclick=e=>{const b=e.target.closest("button");if(!b)return;
  if("bk" in b.dataset){st.q--;wizard(true);return draw()}
- const q=qs()[st.q];st.d[q[0]]=q[3][+b.dataset.a][0];
+ const q=qs()[st.q];
+ if(q[5]==="multi"){const L=Array.isArray(st.d[q[0]])?st.d[q[0]]:[];
+  if(!("nx" in b.dataset)){const v=q[3][+b.dataset.a][0];st.d[q[0]]=L.includes(v)?L.filter(x=>x!==v):[...L,v];wizard();$("wz").querySelectorAll("[data-a]")[+b.dataset.a].focus();return draw()}
+  st.d[q[0]]=L}
+ else st.d[q[0]]=q[3][+b.dataset.a][0];
  const ok=new Set(qs().map(x=>x[0]));Object.keys(st.d).forEach(k=>{if(!ok.has(k))delete st.d[k]});
  if(st.q+1>=qs().length){st.fin=true;carry();chips();sync();draw();const p=$("rep");scrollTo(0,p.offsetTop);$("rh").focus({preventScroll:true})}
  else{st.q++;wizard(true);draw()}};
