@@ -21,6 +21,7 @@ p{margin:0}
 .dept{font-weight:700;color:var(--teal);margin-bottom:4px}
 .lead{color:var(--mute);max-width:64ch}
 header{border-bottom:1px solid var(--rule);padding:0 max(5vw,16px);background:#fff}
+@media screen and (min-width:1080px){header{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.96);backdrop-filter:saturate(1.4) blur(6px)}html{scroll-padding-top:84px}.stage .panel,:is(#v-kotei,.nd) .panel{top:84px!important}}
 header .in{display:flex;align-items:center;gap:6px 28px;flex-wrap:wrap}
 .brand{display:flex;align-items:center;gap:10px;font-size:22px;font-weight:800;color:var(--ink);text-decoration:none;min-height:60px}
 .brand svg{width:34px;height:34px;flex:none}
