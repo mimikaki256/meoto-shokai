@@ -86,6 +86,8 @@ input[type=checkbox]{width:24px;height:24px;accent-color:var(--teal);margin:0}
 .ssn b{display:block;color:var(--teal);font-size:16px}
 .ssn b::after{content:" →"}
 .adsb .in{text-align:center}.adsb .adl{font-size:11px;letter-spacing:.08em;color:var(--mute);margin:0 0 6px}
+.chg{list-style:none;padding:0;margin:12px 0 0}.chg li{padding:12px 0;border-bottom:1px solid var(--rule);line-height:1.7}.chg .when{display:inline-block;min-width:6.5em;font-size:13px;font-weight:700;color:var(--teal)}.chg b{margin-right:8px}
+.season .more{margin-top:14px;font-size:15px}
 .ssn span{display:block;margin-top:4px;font-size:14px;color:var(--mute);line-height:1.6}
 .dtoc{margin:18px 0 8px}.dtoc .cl a{min-height:40px;font-size:14px}
 .oth{margin-top:28px}.oth .cl a{min-height:44px;font-size:14px}
