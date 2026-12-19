@@ -294,8 +294,8 @@ function carry(){const d=st.d;if(d.pp!==undefined)st.pp=d.pp;
  if(Array.isArray(d.subs)&&!st.on.subsc)st.sl=[...d.subs];
  if(Array.isArray(d.tax)&&!st.on.zei)st.tc=[...d.tax];
  if(d.inc>0&&!st.on.zei){st.ti=d.inc;st.tf=d.pp>0?1:0}}
-function icsFile(){const p=plan(),z=n=>String(n).padStart(2,"0"),D=t=>t.getFullYear()+z(t.getMonth()+1)+z(t.getDate()),e=s=>s.replace(/([,;\\])/g,"\\$1");
- return ["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//meoto-shokai//kakei//JA",...[...p.top,...p.wait].flatMap(a=>["BEGIN:VEVENT",`UID:${a.id}-${D(a.at)}@meoto-shokai.com`,`DTSTAMP:${D(p.now)}T000000Z`,`DTSTART;VALUE=DATE:${D(a.at)}`,`SUMMARY:${e("家計の見直し："+a.t)}`,`DESCRIPTION:${e(`${a.lz.replace(/<[^>]+>/g,"")} 1年に浮く目安 ${yen(a.v)}、約${hr(a.h)}。`)}`,"END:VEVENT"]),"END:VCALENDAR",""].join("\r\n")}
+function icsFile(){const p=plan(),z=n=>String(n).padStart(2,"0"),D=t=>t.getFullYear()+z(t.getMonth()+1)+z(t.getDate()),e=s=>s.replace(/([,;\\])/g,"\\$1").replace(/\n/g,"\\n"),F=s=>{const T=new TextEncoder();let o="",n=0;for(const ch of s){const b=T.encode(ch).length;if(n+b>73){o+="\r\n ";n=1}o+=ch;n+=b}return o},U=a=>{const c=CMP[a.id];return c?`\nくらべる：https://meoto-shokai.com/${c[0]}/#${c[1]}`:""};
+ return ["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//meoto-shokai//kakei//JA",...[...p.top,...p.wait].flatMap(a=>["BEGIN:VEVENT",`UID:${a.id}-${D(a.at)}@meoto-shokai.com`,`DTSTAMP:${D(p.now)}T000000Z`,`DTSTART;VALUE=DATE:${D(a.at)}`,F(`SUMMARY:${e("家計の見直し："+a.t)}`),F(`DESCRIPTION:${e(`${a.f?`最初にやること：${a.f}\n`:""}${a.lz.replace(/<[^>]+>/g,"")}\n1年に浮く目安 ${yen(a.v)}、約${hr(a.h)}。${U(a)}`)}`),"BEGIN:VALARM","ACTION:DISPLAY","TRIGGER:-PT15H",F(`DESCRIPTION:${e("あしたは家計の見直し："+a.t)}`),"END:VALARM","END:VEVENT"]),"END:VCALENDAR",""].join("\r\n")}
 const to=id=>ROOT+id+"/";
 const bars=(L,mx)=>L.map(b=>`<${b.h?`a href="${b.h}"`:"div style=display:block"}${b.v===mx&&mx?' class="hi"':""}><div><b>${b.n}</b><span class="num">${yen(b.v)}</span></div><i style="--w:${mx?b.v/mx*100:0}%"></i>${b.t?`<small>${b.t}</small>`:""}</${b.h?"a":"div"}>`).join("");
 function pay(svg,s,c,ky,pb){
