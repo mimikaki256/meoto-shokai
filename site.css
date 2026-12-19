@@ -87,7 +87,7 @@ input[type=checkbox]{width:24px;height:24px;accent-color:var(--teal);margin:0}
 .ssn b::after{content:" →"}
 .adsb .in{text-align:center}.adsb .adl{font-size:11px;letter-spacing:.08em;color:var(--mute);margin:0 0 6px}
 .chgn{margin:10px 0 0;padding:8px 12px;border-left:3px solid var(--teal);background:#f4f8f7;font-size:14px;line-height:1.6}.chgn b{display:block;font-size:12px;color:var(--teal)}
-.chg{list-style:none;padding:0;margin:12px 0 0}.chg li{padding:12px 0;border-bottom:1px solid var(--rule);line-height:1.7}.chg .when{display:inline-block;min-width:6.5em;font-size:13px;font-weight:700;color:var(--teal)}.chg b{margin-right:8px}
+.chg{list-style:none;padding:0;margin:12px 0 0}.chg li{padding:12px 0;border-bottom:1px solid var(--rule);line-height:1.7}.chg .when{display:inline-block;min-width:6.5em;font-size:13px;font-weight:700;color:var(--teal)}.chg b{margin-right:8px}.chg .srcl{margin-left:10px;font-size:12px;color:var(--mute)}
 .season .more{margin-top:14px;font-size:15px}
 .ssn span{display:block;margin-top:4px;font-size:14px;color:var(--mute);line-height:1.6}
 .dtoc{margin:18px 0 8px}.dtoc .cl a{min-height:40px;font-size:14px}
