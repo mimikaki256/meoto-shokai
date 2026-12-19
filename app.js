@@ -429,3 +429,5 @@ const wo=new ResizeObserver(es=>{const w=es[0].contentRect.width;if(w!==lastW){l
 chips();multi();fxRows();wizard();sync();draw();
 const cur=document.querySelector("nav a[aria-current]");if(cur)cur.parentNode.scrollLeft=cur.offsetLeft-cur.parentNode.offsetLeft-60;
 }
+function scHint(){document.querySelectorAll(".sc").forEach(w=>w.classList.toggle("ov",w.scrollWidth>w.clientWidth+12))}
+addEventListener("load",scHint);addEventListener("resize",scHint);document.addEventListener("toggle",scHint,true);
