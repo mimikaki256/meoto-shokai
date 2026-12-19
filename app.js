@@ -295,8 +295,25 @@ function carry(){const d=st.d;if(d.pp!==undefined)st.pp=d.pp;
  if(Array.isArray(d.tax)&&!st.on.zei)st.tc=[...d.tax];
  if(d.inc>0&&!st.on.zei){st.ti=d.inc;st.tf=d.pp>0?1:0}}
 function icsFile(){const p=plan(),z=n=>String(n).padStart(2,"0"),D=t=>t.getFullYear()+z(t.getMonth()+1)+z(t.getDate()),e=s=>s.replace(/([,;\\])/g,"\\$1").replace(/\n/g,"\\n"),F=s=>{const T=new TextEncoder();let o="",n=0;for(const ch of s){const b=T.encode(ch).length;if(n+b>73){o+="\r\n ";n=1}o+=ch;n+=b}return o},U=a=>{const c=CMP[a.id];return c?`\nくらべる：https://meoto-shokai.com/${c[0]}/#${c[1]}`:""};
- return ["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//meoto-shokai//kakei//JA",...[...p.top,...p.wait].flatMap(a=>["BEGIN:VEVENT",`UID:${a.id}-${D(a.at)}@meoto-shokai.com`,`DTSTAMP:${D(p.now)}T000000Z`,`DTSTART;VALUE=DATE:${D(a.at)}`,F(`SUMMARY:${e("家計の見直し："+a.t)}`),F(`DESCRIPTION:${e(`${a.f?`最初にやること：${a.f}\n`:""}${a.lz.replace(/<[^>]+>/g,"")}\n1年に浮く目安 ${yen(a.v)}、約${hr(a.h)}。${U(a)}`)}`),"BEGIN:VALARM","ACTION:DISPLAY","TRIGGER:-PT15H",F(`DESCRIPTION:${e("あしたは家計の見直し："+a.t)}`),"END:VALARM","END:VEVENT"]),"END:VCALENDAR",""].join("\r\n")}
+ return ["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//meoto-shokai//kakei//JA",...[...p.top,...p.wait].flatMap(a=>["BEGIN:VEVENT",`UID:${a.id}-${D(a.at)}@meoto-shokai.com`,`DTSTAMP:${D(p.now)}T000000Z`,`DTSTART;VALUE=DATE:${D(a.at)}`,F(`SUMMARY:${e("家計の見直し："+a.t)}`),F(`DESCRIPTION:${e(`${a.f?`最初にやること：${a.f}\n`:""}${a.lz.replace(/<[^>]+>/g,"")}\n1年に浮く目安 ${yen(a.v)}、約${hr(a.h)}。${U(a)}`)}`),"BEGIN:VALARM","ACTION:DISPLAY","TRIGGER:-PT15H",F(`DESCRIPTION:${e("あしたは家計の見直し："+a.t)}`),"END:VALARM","END:VEVENT"]),...(()=>{const r=new Date(p.now);r.setMonth(r.getMonth()+6);return["BEGIN:VEVENT",`UID:recheck-${D(r)}@meoto-shokai.com`,`DTSTAMP:${D(p.now)}T000000Z`,`DTSTART;VALUE=DATE:${D(r)}`,F(`SUMMARY:${e("家計の見直し：もう一度診断する")}`),F(`DESCRIPTION:${e("料金や制度は半年で変わります。2分で診断し直して、次に見直すものを確かめます。\nhttps://meoto-shokai.com/")}`),"END:VEVENT"]})(),"END:VCALENDAR",""].join("\r\n")}
 const to=id=>ROOT+id+"/";
+/* 月ごとの「今月やると得な見直し」。[見出し, ひとこと, ページ, ページ内の場所] */
+const SEAS=[
+ [["ふるさと納税のワンストップ特例を出す","申請書は1月10日に届くまでに。間に合わなければ確定申告で。","zei","furu-rank"],["医療費控除を取り戻す","還付申告は1月から出せます。5年前の分までさかのぼれます。","zei",""],["冬の電気代を見直す","使用量の多い冬は、電力会社をくらべる効果も大きくなります。","denki","rk-elec"]],
+ [["確定申告の準備をする","受付は例年2月16日から。医療費や住宅ローン控除の書類を集めます。","zei",""],["新生活の前にスマホを見直す","引っ越しや入学の前に、家族の契約をまとめて変えると手間が1回ですみます。","kotei","rk-phone"]],
+ [["確定申告は3月15日まで","土日なら次の平日まで。過ぎても、還付申告は5年以内なら出せます。","zei",""],["引っ越すなら光回線・電気・ガス","新しい家では、セット割の合う光回線と電力会社を選び直せます。","kotei","rk-net"]],
+ [["新生活のスマホを見直す","家族が増えた・減ったときは、プランと人数を合わせ直します。","kotei","rk-phone"],["使っていないサブスクを止める","春の新サービスに入る前に、今あるものを確かめます。","subsc",""]],
+ [["スマホのデータ量を見直す","直近3か月の使用量で、プランが合っているか確かめます。","kotei","rk-phone"],["保険を見直す","家族や働き方が変わった春のあとは、保障を合わせ直すときです。","hoken","rk-hoken"]],
+ [["夏の前に電力会社を見直す","エアコンを使う前に切り替えると、夏の電気代から効きます。","denki","rk-elec"],["古いエアコンを買い替えるか決める","電気代の差で、何年で元が取れるかを確かめます。","kaden",""]],
+ [["夏の電気代を見直す","使用量の多い月ほど、単価の差が大きく出ます。","denki","rk-elec"],["家電の買い替えを考える","冷蔵庫とエアコンは、古いほど電気代の差が大きくなります。","kaden",""]],
+ [["使っていないサブスクを止める","夏休みに入った動画や音楽のサービスを、続けるか決めます。","subsc",""],["シャワーとお風呂の使い方を見直す","1人1日1分短くするだけで、4人家族なら1年に約1万円です。","gas",""]],
+ [["ふるさと納税を早めにすませる","12月は申し込みが集中します。先に上限を確かめて、早めにすませます。","zei","furu-rank"],["保険を見直す","年末調整の前に見直すと、控除証明書もまとめて出せます。","hoken","rk-hoken"]],
+ [["生命保険料控除証明書を取っておく","10〜11月ごろに届きます。年末調整で会社に出すと税金が戻ります。","zei",""],["ふるさと納税を進める","上限の目安は、源泉徴収票がなくても年収と家族構成でわかります。","zei","furu-rank"]],
+ [["年末調整の書類を出す","控除証明書・iDeCoの証明書・扶養の書類を会社に出します。","zei",""],["ふるさと納税を進める","12月は申し込みが集中します。日用品やお米なら家計にも効きます。","zei","furu-rank"]],
+ [["ふるさと納税は12月31日まで","今年の寄付は12月31日まで。ワンストップ特例の申請書は1月10日に届くまでに。","zei","furu-rank"],["年末調整に間に合わなかった控除","確定申告（還付申告）で取り戻せます。5年前の分までさかのぼれます。","zei",""]]];
+{const m=new Date().getMonth(),el=document.getElementById("ssn");
+ if(el){document.getElementById("sh").textContent=`${m+1}月にやると得な見直し`;
+  el.innerHTML=SEAS[m].map(s=>`<li><a href="${to(s[2])}${s[3]?"#"+s[3]:""}"><b>${s[0]}</b><span>${s[1]}</span></a></li>`).join("")}}
 const bars=(L,mx)=>L.map(b=>`<${b.h?`a href="${b.h}"`:"div style=display:block"}${b.v===mx&&mx?' class="hi"':""}><div><b>${b.n}</b><span class="num">${yen(b.v)}</span></div><i style="--w:${mx?b.v/mx*100:0}%"></i>${b.t?`<small>${b.t}</small>`:""}</${b.h?"a":"div"}>`).join("");
 function pay(svg,s,c,ky,pb){
   const W=svg.clientWidth,H=svg.clientHeight;if(!W||!H)return;
