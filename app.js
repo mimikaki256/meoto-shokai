@@ -273,6 +273,8 @@ function report(){
  const of=a=>PARTNERS[a.k].filter(x=>(x.url||x.banner)&&(!x.for||x.for===a.id));
  {const seen=new Set(T.map(a=>CMP[a.id]&&CMP[a.id][1])),o=[];for(const c of Object.values(CMP))if(!seen.has(c[1])){seen.add(c[1]);o.push(c)}
   $("ro").innerHTML=o.length?`<p class="lb">ほかの比較も見る</p><ul class="cl">${o.map(c=>`<li><a href="${to(c[0])}#${c[1]}">${c[2]}</a></li>`).join("")}</ul>`:""}
+ {const r=new Date(p.now);r.setMonth(r.getMonth()+6);const w=p.wait.slice().sort((x,y)=>x.at-y.at)[0];
+  $("nxt").innerHTML=`<b>次に見直す時期</b>${w?`${w.t.split("を")[0]}は${w.at.getFullYear()}年${w.at.getMonth()+1}月ごろ。`:""}半年後の${r.getFullYear()}年${r.getMonth()+1}月に、もう一度診断すると、料金や制度の変更に気づけます。`}
  $("ics").hidden=!(T.length||p.wait.length);$("shr").hidden=!T.length;
  $("r3").innerHTML=T.map((a,i)=>`<div class="it"><b>${i+1}</b><div>${a.tag?`<span class="tag">${a.tag}</span>`:""}<h2>${a.t}</h2><div class="fa"><span>1年に浮く額<b class="num">${yen(a.v)}</b></span><span>かかる時間<b>約${hr(a.h)}</b></span><span>見直しの時給<b class="num">${per(a)}</b></span><span>やる日<b>${jd(a.at)}（土）</b></span></div><p class="fs"><b>いちばんラクなやり方（あなたがやるのは約${hr(a.h)}）</b>${a.lz}</p>${cmp(a)}${a.sh>a.h?`<details class="me"><summary>自分で調べて決めるなら（約${hr(a.sh)}）</summary><p>最初に、${a.f.replace(/。$/,"")}ところから始めます。</p></details>`:""}${a.alt?`<p class="alt"><b>光回線を残したいとき</b>${a.alt}</p>`:""}<small>${a.n||""}</small><p class="lk"><a href="${to(a.k)}">条件を変えてくわしく計算する</a></p></div></div>`).join("");
  const li=(a,t)=>`<li><a href="${to(a.k)}">${a.t}</a><span>1年に ${yen(a.v)}、約${hr(a.h)}、時給 ${per(a)}${t||""}</span></li>`;
