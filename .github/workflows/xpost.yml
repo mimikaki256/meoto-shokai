@@ -1,0 +1,19 @@
+name: Xに投稿
+on:
+  schedule:
+    - cron: "15 3 * * 1,3,5"   # 月・水・金 12:15（日本時間）
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  post:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 .github/scripts/xpost.py
+        env:
+          X_POST_ENABLED: ${{ vars.X_POST_ENABLED }}
+          X_API_KEY: ${{ secrets.X_API_KEY }}
+          X_API_SECRET: ${{ secrets.X_API_SECRET }}
+          X_ACCESS_TOKEN: ${{ secrets.X_ACCESS_TOKEN }}
+          X_ACCESS_SECRET: ${{ secrets.X_ACCESS_SECRET }}
