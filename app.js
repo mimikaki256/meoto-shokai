@@ -146,6 +146,7 @@ function saves(){
 
 /* ---- 診断：質問、答えから見直しを選ぶ、日付を決める ---- */
 const MON=[...Array(12)].map((_,i)=>[i+1,i+1+"月"]),UNK=["unk","わからない"];
+const KP=[[/自動車|車/,"kuruma"],[/スマホ|ネット回線/,"kotei"],[/生命保険|医療保険/,"hoken"],[/住宅ローン/,"jutaku"],[/家電/,"kaden"],[/電力|電気代/,"denki"],[/ガス/,"gas"],[/サブスク/,"subsc"],[/ふるさと納税|税/,"zei"],[/食費/,"shokuhi"]];
 const HOW={ph:"毎月の請求メールか、カードの明細に会社名が出ています。",net:"契約日と月額は、回線の会社の会員ページで見られます。",ins:"保険証券か、カード・口座の明細で月の額を見ます。",ci:"保険証券に代理店の名前があれば、代理店型です。",cm:"保険証券の「保険期間」の終わりの日が満期です。",lr:"返済予定表か、銀行のアプリに書いてあります。",elec:"検針票か、電気代を払っている明細に会社名が出ています。",gas:"家の外にボンベがあれば、プロパンガスです。",inc:"源泉徴収票の「支払金額」が、額面の年収です。"};
 const QS=[
  ["pp","何人で暮らしていますか？","",EL.map((e,i)=>[i,e[0]])],
@@ -188,7 +189,7 @@ const LZ={
  furu:[()=>1,"ふるさと納税のサイトで、お米か日用品を上限まで選びます。会社員で寄付先が5つまでなら、寄付の翌年1月10日までに届くようワンストップ特例を申請すれば確定申告はいりません（アプリで申請できる自治体もあります）。どのサイトで寄付するかは、<a href=\"zei/#furu-rank\">ふるさと納税サイトのランキング</a>で比べています。"]};
 function diag(){
  const d=st.d,A=[],N=[],O=st.on,n=d.pp===undefined?2:d.pp+1;
- const add=(id,k,t,v,sh,f,x)=>{const h=LZ[id][0]({h:sh,...x});if(v>=3000&&v/h>=1000)A.push({id,k,t,v:Math.round(v),h,sh,f,lz:LZ[id][1],...x});else N.push([t,v>=3000?`浮くのは1年で約${yen(v)}ですが、約${hr(h)}かかります。手間に見合いません。`:x&&x.no||`変えても1年で約${yen(v)}です。急がなくて大丈夫です。`])};
+ const add=(id,k,t,v,sh,f,x)=>{const h=LZ[id][0]({h:sh,...x});if(v>=3000&&v/h>=1000)A.push({id,k,t,v:Math.round(v),h,sh,f,lz:LZ[id][1],...x});else N.push([t,v>=3000?`浮くのは1年で約${yen(v)}ですが、約${hr(h)}かかります。手間に見合いません。`:x&&x.no||`変えても1年で約${yen(v)}です。急がなくて大丈夫です。`,k])};
  const un=(a,t)=>a==="unk"?t:"";
  if(Array.isArray(d.tax)&&d.tax.length){const ti=d.inc>0?d.inc:d.inc===0?300:500,o={ti,tf:n>1?1:0,wk:"co",im:1e4,tc:d.tax},K=Object.keys(o),old=K.map(x=>st[x]);K.forEach(x=>st[x]=o[x]);
   try{const S=d.tax.filter(x=>x!=="ic").map(x=>MU.tc[2].find(y=>y[0]===x)).sort((a,b)=>b[2]()-a[2]()),v=S.reduce((t,x)=>t+x[2](),0),as=`年収${ti}万円・会社員${n>1?"・配偶者控除あり":""}として計算した目安です。`;
@@ -275,7 +276,7 @@ function report(){
  $("ics").hidden=!(T.length||p.wait.length);$("shr").hidden=!T.length;
  $("r3").innerHTML=T.map((a,i)=>`<div class="it"><b>${i+1}</b><div>${a.tag?`<span class="tag">${a.tag}</span>`:""}<h2>${a.t}</h2><div class="fa"><span>1年に浮く額<b class="num">${yen(a.v)}</b></span><span>かかる時間<b>約${hr(a.h)}</b></span><span>見直しの時給<b class="num">${per(a)}</b></span><span>やる日<b>${jd(a.at)}（土）</b></span></div><p class="fs"><b>いちばんラクなやり方（あなたがやるのは約${hr(a.h)}）</b>${a.lz}</p>${cmp(a)}${a.sh>a.h?`<details class="me"><summary>自分で調べて決めるなら（約${hr(a.sh)}）</summary><p>最初に、${a.f.replace(/。$/,"")}ところから始めます。</p></details>`:""}${a.alt?`<p class="alt"><b>光回線を残したいとき</b>${a.alt}</p>`:""}<small>${a.n||""}</small><p class="lk"><a href="${to(a.k)}">条件を変えてくわしく計算する</a></p></div></div>`).join("");
  const li=(a,t)=>`<li><a href="${to(a.k)}">${a.t}</a><span>1年に ${yen(a.v)}、約${hr(a.h)}、時給 ${per(a)}${t||""}</span></li>`;
- $("rb").innerHTML=(p.rest.length||p.wait.length?`<div>${p.wait.length?`<h2>時期を待つもの</h2><ul>${p.wait.map(a=>li(a,`。${a.tag}なので、${a.at.getFullYear()}年${jd(a.at)}ごろに始めます`)).join("")}</ul>`:""}${p.rest.length?`<h2${p.wait.length?' style="margin-top:30px"':""}>そのあとで見直すもの</h2><ul>${p.rest.map(a=>li(a)).join("")}</ul>`:""}</div>`:"")+`<div><h2>見直さなくていいもの</h2><ul>${p.keep.map(k=>`<li><b>${k[0]}</b><span>${k[1]}</span></li>`).join("")}</ul></div>`;
+ $("rb").innerHTML=(p.rest.length||p.wait.length?`<div>${p.wait.length?`<h2>時期を待つもの</h2><ul>${p.wait.map(a=>li(a,`。${a.tag}なので、${a.at.getFullYear()}年${jd(a.at)}ごろに始めます`)).join("")}</ul>`:""}${p.rest.length?`<h2${p.wait.length?' style="margin-top:30px"':""}>そのあとで見直すもの</h2><ul>${p.rest.map(a=>li(a)).join("")}</ul>`:""}</div>`:"")+`<div><h2>見直さなくていいもの</h2><ul>${p.keep.map(k=>{const g=k[2]||KP.find(x=>x[0].test(k[0]))?.[1];return `<li><b>${k[0]}</b><span>${k[1]}${g?` <a href="./${g}/">くわしく計算する</a>`:""}</span></li>`}).join("")}</ul></div>`;
  if(T.some(a=>of(a).some(x=>x.pr)))$("ad").hidden=false;
 }
 const PICK={"rk-phone": "お店で相談できるUQモバイルに。とにかく安くしたいなら、あまり使わない人はLINEMO、たくさん使う人は楽天モバイル。", "rk-net": "今のスマホと同じ系列の光回線に。セット割のないスマホなら、乗り換えずに今の回線の料金を見直すほうがラクです。", "rk-hoken": "保険見直し本舗。お店・自宅・オンライン・電話から選んで、専属の担当者に相談できます。", "rk-carins": "まずインズウェブで最大20社をくらべます。もっとくらべたい人は、保険スクエアbang!も使います。", "rk-car2": "電話が少ないMOTA車買取に。やり取りは査定額の高い上位3社だけです。", "rk-loan": "まずモゲチェックで、借り換えで本当に得になるかを確かめます。", "rk-elec": "エネチェンジに郵便番号と使用量を入れて、上から選びます。", "rk-propane": "エネピで見積もりを取ります。決まったらエネピに知らせると、新しい会社から連絡が来ます。", "rk-ideco": "ふだん使っている証券会社に。持っていなければ、SBI証券か楽天証券。", "furu-rank": "日用品やお米が多いさとふるに。楽天をよく使うなら、楽天ふるさと納税。"};
