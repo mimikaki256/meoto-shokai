@@ -106,7 +106,8 @@ body #dsim .lv button,body #dsim .cnt button,body #dsim .more,body #dsim .ctl .d
 .rb li{padding:12px 0;border-bottom:1px solid var(--rule)}.rb li span{display:block;color:var(--mute);font-size:15px}
 .act{display:flex;flex-wrap:wrap;gap:10px;margin-top:30px}
 @media(min-width:960px){.sum{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.rb{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.it{grid-template-columns:76px minmax(0,1fr)}.it>b{font-size:60px}.wz{min-height:470px}}
-@media print{header,footer,.noprint,#v-top>.band:not(#rep),.it .pt,.it .lk,.cmp,.cpk,#ro,#shr,.it details.me{display:none!important}.band{padding:0}.panel{background:#fff!important;color:#000!important;border:2px solid #000}.panel .huge{color:#000!important}.it{break-inside:avoid;padding:14px 0}body{font-size:13px}}
+.ponly{display:none}
+@media print{.ponly{display:block;margin-top:18px;font-size:12px}#rb li span a{display:none}header,footer,.noprint,#v-top>.band:not(#rep),.it .pt,.it .lk,.cmp,.cpk,#ro,#shr,.it details.me{display:none!important}.band{padding:0}.panel{background:#fff!important;color:#000!important;border:2px solid #000}.panel .huge{color:#000!important}.it{break-inside:avoid;padding:14px 0}body{font-size:13px}}
 .ch2{margin-top:56px}
 .guide.qa{display:block;margin-top:14px}.qa details p{max-width:70ch}
 .ch2~.sc td:first-child{white-space:nowrap;font-weight:700}
