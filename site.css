@@ -29,7 +29,7 @@ nav{display:flex;overflow-x:auto;margin-left:auto;scrollbar-width:none}
 nav a{flex:none;color:var(--ink);text-decoration:none;font-weight:700;font-size:15px;padding:0 10px;min-height:60px;display:flex;align-items:center;border-bottom:3px solid transparent}
 nav a:hover{color:var(--teal)}
 nav a[aria-current]{border-color:var(--teal);color:var(--teal)}
-a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #2bb3a8;outline-offset:2px}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid #2bb3a8;outline-offset:2px}
 .stage{display:grid;grid-template-columns:minmax(0,1fr);gap:24px;margin-top:26px}
 @media(min-width:960px){.stage{grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:36px;align-items:stretch}.calc{grid-template-columns:minmax(0,1fr) minmax(0,1.1fr)!important}}
 input[type=checkbox]{width:24px;height:24px;accent-color:var(--teal);margin:0}
