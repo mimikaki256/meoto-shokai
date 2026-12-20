@@ -87,6 +87,7 @@ input[type=checkbox]{width:24px;height:24px;accent-color:var(--teal);margin:0}
 .ssn b::after{content:" →"}
 .adsb .in{text-align:center}.adsb .adl{font-size:11px;letter-spacing:.08em;color:var(--mute);margin:0 0 6px}
 .ago{margin:6px 0 0;font-size:13px;color:var(--mute);line-height:1.7}.ago b{display:block;color:var(--ink);margin-top:4px}.ago button{margin-top:8px}
+.ssn .left{display:inline-block;margin-left:8px;padding:1px 8px;border-radius:999px;background:var(--hi,#ffd23f);color:var(--ink);font-size:12px;font-style:normal;font-weight:700;vertical-align:2px}
 .nxt{margin:18px 0 0;padding:10px 14px;border-left:3px solid var(--teal);background:#f4f8f7;font-size:14px;line-height:1.7}.nxt b{display:block;font-size:12px;color:var(--teal)}
 .chgn{margin:10px 0 0;padding:8px 12px;border-left:3px solid var(--teal);background:#f4f8f7;font-size:14px;line-height:1.6}.chgn b{display:block;font-size:12px;color:var(--teal)}
 .chg{list-style:none;padding:0;margin:12px 0 0}.chg li{padding:12px 0;border-bottom:1px solid var(--rule);line-height:1.7}.chg .when{display:inline-block;min-width:6.5em;font-size:13px;font-weight:700;color:var(--teal)}.chg b{margin-right:8px}.chg .srcl{margin-left:10px;font-size:12px;color:var(--mute)}
