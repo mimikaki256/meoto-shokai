@@ -268,6 +268,8 @@ function wizard(focus){
 function report(){
  const p=plan(),T=p.top,v=T.reduce((t,a)=>t+a.v,0),h=T.reduce((t,a)=>t+a.h,0),all3=[...T,...p.rest,...p.wait].reduce((t,a)=>t+a.v,0);
  $("rd").textContent=`${p.now.getFullYear()}年${jd(p.now)}`;
+ {const g=$("ago"),dd=st.fd?Math.floor((Date.now()-st.fd)/DAY):0;g.hidden=!(st.fd&&dd>=1);
+  if(!g.hidden){const f=new Date(st.fd);g.innerHTML=`前回の診断は${f.getFullYear()}年${jd(f)}（${dd}日前）です。`+(dd>=180?`<b>半年たったので、料金や制度が変わっているかもしれません。</b><button class="plain" type="button" id="again">答えを見直して診断し直す</button>`:"");const b=$("again");if(b)b.onclick=()=>$("redo").click()}}
  $("rh").textContent=T.length?`先に見直すのは、この${T.length>1?T.length+"つ":"1つ"}です。`:"今すぐ見直すものはありません。";
  $("rs").innerHTML=T.length?`<div><p class="cap">${T.length>1?T.length+"つで":""}1年に浮く目安</p><p class="huge num">${yen(v)}</p></div><div><p>あなたがやる時間は、合わせて約${hr(h)}。1時間あたり <b class="num">${yen(Math.round(v/h/100)*100)}</b> です。</p>${T.length>1?`<p>全部やらなくても大丈夫です。1つ目だけで、1年に <b class="num">${yen(T[0].v)}</b> 浮きます。</p>`:""}${p.rest.length+p.wait.length?`<p>残りも全部見直すと、1年で <b class="num">${yen(all3)}</b> になります。</p>`:""}</div>`:"<p>答えの範囲では、急いで変えるところが見つかりませんでした。よく見直されている家計です。</p>";
  const of=a=>PARTNERS[a.k].filter(x=>(x.url||x.banner)&&(!x.for||x.for===a.id));
@@ -395,7 +397,7 @@ $("wz").onclick=e=>{const b=e.target.closest("button");if(!b)return;
   st.d[q[0]]=L}
  else st.d[q[0]]=q[3][+b.dataset.a][0];
  const ok=new Set(qs().map(x=>x[0]));Object.keys(st.d).forEach(k=>{if(!ok.has(k))delete st.d[k]});
- if(st.q+1>=qs().length){st.fin=true;carry();chips();sync();draw();const p=$("rep");scrollTo(0,p.offsetTop);$("rh").focus({preventScroll:true})}
+ if(st.q+1>=qs().length){st.fin=true;st.fd=Date.now();carry();chips();sync();draw();const p=$("rep");scrollTo(0,p.offsetTop);$("rh").focus({preventScroll:true})}
  else{st.q++;wizard(true);draw()}};
 $("redo").onclick=()=>{st.fin=false;st.q=0;wizard();draw();scrollTo(0,0)};
 $("prt").onclick=()=>print();
