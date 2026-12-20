@@ -164,7 +164,7 @@ const QS=[
  ["cm","自動車保険の満期は何月？","保険証券に書いてあります",[...MON,UNK],d=>!!d.car&&d.ci!==undefined&&d.ci!=="web"],
  ["home","お住まいは？","",[["rent","賃貸"],["loan","持ち家（ローンあり）"],["own","持ち家（ローンなし）"]]],
  ["lr","住宅ローンの金利は？","",[[.8,"1％より低い"],[1.3,"1〜1.5％"],[1.8,"1.5〜2％"],[2.5,"2％より高い"],UNK],d=>d.home==="loan"],
- ["lb","ローンの残りは、いくらくらい？","",[[700,"1,000万円より少ない"],[1500,"1,000万〜2,000万円"],[2500,"2,000万〜3,000万円"],[3500,"3,000万円より多い"]],d=>d.home==="loan"&&d.lr>1.5],
+ ["lb","ローンの残りは、いくらくらい？","",[[700,"1,000万円より少ない"],[1500,"1,000万〜2,000万円"],[2500,"2,000万〜3,000万円"],[3500,"3,000万円より多い"],UNK],d=>d.home==="loan"&&d.lr>1.5],
  ["elec","電力会社を変えたことはありますか？","",[["no","ない（地域の大手のまま）"],["yes","変えたことがある"],UNK]],
  ["gas","ガスの種類は？","",[["city","都市ガス"],["lp","プロパンガス"],["none","オール電化"],UNK],d=>d.home&&d.home!=="rent"],
  ["furu","今年、ふるさと納税をしましたか？","",[["yes","上限近くまでした"],["no","していない・少しだけ"]]],
@@ -224,7 +224,7 @@ function diag(){
  if(d.home==="loan"&&d.lr!==undefined){const t="住宅ローンの借り換え",no="今の金利なら、借り換えの諸費用のほうが大きくなります。今のままで大丈夫です。";
   if(d.lr==="unk")N.push([t,"金利がわかるまでは急がなくて大丈夫です。返済予定表を見て、2％より高ければ住宅事業部で計算してください。"]);
   else if(d.lr<1.5)N.push([t,no]);
-  else if(d.lb){const P=d.lb*1e4,g=((pmt(P,d.lr,240)-pmt(P,1.5,240))*240-P*.03)/20,v=O.jutaku?DV.jutaku().v:g;if(v<3000)N.push([t,no]);else add("loan","jutaku","住宅ローンを借り換える",v,8,"返済予定表を出して、残高と金利を確かめる",{n:O.jutaku?"住宅事業部で計算した額です。":"残り20年、新しい金利1.5％で、諸費用3％を引いた額です。固定から変動に替えると、金利が上がるリスクがあります。"})}}
+  else if(d.lb){const P=(d.lb==="unk"?2500:d.lb)*1e4,g=((pmt(P,d.lr,240)-pmt(P,1.5,240))*240-P*.03)/20,v=O.jutaku?DV.jutaku().v:g;if(v<3000)N.push([t,no]);else add("loan","jutaku","住宅ローンを借り換える",v,8,"返済予定表を出して、残高と金利を確かめる",{n:O.jutaku?"住宅事業部で計算した額です。":"残り20年、新しい金利1.5％で、諸費用3％を引いた額です。固定から変動に替えると、金利が上がるリスクがあります。"})}}
  if(d.elec){if(d.elec==="yes")N.push(["電力会社","一度見直しているので、次は単価が上がったときで十分です。"]);
   else add("elec","denki","電力会社をくらべる",st.sim?Math.max(0,el.diff):EL[n-1][1]*12/RATE,.5,"検針票で、1か月の使用量（kWh）を見る",{n:st.sim?"電力事業部で計算した額です。":`${EL[n-1][0]}世帯の平均で、単価が1円下がった場合の額です。`})}
  if(d.gas==="lp"&&d.home){add("propane","gas","プロパンガスの会社をくらべる",9743*.1*12,1,"検針票で、基本料金と1m³の単価を見る",{n:"月10m³使い、1割下がった場合の額です。"})}
@@ -293,7 +293,7 @@ const offer=x=>x.banner?`<div class="bn">${x.banner}${x.pr?"<em>PR</em>":""}</di
 function carry(){const d=st.d;if(d.pp!==undefined)st.pp=d.pp;
  if(PH[d.ph]&&!st.on.kotei){st.p1=d.ph;st.p2=d.phn>1?d.ph:d.phn?"none":st.p2}
  if(d.ins>0&&!st.on.hoken){st.hn=d.ins;st.ha=d.ins*.7}
- if(d.lb&&!st.on.jutaku){st.lb=d.lb;st.lr=d.lr;st.ly=20;st.ln=1.5}
+ if(d.lb&&!st.on.jutaku){st.lb=d.lb==="unk"?2500:d.lb;st.lr=d.lr;st.ly=20;st.ln=1.5}
  if(d.car==="rare"&&!st.on.kuruma)st.c2="kei";
  if(Array.isArray(d.subs)&&!st.on.subsc)st.sl=[...d.subs];
  if(Array.isArray(d.tax)&&!st.on.zei)st.tc=[...d.tax];
