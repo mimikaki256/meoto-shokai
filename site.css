@@ -19,6 +19,7 @@ h2{font-size:clamp(24px,2.8vw,32px);font-weight:800;margin:0 0 8px}
 h3{font-size:18px;margin:0 0 4px}
 p{margin:0}
 .dept{font-weight:700;color:var(--teal);margin-bottom:4px}
+p,li,td,summary{text-wrap:pretty}
 .lead{color:var(--mute);max-width:64ch}
 header{border-bottom:1px solid var(--rule);padding:0 max(5vw,16px);background:#fff}
 @media screen and (min-width:1080px){header{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.96);backdrop-filter:saturate(1.4) blur(6px)}html{scroll-padding-top:84px}.stage .panel,:is(#v-kotei,.nd) .panel{top:84px!important}}
