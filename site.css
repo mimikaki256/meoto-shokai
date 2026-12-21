@@ -139,7 +139,7 @@ body #dsim .lv button,body #dsim .cnt button,body #dsim .more,body #dsim .ctl .d
 .rk>li.hb .bn{margin-top:18px;padding:12px;background:#f4f8f7;border-radius:10px}
 .rk>li.hb .bn a img{border-radius:6px;display:block;margin:0 auto}
 .guide .rk{padding:0;margin:22px 0 0}.guide .rk>li{margin:0}
-.rk .pd{border:0;padding:0;margin:0}.guide .rk .pd ul{margin:6px 0 0}.guide .rk .pd .lb{padding:0}@media(min-width:701px){.rk .pd[open]>summary{display:none}}.rk .pd>summary{justify-content:space-between}.rk .pd>summary::after{content:"＋"}.rk .pd[open]>summary::after{content:"−"}@media(max-width:700px){.rk .pd{margin-top:8px}.rk .pd>.lb:first-of-type{margin-top:0}}
+.rk .pd{border:0;padding:0;margin:0}.guide .rk .pd ul{margin:6px 0 0}.guide .rk .pd .lb{padding:0}@media(min-width:701px){.rk .pd[open]>summary{display:none}}@media(max-width:700px){.rk .pd{margin-top:8px}.rk .pd>.lb:first-of-type{margin-top:0}}
 @media(min-width:760px){.rk>li.hb{display:flex;gap:24px;align-items:center}.rk>li.hb>.ct{flex:1;min-width:0}.rk>li.hb>.bn{flex:0 0 324px;margin-top:0}}
 .guide ol{margin:4px 0 16px;padding-left:1.5em;display:grid;gap:12px}
 .guide li::marker{color:var(--teal);font-weight:800}
@@ -236,6 +236,7 @@ button.go{font:inherit;font-weight:700;min-height:46px;border:0;border-radius:8p
 button.go:hover{background:var(--deep)}
 details{border-top:1px solid var(--rule);padding:6px 0}
 summary{font-weight:700;min-height:44px;display:flex;align-items:center;cursor:pointer;color:var(--teal)}
+summary::after{content:"＋";content:"＋"/"";margin-left:auto;padding-left:12px;flex:none;color:var(--teal);font-weight:700}details[open]>summary::after{content:"−";content:"−"/""}@media print{summary::after{display:none}}
 .dvs .q{font-size:18px;font-weight:700;color:var(--ink);line-height:1.45;flex:none;margin-bottom:6px}
 .dvs>div{display:flex;flex-direction:column;background:#fff;border:1px solid var(--rule);border-radius:12px;padding:20px}
 @media(min-width:1080px){.dvs{grid-template-columns:repeat(5,minmax(0,1fr))}.dvs a{padding:18px 16px}}
