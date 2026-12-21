@@ -138,6 +138,8 @@ body #dsim .lv button,body #dsim .cnt button,body #dsim .more,body #dsim .ctl .d
 .rk .ct>.fine{font-size:13px;margin-top:8px}
 .rk>li.hb .bn{margin-top:18px;padding:12px;background:#f4f8f7;border-radius:10px}
 .rk>li.hb .bn a img{border-radius:6px;display:block;margin:0 auto}
+.guide .rk{padding:0;margin:22px 0 0}.guide .rk>li{margin:0}
+.rk .pd{border:0;padding:0;margin:0}.guide .rk .pd ul{margin:6px 0 0}.guide .rk .pd .lb{padding:0}@media(min-width:701px){.rk .pd[open]>summary{display:none}}.rk .pd>summary{justify-content:space-between}.rk .pd>summary::after{content:"＋"}.rk .pd[open]>summary::after{content:"−"}@media(max-width:700px){.rk .pd{margin-top:8px}.rk .pd>.lb:first-of-type{margin-top:0}}
 @media(min-width:760px){.rk>li.hb{display:flex;gap:24px;align-items:center}.rk>li.hb>.ct{flex:1;min-width:0}.rk>li.hb>.bn{flex:0 0 324px;margin-top:0}}
 .guide ol{margin:4px 0 16px;padding-left:1.5em;display:grid;gap:12px}
 .guide li::marker{color:var(--teal);font-weight:800}
