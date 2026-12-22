@@ -124,7 +124,7 @@ const DV={
    m:`<p>${CARS[st.ct][0]}で年${(+st.km).toLocaleString()}km走ると、ガソリン代は1年で約 <b class="num">${yen(fuel())}</b> です。</p><p>${c?"2台目を手放すと、バスやタクシー、カーシェアの費用が別にかかります。":"自動車保険は車や等級で大きく変わります。見積もりの額がわかったら、近いものを選び直してください。"}</p>`}},
  jutaku(){const P=pos(st.lb)*1e4,n=Math.max(1,pos(st.ly)*12),a=pmt(P,pos(st.lr),n),b=pmt(P,pos(st.ln),n),f=P*.03,g=(a-b)*n-f,v=Math.max(0,g/(n/12));
   return {v,big:g>0?null:"得になりません",t:v?"諸費用を引いた1年あたり":"",b:[{n:"今の返済（1年）",v:a*12},{n:"借り換えたあと（1年）",v:b*12}],
-   m:`<p>毎月の返済は <b class="num">${yen(a)}</b> から <b class="num">${yen(b)}</b> になります。諸費用は約 <b class="num">${man(f)}</b> です。</p><p>${g>0?`完済までに、諸費用を引いて <b class="num">${man(g)}</b> 得します。諸費用は約${Math.ceil(f/(a-b)/12*10)/10}年で取り戻せます。`:a>b?`金利の差より諸費用のほうが大きく、<b class="num">${man(-g)}</b> の損です。今の銀行に金利の引き下げを相談するほうが向いています。`:"新しい金利が今より低くないので、借り換える意味はありません。"}</p>`}},
+   m:`<p>毎月の返済は <b class="num">${yen(a)}</b> から <b class="num">${yen(b)}</b> になります。諸費用は約 <b class="num">${man(f)}</b> です。</p><p>${g>0?`完済までに、諸費用を引いて <b class="num">${man(g)}</b> 得します。諸費用は約${Math.ceil(f/(a-b)/12*10)/10}年で取り戻せます。</p><p class="cmp"><a href="#rk-loan">借り換えの相談先をくらべる（モゲチェックほか）→</a>`:a>b?`金利の差より諸費用のほうが大きく、<b class="num">${man(-g)}</b> の損です。今の銀行に金利の引き下げを相談するほうが向いています。`:"新しい金利が今より低くないので、今のままで大丈夫です。"}</p>`}},
  gas(){const v=msum("gm");return {v,t:v?st.gm.length+"つの工夫":"",b:MU.gm[2].filter(x=>st.gm.includes(x[0])).map(x=>({n:x[1],v:x[2](ppl())})),
    m:`<p>${EL[st.pp][0]}世帯のガス代と水道代の平均は、1年で <b class="num">${yen(GW[st.pp]*12)}</b> です。</p><p>いくつも選ぶと効果が重なるので、実際は合計より少し小さくなります。プロパンガスの家は単価が高く、浮く額が大きくなりやすいです。</p>`}},
  shokuhi(){const o=st.out*12*ppl()*800,d=st.dr*52*120,F=FOOD[st.pp],p=(F[0]-F[1])*st.pb/100*12,v=o+d+p;
