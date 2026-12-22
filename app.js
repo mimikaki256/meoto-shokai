@@ -109,7 +109,7 @@ const pmt=(p,r,n)=>{const m=r/1200;return m?p*m/(1-Math.pow(1+m,-n)):p/n};
 /* 新しい事業部：v＝1年に浮く額、b＝棒グラフ、m＝ひとこと */
 /* 税金：年収と家族構成から、所得税の税率と額、住民税の額を出す（2026年分の目安） */
 const TXD=[[0,0],[38,33],[38,33],[63,45],[76,66],[101,78]],IDL={co:62000,cp:54000,se:75000,hw:23000};
-function tx(){const y=st.ti*1e4,se=st.wk==="se",kd=se?0:y<=36e5?y*.3+8e4:y<=66e5?y*.2+44e4:y<=85e5?y*.1+110e4:195e4,s=y-kd,sh=y*.15,kb=s<=489e4?104e4:s<=655e4?67e4:62e4,[a,b]=TXD[st.tf]||[0,0];
+function tx(){const y=st.ti*1e4,se=st.wk==="se",kd=se?0:y<=22e5?74e4:y<=36e5?y*.3+8e4:y<=66e5?y*.2+44e4:y<=85e5?y*.1+110e4:195e4,s=y-kd,sh=y*.15,kb=s<=489e4?104e4:s<=655e4?67e4:62e4,[a,b]=TXD[st.tf]||[0,0];
  const t=Math.max(0,s-sh-kb-a*1e4),B=[[195e4,.05,0],[330e4,.1,97500],[695e4,.2,427500],[900e4,.23,636000],[18e6,.33,1536000],[4e7,.4,2796000],[1/0,.45,4796000]].find(x=>t<=x[0]);
  return {r:B[1],it:Math.max(0,(t*B[1]-B[2])*1.021),rt:Math.max(0,s-sh-43e4-b*1e4)*.1}}
 const tsave=(D,Dr)=>{const x=tx();return Math.round(Math.min(x.it,D*x.r*1.021)+Math.min(x.rt,Dr*.1))},ideco=()=>Math.min(st.im,IDL[st.wk]||62000);
