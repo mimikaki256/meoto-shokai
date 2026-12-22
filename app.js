@@ -352,7 +352,9 @@ function draw(){
  if($("ccalc")){const m=+st.cmn,s=(m+9)%12+1;$("ccalc").innerHTML=`<p><b>${s}月</b>になったら、一括見積もりを始めます。満期の2か月ほど前から、見積もりと申し込みができる会社が多いです。</p><p>新しい保険は、今の保険の満期日の翌日から始まるようにします。すき間ができると、その間は事故に備えられません。</p>`}
  if($("ncalc")){const h=st.hs==="h",n=st.cn,C={d:["ドコモ光",h?5720:4400,1210,"最大"],s:["ソフトバンク光",h?6050:4510,1100,""],y:["ソフトバンク光",h?6050:4510,1650,""],a:["auひかり",h?5940:0,0,""]}[st.cr];
   $("ncalc").innerHTML=!C?`<p>セット割のないスマホなので、乗り換えより今の光回線の料金を見直すほうがラクです。スマホを乗り換えるなら、上の格安スマホの比較で光回線なしの料金とくらべてください。</p>`
-   :`<p>合うのは<b>${C[0]}</b>です。月額は${C[1]?`${yen(C[1])}（${h?"戸建て":"マンション"}）`:"建物で変わります"}。</p>${C[2]?`<p>セット割で、スマホ代が1年で${C[3]} <b class="num">${yen(C[2]*12*n)}</b> 安くなります（${n}台分）。</p>`:"<p>セット割の額は、公式ページで確かめられませんでした。申し込む前に確かめてください。</p>"}<p class="fine">1ギガ・2年契約の割引前の額です（auひかりの戸建ては3年・ネットのみで、2027年1月からの額）。</p>`}
+   :`<p>合うのは<b>${C[0]}</b>です。月額は${C[1]?`${yen(C[1])}（${h?"戸建て":"マンション"}）`:"建物で変わります"}。</p>${C[2]?`<p>セット割で、スマホ代が1年で${C[3]} <b class="num">${yen(C[2]*12*n)}</b> 安くなります（${n}台分）。</p>`:"<p>セット割の額は、公式ページで確かめられませんでした。申し込む前に確かめてください。</p>"}<p class="fine">1ギガ・2年契約の割引前の額です（auひかりの戸建ては3年・ネットのみで、2027年1月からの額）。</p>`;
+  {const L=$("ncalc").closest(".pcalc")?.parentElement?.querySelectorAll("ol.rk>li")||[],A=C&&[...L].find(li=>li.querySelector("h3")?.textContent===C[0])?.querySelector("a.next");
+   if(A){const b=document.createElement("p");b.className="cmp ncta";const x=A.cloneNode(true);x.querySelector("span")?.remove();x.removeAttribute("class");x.append(" →");b.append(x);b.insertAdjacentHTML("beforeend",'<em class="pr">PR</em>');$("ncalc").append(b)}}}
  /* electricity */
  $("uMsg").innerHTML=`ここで計算した差額は1年で <b class="num">${yen(Math.max(0,el.diff))}</b> です。${st.sim?"診断の計画書に、この額を使っています。":"診断の計画書では、世帯人数の平均を使っています。"}`;
  $("uBtn").textContent=st.sim?"平均での計算に戻す":"この結果を計画書に使う";
